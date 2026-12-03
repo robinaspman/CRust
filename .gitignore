@@ -1,0 +1,5 @@
+/target/
+*.crustsnap
+*.crustsnap.tmp
+*.log
+.DS_Store

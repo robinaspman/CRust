@@ -1,0 +1,31 @@
+name: CRust Network Lab (opt-in reqwest)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python-network-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run CRust network loopback tests
+        run: python3 -m unittest discover -s tools/tests -p test_crust_network.py -v
+  rust-reqwest-experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile isolated Rust-native network helper
+        run: cargo build --manifest-path experiments/crust-net-reqwest/Cargo.toml --release
+      - name: Execute local reqwest network integration tests
+        env:
+          CRUST_REQWEST_HELPER: ${{ github.workspace }}/experiments/crust-net-reqwest/target/release/crust-net-reqwest
+        run: python3 -m unittest discover -s tools/tests -p test_crust_network.py -v

@@ -1,0 +1,26 @@
+name: CRust 19 RDR edge-case experiments
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  rdr-edge-cases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run CRust 19 offline unit tests
+        run: python3 -m unittest discover -s tools/tests -p test_crust_rdr_lab.py -v
+      - name: Run RDR edge-case matrix using real Cargo (NO compiler modifications)
+        run: |
+          python3 tools/crust_rdr_lab.py suite \
+            --output "$RUNNER_TEMP/crust19-rdr-${{ github.run_id }}-${{ github.run_attempt }}" \
+            --operation check --timeout 180
+      - name: Cargo test CRust itself
+        run: cargo test --all-targets
+      - name: Structural checks
+        run: python3 tools/check_package.py

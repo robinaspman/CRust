@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "Research candidates only; not a Cargo backend switch",
+  "candidates": [
+    {
+      "name": "python-stdlib",
+      "url": "https://docs.python.org/3/library/urllib.request.html",
+      "state": "implemented-and-local-tested",
+      "role": "control transport for CRust Network experiments",
+      "note": "Uses no external packages, explicit host approval and independent SHA-256"
+    },
+    {
+      "name": "reqwest",
+      "url": "https://github.com/seanmonstar/reqwest",
+      "state": "source-implemented-build-unverified",
+      "role": "standalone Rust-native HTTPS transfer helper",
+      "note": "Isolated optional Cargo crate, not a dependency of core CRust"
+    },
+    {
+      "name": "urlx",
+      "url": "https://github.com/jonwiggins/urlx",
+      "state": "research-only-not-integrated",
+      "role": "possible cURL compatibility adapter",
+      "note": "Requires current license audit, completeness review and protocol tests"
+    },
+    {
+      "name": "rsurl",
+      "url": "https://github.com/KarpelesLab/rsurl",
+      "state": "research-only-not-integrated",
+      "role": "possible cURL compatibility adapter",
+      "note": "Requires current license audit, completeness review and protocol tests"
+    },
+    {
+      "name": "sccache",
+      "url": "https://github.com/mozilla/sccache",
+      "state": "research-only-not-integrated",
+      "role": "future compilation cache interoperability",
+      "note": "Do not implement naive remote cache reads/writes; use verified cache key and artifact protocols"
+    }
+  ]
+}

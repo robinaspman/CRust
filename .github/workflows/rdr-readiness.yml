@@ -1,0 +1,34 @@
+name: CRust 18 RDR capability and evidence (real Cargo)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  rdr-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline RDR analysis tests
+        run: python3 -m unittest discover -s tools/tests -p test_crust_rdr_readiness.py -v
+      - name: Rust project smoke
+        run: cargo test --all-targets
+      - name: Check experimental RDR flag (safe; no compilation)
+        run: python3 tools/crust_rdr_readiness.py probe --json
+      - name: Run trusted A/B workload with rustc tracing
+        run: |
+          python3 tools/crust_surgery_bench.py bench \
+            --baseline examples/surgery-research/baseline \
+            --candidate examples/surgery-research/candidate \
+            --output "$RUNNER_TEMP/crust18-ab" \
+            --repeats 2 --min-repeats 2 --trace-rustc
+      - name: Compare compiler events; NO reuse or compiler modification
+        run: |
+          python3 tools/crust_rdr_readiness.py compare \
+            --before "$RUNNER_TEMP/crust18-ab/runs/01-baseline/rustc-traces-cold" \
+            --after "$RUNNER_TEMP/crust18-ab/runs/01-candidate/rustc-traces-cold" \
+            --output "$RUNNER_TEMP/crust18-rdr-report" --json
+      - name: Structural project checks
+        run: python3 tools/check_package.py

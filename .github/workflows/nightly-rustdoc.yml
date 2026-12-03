@@ -1,0 +1,28 @@
+name: CRust nightly rustdoc public-surface probes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  rustdoc-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Run unit and integration tests
+        run: cargo test --all-targets
+      - name: Generate compiler-derived evidence for an implementation edit
+        run: cargo run -- api-probe --output "${{ runner.temp }}/crust11-implementation" --scenario private-equivalent --json
+      - name: Generate compiler-derived evidence for a public constant edit
+        run: cargo run -- api-probe --output "${{ runner.temp }}/crust11-constant" --scenario public-const --json
+      - name: Upload evidence for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crust11-rustdoc-evidence
+          path: |
+            ${{ runner.temp }}/crust11-implementation/report.json
+            ${{ runner.temp }}/crust11-implementation/report.md
+            ${{ runner.temp }}/crust11-constant/report.json
+            ${{ runner.temp }}/crust11-constant/report.md
+          if-no-files-found: warn

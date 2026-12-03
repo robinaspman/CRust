@@ -1,0 +1,30 @@
+name: Source Fetcher - offline tests
+on:
+  push:
+    paths:
+      - 'tools/mit_sources/**'
+      - '.github/workflows/mit-source-fetcher.yml'
+  pull_request:
+    paths:
+      - 'tools/mit_sources/**'
+      - '.github/workflows/mit-source-fetcher.yml'
+permissions:
+  contents: read
+jobs:
+  offline-unit-tests:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test without external downloads
+        run: python -m unittest discover -s tools/mit_sources/tests -v
+      - name: Preview catalog without network
+        run: python tools/mit_sources/crust_mit_fetch.py --all --list

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "min_repeats": 3,
+  "min_cold_speedup_pct": 5.0,
+  "max_warm_regression_pct": 5.0,
+  "max_disk_regression_pct": 0.0,
+  "max_retained_gib": 64.0,
+  "require_tests": true,
+  "require_matching_toolchain": true
+}

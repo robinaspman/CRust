@@ -1,0 +1,52 @@
+name: CRust 17 compiler invocation tracing (real Cargo)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  rustc-trace-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run CRust Python regression tests (isolated modules)
+        shell: bash
+        run: |
+          python3 -m unittest discover -s tools/tests -p test_compiler_surgeon.py -v
+          python3 -m unittest discover -s tools/tests -p test_crust_ada_gate.py -v
+          python3 -m unittest discover -s tools/tests -p test_crust_surgery_bench.py -v
+          python3 -m unittest discover -s tools/tests -p test_crust_surgery_pipeline.py -v
+          python3 -m unittest discover -s tools/tests -p test_crust_rustc_trace.py -v
+          python3 -m unittest discover -s tools/mit_sources/tests -v
+      - name: Run real Rust tests
+        run: cargo test --all-targets
+      - name: Instrument real Cargo A/B experiment
+        shell: bash
+        run: |
+          set +e
+          python3 tools/crust_surgery_pipeline.py run \
+            --baseline examples/surgery-research/baseline \
+            --candidate examples/surgery-research/candidate \
+            --output "$RUNNER_TEMP/crust17-trial" \
+            --repeats 3 --trace-rustc --trusted-source
+          rc=$?
+          set -e
+          # 2 means the candidate did not meet the acceptance policy.
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then exit "$rc"; fi
+          python3 tools/crust_surgery_pipeline.py verify \
+            --output "$RUNNER_TEMP/crust17-trial" --json
+          python3 - <<'PY'
+          import json, os, pathlib
+          evidence = pathlib.Path(os.environ['RUNNER_TEMP']) / 'crust17-trial/benchmark/evidence.json'
+          doc = json.loads(evidence.read_text())
+          samples = doc['samples']
+          assert len(samples) == 6, f'expected 6 A/B samples, got {len(samples)}'
+          assert doc['rustc_wrapper_trace_enabled'] is True
+          assert all('rustc_trace' in s['cold'] and 'rustc_trace' in s['warm'] for s in samples)
+          assert sum(s['cold']['rustc_trace']['crate_compilations'] for s in samples) > 0
+          print('PASS: observed actual rustc invocations')
+          PY
+      - name: Validate CRust package structure
+        run: python3 tools/check_package.py

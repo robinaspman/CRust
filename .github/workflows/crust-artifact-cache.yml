@@ -1,0 +1,23 @@
+name: CRust Artifact Cache Lab (offline tests)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cache-and-network-tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test content-addressed cache and verified local transfers
+        run: python3 -m unittest discover -s tools/tests -p test_crust_artifact_cache.py -v
+      - name: Test inherited network module
+        run: python3 -m unittest discover -s tools/tests -p test_crust_network.py -v

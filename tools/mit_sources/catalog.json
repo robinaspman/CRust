@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "note": "Curated projects potentially useful for CRust. MIT eligibility is checked AGAIN against downloaded revision; names in this file do not certify every bundled file or dependency.",
+  "projects": [
+    {"repo":"PSeitz/lz4_flex","group":"core","use":"Fast pure-Rust LZ4 artifact compression experiments","mode":"candidate-library"},
+    {"repo":"BurntSushi/walkdir","group":"core","use":"Fast recursive directory discovery for target/ scans","mode":"candidate-library"},
+    {"repo":"rayon-rs/rayon","group":"core","use":"Parallel hashing, duplicate detection and artifact scanning","mode":"candidate-library"},
+    {"repo":"serde-rs/serde","group":"core","use":"Stable structured reporting and manifest parsing","mode":"candidate-library"},
+    {"repo":"clap-rs/clap","group":"core","use":"Maintainable cargo-crust command-line interface","mode":"candidate-library"},
+    {"repo":"tokio-rs/tracing","group":"core","use":"Structured diagnostics and span timings","mode":"candidate-library"},
+    {"repo":"tokio-rs/bytes","group":"core","use":"Efficient data buffering for future cache experiments","mode":"candidate-library"},
+    {"repo":"dtolnay/anyhow","group":"core","use":"CLI error handling","mode":"candidate-library"},
+
+    {"repo":"criterion-rs/criterion.rs","group":"benchmark","use":"Statistically meaningful microbenchmarks","mode":"research-tool"},
+    {"repo":"sharkdp/hyperfine","group":"benchmark","use":"Measure end-to-end rustc/Cargo elapsed times","mode":"research-tool"},
+    {"repo":"rust-lang/rustc-perf","group":"benchmark","use":"Study real compiler performance benchmarking methodology","mode":"research-tool"},
+    {"repo":"Kobzol/cargo-wizard","group":"benchmark","use":"Study useful existing Cargo profile optimizations","mode":"research-tool"},
+
+    {"repo":"EmbarkStudios/cargo-deny","group":"audit","use":"Dependency license and vulnerability policy enforcement","mode":"research-tool"},
+    {"repo":"EmbarkStudios/cargo-about","group":"audit","use":"Generate attribution and third-party license reports","mode":"research-tool"},
+    {"repo":"taiki-e/cargo-llvm-cov","group":"audit","use":"Measure test coverage of CRust changes","mode":"research-tool"},
+    {"repo":"rust-lang/cargo-bisect-rustc","group":"audit","use":"Identify which compiler revision caused regressions","mode":"research-tool"},
+
+    {"repo":"rust-lang/cargo","group":"upstream","use":"Reference architecture for Cargo artifacts, fingerprints and caching; NOT a drop-in dependency","mode":"reference-only"},
+    {"repo":"tokio-rs/tokio","group":"upstream","use":"Representative large Rust workspace for CRust experiments","mode":"benchmark-target"},
+    {"repo":"BurntSushi/ripgrep","group":"upstream","use":"Study the MIT-option ignore crate and benchmark a real multi-crate project","mode":"reference-only"}
+  ]
+}

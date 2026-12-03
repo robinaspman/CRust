@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "crate": "example-not-a-real-compiler-cache-key",
+  "rustc_version": "synthetic-example-unverified",
+  "target": "x86_64-unknown-linux-gnu",
+  "profile": "example",
+  "features": "example",
+  "source_sha256": "270c0d536da1e328c882cda409fc95a131d86851b817f538836313cad3b9ed03",
+  "dependencies_sha256": "55cacce7ee769d021a7f3bd8f9d9b8a98b0ba226f4430b26e9360d91ff7f2de7",
+  "rustflags_sha256": "85ab0568a65736542370e490b0d5ed29c9bf4c832dae3e358d0148db6d28e7f0"
+}

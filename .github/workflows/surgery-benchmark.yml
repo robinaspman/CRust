@@ -1,0 +1,25 @@
+name: CRust surgical benchmark lab
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  offline-python-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate release structure
+        run: python tools/check_package.py
+      - name: Test compiler surgeon and benchmark lab (no Cargo required)
+        run: python -m unittest discover -s tools/tests -v
+      - name: Verify source downloader offline tests
+        run: python -m unittest discover -s tools/mit_sources/tests -v
+      - name: Show surgery lab commands
+        run: python tools/crust_surgery_bench.py --help

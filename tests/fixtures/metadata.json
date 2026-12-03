@@ -1,0 +1,48 @@
+{
+  "packages": [
+    {
+      "id": "id:core",
+      "name": "crust_demo_core"
+    },
+    {
+      "id": "id:adapter",
+      "name": "crust_demo_adapter"
+    },
+    {
+      "id": "id:app",
+      "name": "crust_demo_app"
+    },
+    {
+      "id": "id:isolated",
+      "name": "crust_demo_isolated"
+    }
+  ],
+  "resolve": {
+    "nodes": [
+      {
+        "id": "id:core",
+        "deps": []
+      },
+      {
+        "id": "id:adapter",
+        "deps": [
+          {
+            "pkg": "id:core"
+          }
+        ]
+      },
+      {
+        "id": "id:app",
+        "deps": [
+          {
+            "pkg": "id:adapter"
+          }
+        ]
+      },
+      {
+        "id": "id:isolated",
+        "deps": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "generator": "CRust Ada Gate test-attest",
+  "cargo_version": "cargo 1.100",
+  "rustc_version": "rustc 1.100",
+  "tests": {
+    "baseline": {
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "passed": true,
+      "exit_code": 0
+    },
+    "candidate": {
+      "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "passed": true,
+      "exit_code": 0
+    }
+  }
+}

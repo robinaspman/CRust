@@ -1,0 +1,23 @@
+name: CRust 20 public hash bridge regression tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  bridge-offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run public-hash bridge offline contract suite
+        run: python -m unittest discover -s tools/tests -p test_crust_public_hash_bridge.py -v
+      - name: Safe stable toolchain readiness check
+        run: python tools/crust_public_hash_bridge.py probe --rustc rustc
+        # No Rust toolchain is installed in this job. An unavailable compiler is reported, not fatal.

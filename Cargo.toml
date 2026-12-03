@@ -1,0 +1,13 @@
+[package]
+name = "cargo-crust"
+version = "23.11.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "CRust: Rust build evidence for the MacroCrawler engine (engine map, rebuild prediction with timings, bloat, workspace shape, peers) plus compiler observatory research (reproducible sources, Ada-inspired evidence contracts, surgical trials, rustc tracing, RDR readiness, network and artifact research)"
+publish = false
+
+# serde_json provides rigorously parsed Cargo metadata and build telemetry.
+# Existing storage-analysis commands retain their existing formats.
+[dependencies]
+serde_json = "1"

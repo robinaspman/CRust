@@ -1,0 +1,1709 @@
+{
+ "schema_version": 1,
+ "source": "Cargo.toml workspaces of 116 full clones (/home/robin/Downloads/rust-repos-staging), normal + build path deps",
+ "repos": [
+  {
+   "repo": "AeneasVerif__charon",
+   "crates": 6,
+   "depth": 3,
+   "chain": [
+    "charon",
+    "miniutil",
+    "minirust-rs"
+   ],
+   "edges": 7,
+   "hub": "rustc_trait_elaboration",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "AlexEne__twiggy",
+   "crates": 8,
+   "depth": 5,
+   "chain": [
+    "twiggy-wasm-api",
+    "twiggy-analyze",
+    "twiggy-opt",
+    "twiggy-traits",
+    "twiggy-ir"
+   ],
+   "edges": 17,
+   "hub": "twiggy-ir",
+   "hub_dependents": 5
+  },
+  {
+   "repo": "BurntSushi__ripgrep",
+   "crates": 11,
+   "depth": 5,
+   "chain": [
+    "ripgrep",
+    "grep",
+    "grep-printer",
+    "grep-searcher",
+    "grep-matcher"
+   ],
+   "edges": 16,
+   "hub": "grep-matcher",
+   "hub_dependents": 5
+  },
+  {
+   "repo": "Byron__dua-cli",
+   "crates": 2,
+   "depth": 2,
+   "chain": [
+    "dua-cli",
+    "dua-core"
+   ],
+   "edges": 1,
+   "hub": "dua-core",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "DioxusLabs__dioxus",
+   "crates": 118,
+   "depth": 13,
+   "chain": [
+    "windows-headless",
+    "dioxus",
+    "dioxus-fullstack",
+    "dioxus-fullstack-core",
+    "dioxus-document",
+    "dioxus-html",
+    "dioxus-hooks",
+    "dioxus-signals",
+    "dioxus-vdom",
+    "dioxus-vdom-macro",
+    "dioxus-rsx",
+    "dioxus-vdom-template",
+    "const-array-vec"
+   ],
+   "edges": 269,
+   "hub": "dioxus",
+   "hub_dependents": 52
+  },
+  {
+   "repo": "EmbarkStudios__cargo-deny",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "cargo-deny"
+   ],
+   "edges": 0,
+   "hub": "cargo-deny",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "PyO3__maturin",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "maturin"
+   ],
+   "edges": 0,
+   "hub": "maturin",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "PyO3__pyo3",
+   "crates": 12,
+   "depth": 4,
+   "chain": [
+    "pyo3_ui_tests",
+    "pyo3",
+    "pyo3-ffi",
+    "pyo3-build-config"
+   ],
+   "edges": 15,
+   "hub": "pyo3-build-config",
+   "hub_dependents": 6
+  },
+  {
+   "repo": "Rust-GPU__rust-cuda",
+   "crates": 33,
+   "depth": 5,
+   "chain": [
+    "vecadd",
+    "cuda_builder",
+    "rustc_codegen_nvvm",
+    "nvvm",
+    "cust_raw"
+   ],
+   "edges": 54,
+   "hub": "cuda_std",
+   "hub_dependents": 11
+  },
+  {
+   "repo": "Rust-GPU__rust-gpu",
+   "crates": 27,
+   "depth": 6,
+   "chain": [
+    "example-runner-cpu",
+    "sky-shader",
+    "shared",
+    "spirv-std",
+    "spirv-std-macros",
+    "spirv-std-types"
+   ],
+   "edges": 34,
+   "hub": "spirv-std",
+   "hub_dependents": 8
+  },
+  {
+   "repo": "TheDan64__inkwell",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "inkwell"
+   ],
+   "edges": 0,
+   "hub": "inkwell",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "actix__actix-web",
+   "crates": 10,
+   "depth": 1,
+   "chain": [
+    "awc"
+   ],
+   "edges": 0,
+   "hub": "actix-files",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "apache__arrow-rs",
+   "crates": 28,
+   "depth": 12,
+   "chain": [
+    "parquet_derive_test",
+    "parquet",
+    "parquet-variant-compute",
+    "arrow",
+    "arrow-csv",
+    "arrow-cast",
+    "arrow-ord",
+    "arrow-select",
+    "arrow-cmp",
+    "arrow-array",
+    "arrow-data",
+    "arrow-buffer"
+   ],
+   "edges": 109,
+   "hub": "arrow-schema",
+   "hub_dependents": 21
+  },
+  {
+   "repo": "apache__datafusion",
+   "crates": 51,
+   "depth": 17,
+   "chain": [
+    "ffi_module_loader",
+    "ffi_module_interface",
+    "datafusion-ffi",
+    "datafusion-proto",
+    "datafusion-catalog-listing",
+    "datafusion-catalog",
+    "datafusion-datasource",
+    "datafusion-session",
+    "datafusion-physical-plan",
+    "datafusion-functions",
+    "datafusion-execution",
+    "datafusion-expr",
+    "datafusion-functions-aggregate-common",
+    "datafusion-physical-expr-common",
+    "datafusion-proto-models",
+    "datafusion-proto-common",
+    "datafusion-common"
+   ],
+   "edges": 278,
+   "hub": "datafusion-common",
+   "hub_dependents": 36
+  },
+  {
+   "repo": "axodotdev__cargo-dist",
+   "crates": 3,
+   "depth": 2,
+   "chain": [
+    "cargo-dist",
+    "axoproject"
+   ],
+   "edges": 2,
+   "hub": "axoproject",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "bevyengine__bevy",
+   "crates": 101,
+   "depth": 24,
+   "chain": [
+    "bistro",
+    "mipmap_generator",
+    "bevy",
+    "bevy_dylib",
+    "bevy_internal",
+    "bevy_inspector",
+    "bevy_remote",
+    "bevy_dev_tools",
+    "bevy_ui_render",
+    "bevy_sprite_render",
+    "bevy_core_pipeline",
+    "bevy_light",
+    "bevy_gizmos",
+    "bevy_camera",
+    "bevy_window",
+    "bevy_image",
+    "bevy_asset",
+    "bevy_diagnostic",
+    "bevy_time",
+    "bevy_app",
+    "bevy_ecs",
+    "bevy_ecs_macros",
+    "bevy_ecs_macro_logic",
+    "bevy_macro_utils"
+   ],
+   "edges": 763,
+   "hub": "bevy_reflect",
+   "hub_dependents": 51
+  },
+  {
+   "repo": "biomejs__biome",
+   "crates": 113,
+   "depth": 25,
+   "chain": [
+    "xtask_codegen",
+    "biome_cli",
+    "biome_lsp",
+    "biome_service",
+    "biome_configuration",
+    "biome_configuration_macros",
+    "biome_html_analyze",
+    "biome_embeds",
+    "biome_module_graph",
+    "biome_astro_semantic",
+    "biome_js_semantic",
+    "biome_jsdoc_comment",
+    "biome_js_parser",
+    "biome_js_factory",
+    "biome_js_syntax",
+    "biome_aria",
+    "biome_aria_metadata",
+    "biome_deserialize",
+    "biome_json_parser",
+    "biome_languages",
+    "biome_fs",
+    "biome_diagnostics",
+    "biome_rowan",
+    "biome_text_edit",
+    "biome_text_size"
+   ],
+   "edges": 913,
+   "hub": "biome_rowan",
+   "hub_dependents": 85
+  },
+  {
+   "repo": "bootandy__dust",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "du-dust"
+   ],
+   "edges": 0,
+   "hub": "du-dust",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "bytecodealliance__cargo-component",
+   "crates": 2,
+   "depth": 2,
+   "chain": [
+    "cargo-component",
+    "cargo-component-core"
+   ],
+   "edges": 1,
+   "hub": "cargo-component-core",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "bytecodealliance__wasm-tools",
+   "crates": 12,
+   "depth": 2,
+   "chain": [
+    "test-programs",
+    "wit-dylib-ffi"
+   ],
+   "edges": 1,
+   "hub": "wit-dylib-ffi",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "bytecodealliance__wasmtime",
+   "crates": 41,
+   "depth": 3,
+   "chain": [
+    "winch-codegen",
+    "cranelift-assembler-x64",
+    "cranelift-assembler-x64-meta"
+   ],
+   "edges": 14,
+   "hub": "cranelift-isle",
+   "hub_dependents": 4
+  },
+  {
+   "repo": "bytecodealliance__wit-bindgen",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "wit-bindgen-cli"
+   ],
+   "edges": 0,
+   "hub": "wit-bindgen-cli",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "cargo-bins__cargo-binstall",
+   "crates": 15,
+   "depth": 6,
+   "chain": [
+    "cargo-binstall",
+    "binstalk",
+    "binstalk-fetchers",
+    "binstalk-git-repo-api",
+    "binstalk-downloader",
+    "binstalk-types"
+   ],
+   "edges": 31,
+   "hub": "binstalk-types",
+   "hub_dependents": 7
+  },
+  {
+   "repo": "casey__just",
+   "crates": 3,
+   "depth": 1,
+   "chain": [
+    "just"
+   ],
+   "edges": 0,
+   "hub": "just",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "clap-rs__clap",
+   "crates": 8,
+   "depth": 5,
+   "chain": [
+    "clap_complete_nushell",
+    "clap_complete",
+    "clap",
+    "clap_builder",
+    "clap_lex"
+   ],
+   "edges": 8,
+   "hub": "clap",
+   "hub_dependents": 3
+  },
+  {
+   "repo": "cognitive-engineering-lab__argus",
+   "crates": 5,
+   "depth": 4,
+   "chain": [
+    "argus-cli",
+    "argus-lib",
+    "argus-ser",
+    "argus-ext"
+   ],
+   "edges": 6,
+   "hub": "argus-ext",
+   "hub_dependents": 3
+  },
+  {
+   "repo": "creusot-rs__creusot",
+   "crates": 15,
+   "depth": 3,
+   "chain": [
+    "creusot-std",
+    "creusot-std-proc",
+    "pearlite-syn"
+   ],
+   "edges": 11,
+   "hub": "creusot-args",
+   "hub_dependents": 3
+  },
+  {
+   "repo": "cross-rs__cross",
+   "crates": 2,
+   "depth": 2,
+   "chain": [
+    "xtask",
+    "cross"
+   ],
+   "edges": 1,
+   "hub": "cross",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "crossbeam-rs__crossbeam",
+   "crates": 8,
+   "depth": 5,
+   "chain": [
+    "benchmarks",
+    "crossbeam",
+    "crossbeam-deque",
+    "crossbeam-epoch",
+    "crossbeam-utils"
+   ],
+   "edges": 15,
+   "hub": "crossbeam-utils",
+   "hub_dependents": 6
+  },
+  {
+   "repo": "dfir-dd__dionysos",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "dionysos"
+   ],
+   "edges": 0,
+   "hub": "dionysos",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "diesel-rs__diesel",
+   "crates": 41,
+   "depth": 6,
+   "chain": [
+    "sync-wrapper",
+    "diesel-async",
+    "diesel_migrations",
+    "diesel",
+    "diesel_derives",
+    "diesel_attribute_parser"
+   ],
+   "edges": 53,
+   "hub": "diesel",
+   "hub_dependents": 30
+  },
+  {
+   "repo": "dtolnay__cxx",
+   "crates": 8,
+   "depth": 3,
+   "chain": [
+    "cxx-test-suite",
+    "cxx",
+    "cxx-build"
+   ],
+   "edges": 7,
+   "hub": "cxxbridge-flags",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "dtolnay__proc-macro2",
+   "crates": 3,
+   "depth": 1,
+   "chain": [
+    "proc-macro2-ui-test"
+   ],
+   "edges": 0,
+   "hub": "bench-libproc-macro",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "dtolnay__quote",
+   "crates": 2,
+   "depth": 2,
+   "chain": [
+    "quote-benchmark",
+    "quote"
+   ],
+   "edges": 1,
+   "hub": "quote",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "dtolnay__syn",
+   "crates": 11,
+   "depth": 4,
+   "chain": [
+    "heapsize-example",
+    "heapsize",
+    "heapsize_derive",
+    "syn"
+   ],
+   "edges": 9,
+   "hub": "syn",
+   "hub_dependents": 5
+  },
+  {
+   "repo": "eddinos2__aletheia",
+   "crates": 3,
+   "depth": 3,
+   "chain": [
+    "aletheia-gui",
+    "aletheia-mcp",
+    "aletheia"
+   ],
+   "edges": 2,
+   "hub": "aletheia",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "egraphs-good__egg",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "egg"
+   ],
+   "edges": 0,
+   "hub": "egg",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "egraphs-good__egglog",
+   "crates": 9,
+   "depth": 7,
+   "chain": [
+    "egglog-wasm-example",
+    "egglog",
+    "egglog-bridge",
+    "egglog-core-relations",
+    "egglog-union-find",
+    "egglog-concurrency",
+    "egglog-numeric-id"
+   ],
+   "edges": 16,
+   "hub": "egglog-numeric-id",
+   "hub_dependents": 5
+  },
+  {
+   "repo": "facebookexperimental__MIRAI",
+   "crates": 10,
+   "depth": 3,
+   "chain": [
+    "taint",
+    "taint-error",
+    "mirai-annotations"
+   ],
+   "edges": 9,
+   "hub": "mirai-annotations",
+   "hub_dependents": 8
+  },
+  {
+   "repo": "ferrocene__ferrocene",
+   "crates": 144,
+   "depth": 22,
+   "chain": [
+    "rustc-main",
+    "rustc_driver",
+    "rustc_driver_impl",
+    "rustc_interface",
+    "rustc_codegen_llvm",
+    "rustc_codegen_ssa",
+    "rustc_metadata",
+    "rustc_expand",
+    "rustc_attr_parsing",
+    "rustc_parse",
+    "rustc_session",
+    "rustc_target",
+    "rustc_abi",
+    "rustc_errors",
+    "rustc_lint_defs",
+    "rustc_ast",
+    "rustc_ast_ir",
+    "rustc_span",
+    "rustc_data_structures",
+    "rustc_index",
+    "rustc_serialize",
+    "rustc_hashes"
+   ],
+   "edges": 785,
+   "hub": "rustc_span",
+   "hub_dependents": 55
+  },
+  {
+   "repo": "flamegraph-rs__flamegraph",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "flamegraph"
+   ],
+   "edges": 0,
+   "hub": "flamegraph",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "flux-rs__flux",
+   "crates": 26,
+   "depth": 8,
+   "chain": [
+    "flux-driver",
+    "flux-fhir-analysis",
+    "flux-infer",
+    "flux-middle",
+    "flux-rustc-bridge",
+    "flux-errors",
+    "flux-common",
+    "flux-config"
+   ],
+   "edges": 79,
+   "hub": "flux-macros",
+   "hub_dependents": 11
+  },
+  {
+   "repo": "gfx-rs__wgpu",
+   "crates": 35,
+   "depth": 8,
+   "chain": [
+    "wgpu-test",
+    "wgpu",
+    "wgpu-core",
+    "wgpu-core-deps-apple",
+    "wgpu-hal",
+    "wgpu-naga-bridge",
+    "naga",
+    "naga-types"
+   ],
+   "edges": 56,
+   "hub": "wgpu-hal",
+   "hub_dependents": 10
+  },
+  {
+   "repo": "google__autocxx",
+   "crates": 10,
+   "depth": 5,
+   "chain": [
+    "autocxx-mdbook-preprocessor",
+    "autocxx-integration-tests",
+    "autocxx",
+    "autocxx-macro",
+    "autocxx-parser"
+   ],
+   "edges": 12,
+   "hub": "autocxx-engine",
+   "hub_dependents": 4
+  },
+  {
+   "repo": "huggingface__candle",
+   "crates": 19,
+   "depth": 3,
+   "chain": [
+    "candle-wasm-example-whisper",
+    "candle-transformers",
+    "candle-nn"
+   ],
+   "edges": 26,
+   "hub": "candle-nn",
+   "hub_dependents": 14
+  },
+  {
+   "repo": "hyperium__hyper",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "hyper"
+   ],
+   "edges": 0,
+   "hub": "hyper",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "jonhoo__inferno",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "inferno"
+   ],
+   "edges": 0,
+   "hub": "inferno",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "meta__buck2",
+   "crates": 155,
+   "depth": 25,
+   "chain": [
+    "buck2",
+    "buck2_daemon",
+    "buck2_tenant_proxy",
+    "buck2_server",
+    "buck2_analysis",
+    "buck2_build_api",
+    "buck2_execute",
+    "remote_execution",
+    "buck2_re_configuration",
+    "buck2_common",
+    "buck2_events",
+    "buck2_cli_proto",
+    "buck2_fs",
+    "buck2_util",
+    "buck2_env",
+    "buck2_error",
+    "starlark_syntax",
+    "starlark_map",
+    "mini_map",
+    "mini_vec",
+    "pagable",
+    "static_interner",
+    "lock_free_hashtable",
+    "allocative",
+    "allocative_derive"
+   ],
+   "edges": 1251,
+   "hub": "dupe",
+   "hub_dependents": 83
+  },
+  {
+   "repo": "model-checking__kani",
+   "crates": 14,
+   "depth": 4,
+   "chain": [
+    "std",
+    "kani",
+    "kani_core",
+    "kani_macros"
+   ],
+   "edges": 9,
+   "hub": "kani_metadata",
+   "hub_dependents": 3
+  },
+  {
+   "repo": "mozilla__cargo-vet",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "cargo-vet"
+   ],
+   "edges": 0,
+   "hub": "cargo-vet",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "mozilla__cbindgen",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "cbindgen"
+   ],
+   "edges": 0,
+   "hub": "cbindgen",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "mozilla__grcov",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "grcov"
+   ],
+   "edges": 0,
+   "hub": "grcov",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "mozilla__sccache",
+   "crates": 2,
+   "depth": 1,
+   "chain": [
+    "sccache"
+   ],
+   "edges": 0,
+   "hub": "randomize_readdir",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "mozilla__uniffi-rs",
+   "crates": 88,
+   "depth": 12,
+   "chain": [
+    "uniffi-bindgen-tests-swift",
+    "uniffi-bindgen-tests",
+    "uniffi-bindgen-tests-mid-types",
+    "uniffi-bindgen-tests-external-types-source",
+    "uniffi",
+    "uniffi_macros",
+    "uniffi_build",
+    "uniffi_bindgen",
+    "uniffi_parse_rs",
+    "uniffi_meta",
+    "uniffi_pipeline",
+    "uniffi_internal_macros"
+   ],
+   "edges": 128,
+   "hub": "uniffi",
+   "hub_dependents": 71
+  },
+  {
+   "repo": "mstange__samply",
+   "crates": 13,
+   "depth": 7,
+   "chain": [
+    "benchmarks",
+    "dump-table",
+    "wholesym",
+    "samply-api",
+    "samply-symbols",
+    "samply-object",
+    "samply-debugid"
+   ],
+   "edges": 18,
+   "hub": "samply-debugid",
+   "hub_dependents": 5
+  },
+  {
+   "repo": "napi-rs__napi-rs",
+   "crates": 16,
+   "depth": 4,
+   "chain": [
+    "napi-shared-async-runtime-example",
+    "napi-async-runtime",
+    "napi",
+    "napi-build"
+   ],
+   "edges": 34,
+   "hub": "napi-derive",
+   "hub_dependents": 10
+  },
+  {
+   "repo": "nextest-rs__nextest",
+   "crates": 9,
+   "depth": 5,
+   "chain": [
+    "integration-tests",
+    "cargo-nextest",
+    "nextest-runner",
+    "nextest-filtering",
+    "nextest-metadata"
+   ],
+   "edges": 10,
+   "hub": "nextest-metadata",
+   "hub_dependents": 5
+  },
+  {
+   "repo": "nnethercote__dhat-rs",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "dhat"
+   ],
+   "edges": 0,
+   "hub": "dhat",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "obi1kenobi__cargo-semver-checks",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "cargo-semver-checks"
+   ],
+   "edges": 0,
+   "hub": "cargo-semver-checks",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "pkolaczk__fclones",
+   "crates": 2,
+   "depth": 1,
+   "chain": [
+    "gen-test-files"
+   ],
+   "edges": 0,
+   "hub": "fclones",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "pola-rs__polars",
+   "crates": 46,
+   "depth": 19,
+   "chain": [
+    "polars-runtime-compat",
+    "polars-python",
+    "polars",
+    "polars-sql",
+    "polars-lazy",
+    "polars-stream",
+    "polars-mem-engine",
+    "polars-expr",
+    "polars-time",
+    "polars-ops",
+    "polars-defs",
+    "polars-core",
+    "polars-row",
+    "polars-compute",
+    "polars-arrow",
+    "polars-buffer",
+    "polars-utils",
+    "polars-config",
+    "polars-error"
+   ],
+   "edges": 272,
+   "hub": "polars-error",
+   "hub_dependents": 26
+  },
+  {
+   "repo": "prusti__prusti",
+   "crates": 25,
+   "depth": 10,
+   "chain": [
+    "prusti-contracts-build",
+    "prusti",
+    "prusti-server",
+    "prusti-encoder",
+    "task-encoder",
+    "vir",
+    "ide",
+    "prusti-interface",
+    "tracing",
+    "proc-macro-tracing"
+   ],
+   "edges": 54,
+   "hub": "prusti-utils",
+   "hub_dependents": 8
+  },
+  {
+   "repo": "raviqqe__melior",
+   "crates": 2,
+   "depth": 2,
+   "chain": [
+    "melior",
+    "melior-macro"
+   ],
+   "edges": 1,
+   "hub": "melior-macro",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "rayon-rs__rayon",
+   "crates": 3,
+   "depth": 3,
+   "chain": [
+    "rayon-demo",
+    "rayon",
+    "rayon-core"
+   ],
+   "edges": 2,
+   "hub": "rayon-core",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "rome__tools",
+   "crates": 50,
+   "depth": 12,
+   "chain": [
+    "xtask_codegen",
+    "rome_cli",
+    "rome_lsp",
+    "rome_service",
+    "rome_js_analyze",
+    "rome_deserialize",
+    "rome_json_parser",
+    "rome_json_factory",
+    "rome_json_syntax",
+    "rome_rowan",
+    "rome_text_edit",
+    "rome_text_size"
+   ],
+   "edges": 235,
+   "hub": "rome_rowan",
+   "hub_dependents": 32
+  },
+  {
+   "repo": "rui314__mold",
+   "crates": 27,
+   "depth": 4,
+   "chain": [
+    "mold",
+    "mold-elf-arm32",
+    "mold-elf",
+    "mold-common"
+   ],
+   "edges": 48,
+   "hub": "mold-elf",
+   "hub_dependents": 21
+  },
+  {
+   "repo": "rust-embedded__cargo-binutils",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "cargo-binutils"
+   ],
+   "edges": 0,
+   "hub": "cargo-binutils",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-fuzz__afl.rs",
+   "crates": 3,
+   "depth": 2,
+   "chain": [
+    "cargo-afl",
+    "cargo-afl-common"
+   ],
+   "edges": 1,
+   "hub": "cargo-afl-common",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "rust-fuzz__cargo-fuzz",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "cargo-fuzz"
+   ],
+   "edges": 0,
+   "hub": "cargo-fuzz",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__backtrace-rs",
+   "crates": 3,
+   "depth": 2,
+   "chain": [
+    "cpp_smoke_test",
+    "backtrace"
+   ],
+   "edges": 1,
+   "hub": "backtrace",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "rust-lang__book",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "rust-book-tools"
+   ],
+   "edges": 0,
+   "hub": "rust-book-tools",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__cargo",
+   "crates": 28,
+   "depth": 5,
+   "chain": [
+    "xtask-lint-docs",
+    "cargo",
+    "cargo-util-config",
+    "cargo-util-terminal",
+    "cargo-util"
+   ],
+   "edges": 36,
+   "hub": "cargo-util",
+   "hub_dependents": 7
+  },
+  {
+   "repo": "rust-lang__chalk",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "chalk"
+   ],
+   "edges": 0,
+   "hub": "chalk",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__compiler-builtins",
+   "crates": 12,
+   "depth": 4,
+   "chain": [
+    "util",
+    "libm-test",
+    "libm-macros",
+    "api-list-common"
+   ],
+   "edges": 11,
+   "hub": "compiler_builtins",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "rust-lang__futures-rs",
+   "crates": 15,
+   "depth": 7,
+   "chain": [
+    "macro-tests",
+    "macro-reexport",
+    "futures",
+    "futures-executor",
+    "futures-util",
+    "futures-channel",
+    "futures-core"
+   ],
+   "edges": 35,
+   "hub": "futures-core",
+   "hub_dependents": 6
+  },
+  {
+   "repo": "rust-lang__goals",
+   "crates": 4,
+   "depth": 4,
+   "chain": [
+    "mdbook-goals",
+    "rust-project-goals-cli",
+    "rust-project-goals",
+    "rust-project-goals-json"
+   ],
+   "edges": 5,
+   "hub": "rust-project-goals",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "rust-lang__measureme",
+   "crates": 9,
+   "depth": 4,
+   "chain": [
+    "summarize",
+    "analyzeme",
+    "decodeme",
+    "measureme"
+   ],
+   "edges": 15,
+   "hub": "measureme",
+   "hub_dependents": 8
+  },
+  {
+   "repo": "rust-lang__miri",
+   "crates": 10,
+   "depth": 3,
+   "chain": [
+    "cargo-miri-test",
+    "exported_symbol",
+    "exported_symbol_dep"
+   ],
+   "edges": 7,
+   "hub": "issue_1567",
+   "hub_dependents": 1
+  },
+  {
+   "repo": "rust-lang__polonius",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "polonius"
+   ],
+   "edges": 0,
+   "hub": "polonius",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__reference",
+   "crates": 7,
+   "depth": 4,
+   "chain": [
+    "grammar-check",
+    "parser",
+    "grammar",
+    "diagnostics"
+   ],
+   "edges": 8,
+   "hub": "diagnostics",
+   "hub_dependents": 4
+  },
+  {
+   "repo": "rust-lang__regex",
+   "crates": 8,
+   "depth": 4,
+   "chain": [
+    "rure",
+    "regex",
+    "regex-automata",
+    "regex-syntax"
+   ],
+   "edges": 12,
+   "hub": "regex-syntax",
+   "hub_dependents": 4
+  },
+  {
+   "repo": "rust-lang__rust",
+   "crates": 146,
+   "depth": 22,
+   "chain": [
+    "rustc-main",
+    "rustc_driver",
+    "rustc_driver_impl",
+    "rustc_interface",
+    "rustc_codegen_llvm",
+    "rustc_codegen_ssa",
+    "rustc_metadata",
+    "rustc_expand",
+    "rustc_attr_parsing",
+    "rustc_parse",
+    "rustc_session",
+    "rustc_target",
+    "rustc_abi",
+    "rustc_errors",
+    "rustc_lint_defs",
+    "rustc_ast",
+    "rustc_ast_ir",
+    "rustc_span",
+    "rustc_data_structures",
+    "rustc_index",
+    "rustc_serialize",
+    "rustc_hashes"
+   ],
+   "edges": 791,
+   "hub": "rustc_span",
+   "hub_dependents": 55
+  },
+  {
+   "repo": "rust-lang__rust-analyzer",
+   "crates": 45,
+   "depth": 16,
+   "chain": [
+    "rust-analyzer",
+    "ide",
+    "ide-assists",
+    "ide-db",
+    "hir",
+    "hir-ide",
+    "hir-ty",
+    "hir-def",
+    "hir-expand",
+    "base-db",
+    "cfg",
+    "tt",
+    "span",
+    "syntax",
+    "parser",
+    "edition"
+   ],
+   "edges": 189,
+   "hub": "stdx",
+   "hub_dependents": 25
+  },
+  {
+   "repo": "rust-lang__rust-bindgen",
+   "crates": 6,
+   "depth": 2,
+   "chain": [
+    "bindgen-integration",
+    "bindgen"
+   ],
+   "edges": 2,
+   "hub": "bindgen",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "rust-lang__rust-clippy",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "clippy"
+   ],
+   "edges": 0,
+   "hub": "clippy",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__rustc-perf",
+   "crates": 5,
+   "depth": 4,
+   "chain": [
+    "site",
+    "collector",
+    "database",
+    "intern"
+   ],
+   "edges": 5,
+   "hub": "database",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "rust-lang__rustc_codegen_cranelift",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "rustc_codegen_cranelift"
+   ],
+   "edges": 0,
+   "hub": "rustc_codegen_cranelift",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__rustc_codegen_gcc",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "rustc_codegen_gcc"
+   ],
+   "edges": 0,
+   "hub": "rustc_codegen_gcc",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__rustfmt",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "rustfmt-nightly"
+   ],
+   "edges": 0,
+   "hub": "rustfmt-nightly",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-lang__rustup",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "rustup"
+   ],
+   "edges": 0,
+   "hub": "rustup",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rust-unofficial__awesome-rust",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "awesome-rust"
+   ],
+   "edges": 0,
+   "hub": "awesome-rust",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "rustls__rustls",
+   "crates": 15,
+   "depth": 4,
+   "chain": [
+    "rustls-ci-bench",
+    "rustls-test",
+    "rustls-ring",
+    "rustls"
+   ],
+   "edges": 31,
+   "hub": "rustls",
+   "hub_dependents": 14
+  },
+  {
+   "repo": "rustsec__rustsec",
+   "crates": 9,
+   "depth": 3,
+   "chain": [
+    "rustsec-admin",
+    "rustsec",
+    "cargo-lock"
+   ],
+   "edges": 9,
+   "hub": "cargo-lock",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "safer-rust__RAPx",
+   "crates": 2,
+   "depth": 1,
+   "chain": [
+    "rapx-macros"
+   ],
+   "edges": 0,
+   "hub": "rapx",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "seanmonstar__reqwest",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "reqwest"
+   ],
+   "edges": 0,
+   "hub": "reqwest",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "serde-rs__json",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "serde_json"
+   ],
+   "edges": 0,
+   "hub": "serde_json",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "serde-rs__serde",
+   "crates": 5,
+   "depth": 4,
+   "chain": [
+    "serde_test_suite",
+    "serde",
+    "serde_core",
+    "serde_derive"
+   ],
+   "edges": 4,
+   "hub": "serde_derive",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "servo__servo",
+   "crates": 10,
+   "depth": 1,
+   "chain": [
+    "style_tests"
+   ],
+   "edges": 0,
+   "hub": "servo-media-examples",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "sharkdp__hyperfine",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "hyperfine"
+   ],
+   "edges": 0,
+   "hub": "hyperfine",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "smol-rs__smol",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "smol"
+   ],
+   "edges": 0,
+   "hub": "smol",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "sslab-gatech__Rudra",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "rudra"
+   ],
+   "edges": 0,
+   "hub": "rudra",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "tauri-apps__tauri",
+   "crates": 25,
+   "depth": 6,
+   "chain": [
+    "api",
+    "tauri-plugin-sample",
+    "tauri",
+    "tauri-build",
+    "tauri-codegen",
+    "tauri-utils"
+   ],
+   "edges": 37,
+   "hub": "tauri-utils",
+   "hub_dependents": 10
+  },
+  {
+   "repo": "tokio-rs__axum",
+   "crates": 60,
+   "depth": 5,
+   "chain": [
+    "example-websockets",
+    "axum-extra",
+    "axum",
+    "tower-serve",
+    "axum-core"
+   ],
+   "edges": 68,
+   "hub": "axum",
+   "hub_dependents": 56
+  },
+  {
+   "repo": "tokio-rs__loom",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "loom"
+   ],
+   "edges": 0,
+   "hub": "loom",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "tokio-rs__tokio",
+   "crates": 10,
+   "depth": 2,
+   "chain": [
+    "tests-integration",
+    "tokio"
+   ],
+   "edges": 5,
+   "hub": "tokio",
+   "hub_dependents": 4
+  },
+  {
+   "repo": "tokio-rs__tracing",
+   "crates": 16,
+   "depth": 4,
+   "chain": [
+    "tracing-mock",
+    "tracing-subscriber",
+    "tracing",
+    "tracing-attributes"
+   ],
+   "edges": 23,
+   "hub": "tracing",
+   "hub_dependents": 7
+  },
+  {
+   "repo": "tower-rs__tower",
+   "crates": 4,
+   "depth": 2,
+   "chain": [
+    "tower-test",
+    "tower-layer"
+   ],
+   "edges": 4,
+   "hub": "tower-layer",
+   "hub_dependents": 2
+  },
+  {
+   "repo": "tpt-solutions__tpt-moira",
+   "crates": 6,
+   "depth": 4,
+   "chain": [
+    "tpt-moira",
+    "tpt-moira-lachesis",
+    "tpt-moira-atropos",
+    "tpt-moira-clotho"
+   ],
+   "edges": 6,
+   "hub": "tpt-moira-clotho",
+   "hub_dependents": 3
+  },
+  {
+   "repo": "tracel-ai__burn",
+   "crates": 64,
+   "depth": 16,
+   "chain": [
+    "remote-mnist",
+    "mnist",
+    "burn",
+    "burn-train",
+    "burn-nn",
+    "burn-linalg",
+    "burn-core",
+    "burn-instrument",
+    "burn-tensor",
+    "burn-dispatch",
+    "burn-capture",
+    "burn-router",
+    "burn-fusion",
+    "burn-ir",
+    "burn-backend",
+    "burn-std"
+   ],
+   "edges": 181,
+   "hub": "burn",
+   "hub_dependents": 22
+  },
+  {
+   "repo": "trailofbits__dylint",
+   "crates": 10,
+   "depth": 3,
+   "chain": [
+    "dylint_testing",
+    "dylint",
+    "dylint_internal"
+   ],
+   "edges": 9,
+   "hub": "dylint_internal",
+   "hub_dependents": 7
+  },
+  {
+   "repo": "transact-rs__sqlx",
+   "crates": 30,
+   "depth": 8,
+   "chain": [
+    "sqlx-example-postgres-multi-tenant",
+    "sqlx-example-postgres-multi-tenant-payments",
+    "sqlx-example-postgres-multi-tenant-accounts",
+    "sqlx",
+    "sqlx-macros",
+    "sqlx-macros-core",
+    "sqlx-mysql",
+    "sqlx-core"
+   ],
+   "edges": 45,
+   "hub": "sqlx",
+   "hub_dependents": 23
+  },
+  {
+   "repo": "verus-lang__verus",
+   "crates": 17,
+   "depth": 3,
+   "chain": [
+    "rust_verify_test",
+    "vir",
+    "air"
+   ],
+   "edges": 9,
+   "hub": "air",
+   "hub_dependents": 3
+  },
+  {
+   "repo": "wasm-bindgen__wasm-bindgen",
+   "crates": 55,
+   "depth": 7,
+   "chain": [
+    "without-a-bundler-no-modules",
+    "web-sys",
+    "js-sys",
+    "wasm-bindgen",
+    "wasm-bindgen-macro",
+    "wasm-bindgen-macro-support",
+    "wasm-bindgen-shared"
+   ],
+   "edges": 117,
+   "hub": "wasm-bindgen",
+   "hub_dependents": 45
+  },
+  {
+   "repo": "wasm-bindgen__wasm-pack",
+   "crates": 1,
+   "depth": 1,
+   "chain": [
+    "wasm-pack"
+   ],
+   "edges": 0,
+   "hub": "wasm-pack",
+   "hub_dependents": 0
+  },
+  {
+   "repo": "wasmerio__wasmer",
+   "crates": 35,
+   "depth": 10,
+   "chain": [
+    "wasmer-cli",
+    "wasmer-c-api-imports",
+    "wasmer-wasix",
+    "wasmer-journal",
+    "wasmer-wasix-types",
+    "wasmer",
+    "wasmer-compiler-cranelift",
+    "wasmer-compiler",
+    "wasmer-vm",
+    "wasmer-types"
+   ],
+   "edges": 100,
+   "hub": "wasmer",
+   "hub_dependents": 13
+  },
+  {
+   "repo": "wild-linker__wild",
+   "crates": 7,
+   "depth": 3,
+   "chain": [
+    "wild-linker",
+    "libwild",
+    "linker-layout"
+   ],
+   "edges": 7,
+   "hub": "linker-layout",
+   "hub_dependents": 2
+  }
+ ]
+}

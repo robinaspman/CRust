@@ -1,0 +1,68 @@
+PASS Cargo.toml
+PASS README.md
+PASS src/main.rs
+PASS src/scan.rs
+PASS src/snapshot.rs
+PASS src/util.rs
+PASS src/advisor.rs
+PASS src/compression.rs
+PASS src/benchmark.rs
+PASS src/impact.rs
+PASS src/trace.rs
+PASS src/trial.rs
+PASS src/matrix.rs
+PASS src/artifact.rs
+PASS src/fingerprint.rs
+PASS src/interface.rs
+PASS src/rebuild_log.rs
+PASS src/rustdoc_api.rs
+PASS tests/cli_smoke.rs
+PASS tests/fixtures/metadata.json
+PASS tests/fixtures/cargo-fingerprint-sample.log
+PASS tests/fixtures/interface/before.json
+PASS tests/fixtures/interface/after-same.json
+PASS tests/fixtures/interface/after-api-change.json
+PASS tests/fixtures/interface/after-toolchain-change.json
+PASS examples/rebuild-workspace/Cargo.toml
+PASS examples/rebuild-workspace/Cargo.lock
+PASS examples/rebuild-workspace/core/Cargo.toml
+PASS examples/rebuild-workspace/core/src/lib.rs
+PASS examples/rebuild-workspace/adapter/Cargo.toml
+PASS examples/rebuild-workspace/adapter/src/lib.rs
+PASS examples/rebuild-workspace/app/Cargo.toml
+PASS examples/rebuild-workspace/app/src/main.rs
+PASS examples/rebuild-workspace/isolated/Cargo.toml
+PASS examples/rebuild-workspace/isolated/src/lib.rs
+PASS examples/REBUILD_EXPERIMENT.md
+PASS examples/COMPATIBILITY_EXPERIMENT.md
+PASS examples/ARTIFACT_EVIDENCE_EXPERIMENT.md
+PASS docs/CRust_3_0_ENGINEERING_PLAN.md
+PASS docs/CRust_4_0_ENGINEERING_PLAN.md
+PASS docs/CRust_5_0_ENGINEERING_PLAN.md
+PASS docs/CRust_6_0_ENGINEERING_PLAN.md
+PASS docs/CRust_7_0_ENGINEERING_PLAN.md
+PASS docs/CRust_8_0_ENGINEERING_PLAN.md
+PASS docs/CRust_9_0_ENGINEERING_PLAN.md
+PASS docs/CRust_10_0_ENGINEERING_PLAN.md
+PASS docs/CRust_11_0_ENGINEERING_PLAN.md
+PASS examples/FINGERPRINT_EVIDENCE_EXPERIMENT.md
+PASS examples/INTERFACE_EVIDENCE_EXPERIMENT.md
+PASS examples/RUSTDOC_PROBE_EXPERIMENT.md
+PASS docs/SAFE_ENGINEERING.md
+PASS docs/CHANGELOG.md
+PASS docs/UPSTREAM_ALIGNMENT.md
+PASS docs/RUST_ECOSYSTEM_ATLAS.md
+PASS .github/workflows/ci.yml
+PASS .github/workflows/nightly-rustdoc.yml
+PASS tests/fixtures/rustdoc/before.json
+PASS tests/fixtures/rustdoc/after-same.json
+PASS tests/fixtures/rustdoc/after-signature-change.json
+PASS all Cargo manifest and lockfile TOML syntax
+PASS fixture graph expected downstream closure
+PASS command dispatch and 84 Rust test declarations
+PASS five scenario identifiers, artifact + fingerprint evidence, and report writers
+PASS CI configuration markers
+NOTE: Rust syntax, cargo build, cargo test, CI results and performance remain UNVERIFIED.
+PASS CRust 11.0 rustdoc evidence, isolated fixture and nightly CI markers
+PASS CRust 12.0 source-fetcher integration and 84-item problem inventory
+PASS CRust 13.0 cross-language atlas, 29 candidate registry and 84-issue crosswalk

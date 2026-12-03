@@ -1,0 +1,3194 @@
+[
+ {
+  "repo": "AeneasVerif__charon",
+  "toolchain": {
+   "channel": "[toolchain]\nchannel = \"nightly-2026-11-25\"\ncomponents = [ \"rustc-dev\", \"llvm-tools\", \"rust-src\", \"miri\" ]\ntargets = [\n    \"aarch64-apple-darwin\",\n    \"aarch64-unknown-linux-gnu\",\n    \"i686-unknown-linux-gnu\",\n    \"powerpc64-unknown-linux-gnu\",\n    \"riscv64gc-unknown-none-elf\",\n    \"x86_64-apple-darwin\",\n    \"x86_64-pc-windows-msvc\",\n    \"x86_64-unknown-linux-gnu\",\n]"
+  }
+ },
+ {
+  "repo": "AlexEne__twiggy",
+  "profiles": {
+   "release": {
+    "codegen-units": 1,
+    "debug": true,
+    "incremental": false,
+    "lto": true,
+    "opt-level": "s"
+   }
+  },
+  "resolver": null,
+  "members": 8,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "BurntSushi__ripgrep",
+  "profiles": {
+   "release": {
+    "debug": 1
+   },
+   "release-lto": {
+    "inherits": "release",
+    "opt-level": 3,
+    "debug": "none",
+    "strip": "symbols",
+    "debug-assertions": false,
+    "overflow-checks": false,
+    "lto": "fat",
+    "panic": "abort",
+    "incremental": false,
+    "codegen-units": 1
+   },
+   "deb": {
+    "inherits": "release-lto"
+   }
+  },
+  "resolver": null,
+  "members": 9,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "target": {
+    "cfg(all(target_os = \"windows\", target_env = \"msvc\"))": {
+     "rustflags": [
+      "-C",
+      "target-feature=+crt-static",
+      "-C",
+      "link-arg=/DELAYLOAD:userenv.dll",
+      "-C",
+      "link-arg=delayimp.lib"
+     ]
+    },
+    "x86_64-unknown-linux-musl": {
+     "rustflags": [
+      "-C",
+      "target-feature=+crt-static",
+      "-C",
+      "link-self-contained=yes"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "repo": "Byron__dua-cli",
+  "profiles": {
+   "release": {
+    "panic": "abort",
+    "incremental": false,
+    "overflow-checks": false,
+    "lto": "fat",
+    "build-override": {
+     "opt-level": 3
+    }
+   }
+  },
+  "resolver": "3",
+  "members": 1,
+  "workspace_deps": 2,
+  "workspace_lints": [
+   "clippy"
+  ]
+ },
+ {
+  "repo": "DioxusLabs__dioxus",
+  "profiles": {
+   "dev": {
+    "debug": "line-tables-only",
+    "package": {
+     "walrus": {
+      "opt-level": 3
+     },
+     "dioxus-vdom-fuzz": {
+      "opt-level": 3
+     },
+     "cross-tls-crate": {
+      "opt-level": 2
+     },
+     "cross-tls-crate-dylib": {
+      "opt-level": 2
+     }
+    }
+   },
+   "release": {
+    "incremental": true
+   },
+   "wasm-split-release": {
+    "inherits": "release",
+    "opt-level": "z",
+    "lto": true,
+    "debug": true
+   },
+   "cli-release-dev": {
+    "inherits": "release",
+    "opt-level": 3,
+    "incremental": true
+   },
+   "release-max-opt": {
+    "inherits": "release",
+    "lto": true,
+    "codegen-units": 1
+   },
+   "release-unoptimized": {
+    "inherits": "dev",
+    "debug-assertions": false,
+    "incremental": true
+   },
+   "wasm-dev": {
+    "inherits": "dev",
+    "opt-level": 1
+   },
+   "server-dev": {
+    "inherits": "dev"
+   },
+   "android-dev": {
+    "inherits": "dev"
+   }
+  },
+  "resolver": "2",
+  "members": 99,
+  "workspace_deps": 215,
+  "workspace_lints": []
+ },
+ {
+  "repo": "EmbarkStudios__cargo-deny",
+  "profiles": {
+   "dev": {
+    "package": {
+     "insta": {
+      "opt-level": 3
+     },
+     "similar": {
+      "opt-level": 3
+     }
+    }
+   },
+   "release": {
+    "lto": "fat",
+    "strip": "symbols",
+    "codegen-units": 1
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "target": {
+    "cfg(all())": {
+     "rustflags": [
+      "-Dunsafe_code",
+      "-Wunexpected_cfgs",
+      "-Wclippy::all",
+      "-Wclippy::await_holding_lock",
+      "-Wclippy::char_lit_as_u8",
+      "-Wclippy::checked_conversions",
+      "-Wclippy::dbg_macro",
+      "-Wclippy::debug_assert_with_mut_call",
+      "-Wclippy::doc_markdown",
+      "-Wclippy::enum_glob_use",
+      "-Wclippy::exit",
+      "-Wclippy::expl_impl_clone_on_copy",
+      "-Wclippy::explicit_deref_methods",
+      "-Wclippy::explicit_into_iter_loop",
+      "-Wclippy::fallible_impl_from",
+      "-Wclippy::filter_map_next",
+      "-Wclippy::flat_map_option",
+      "-Wclippy::float_cmp_const",
+      "-Wclippy::fn_params_excessive_bools",
+      "-Wclippy::if_let_mutex",
+      "-Wclippy::implicit_clone",
+      "-Wclippy::imprecise_flops",
+      "-Wclippy::inefficient_to_string",
+      "-Wclippy::invalid_upcast_comparisons",
+      "-Wclippy::large_digit_groups",
+      "-Wclippy::large_stack_arrays",
+      "-Wclippy::large_types_passed_by_value",
+      "-Wclippy::let_unit_value",
+      "-Wclippy::linkedlist",
+      "-Wclippy::lossy_float_literal",
+      "-Wclippy::macro_use_imports",
+      "-Wclippy::manual_ok_or",
+      "-Wclippy::map_err_ignore",
+      "-Wclippy::map_flatten",
+      "-Wclippy::map_unwrap_or",
+      "-Wclippy::match_same_arms",
+      "-Wclippy::match_wild_err_arm",
+      "-Wclippy::match_wildcard_for_single_variants",
+      "-Wclippy::mem_forget",
+      "-Wclippy::missing_enforced_import_renames",
+      "-Wclippy::mut_mut",
+      "-Wclippy::mutex_integer",
+      "-Wclippy::needless_borrow",
+      "-Wclippy::needless_continue",
+      "-Wclippy::needless_for_each",
+      "-Wclippy::option_option",
+      "-Wclippy::path_buf_push_overwrite",
+      "-Wclippy::ptr_as_ptr",
+      "-Wclippy::rc_mutex",
+      "-Wclippy::ref_option_ref",
+      "-Wclippy::rest_pat_in_fully_bound_structs",
+      "-Wclippy::same_functions_in_if_condition",
+      "-Wclippy::semicolon_if_nothing_returned",
+      "-Wclippy::single_match_else",
+      "-Wclippy::string_add_assign",
+      "-Wclippy::string_add",
+      "-Wclippy::string_lit_as_bytes",
+      "-Wclippy::todo",
+      "-Wclippy::trait_duplication_in_bounds",
+      "-Wclippy::unimplemented",
+      "-Wclippy::unnested_or_patterns",
+      "-Wclippy::unused_self",
+      "-Wclippy::useless_transmute",
+      "-Wclippy::verbose_file_reads",
+      "-Wclippy::zero_sized_map_values",
+      "-Wfuture_incompatible",
+      "-Wnonstandard_style",
+      "-Wrust_2018_idioms"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "repo": "PyO3__maturin",
+  "profiles": {
+   "profiling": {
+    "inherits": "release",
+    "debug": true
+   },
+   "dev": {
+    "package": {
+     "miniz_oxide": {
+      "opt-level": 3
+     },
+     "cab": {
+      "opt-level": 3
+     },
+     "msi": {
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "nextest": {
+   "profiles": [
+    "default"
+   ],
+   "test_groups": [
+    "conda"
+   ]
+  }
+ },
+ {
+  "repo": "PyO3__pyo3",
+  "profiles": {},
+  "resolver": null,
+  "members": 8,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust",
+   "rustdoc"
+  ]
+ },
+ {
+  "repo": "Rust-GPU__rust-cuda",
+  "profiles": {
+   "dev": {
+    "package": {
+     "rustc_codegen_nvvm": {
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 33,
+  "workspace_deps": 3,
+  "workspace_lints": [],
+  "cargo_config": {
+   "alias": {
+    "xtask": "run -p xtask --bin xtask --",
+    "compiletest": "run --release -p compiletests --"
+   }
+  },
+  "toolchain": {
+   "channel": "nightly-2026-04-02",
+   "components": [
+    "clippy",
+    "llvm-tools-preview",
+    "rust-src",
+    "rustc-dev",
+    "rustfmt",
+    "rust-analyzer"
+   ]
+  }
+ },
+ {
+  "repo": "Rust-GPU__rust-gpu",
+  "profiles": {
+   "release": {
+    "incremental": true,
+    "codegen-units": 256,
+    "build-override": {
+     "opt-level": 3,
+     "incremental": true,
+     "codegen-units": 256
+    }
+   },
+   "dev": {
+    "codegen-units": 1
+   }
+  },
+  "resolver": "2",
+  "members": 26,
+  "workspace_deps": 39,
+  "workspace_lints": [
+   "rust"
+  ],
+  "cargo_config": {
+   "target": {
+    "cfg(target_arch = \"wasm32\")": {
+     "rustflags": [
+      "--cfg=web_sys_unstable_apis"
+     ]
+    },
+    "x86_64-pc-windows-msvc": {
+     "linker": "rust-lld.exe",
+     "rustflags": [
+      "-Zshare-generics=n"
+     ]
+    },
+    "cfg(all())": {
+     "rustflags": [
+      "-Dunsafe_code",
+      "-Wclippy::all",
+      "-Wclippy::await_holding_lock",
+      "-Wclippy::char_lit_as_u8",
+      "-Wclippy::checked_conversions",
+      "-Wclippy::dbg_macro",
+      "-Wclippy::debug_assert_with_mut_call",
+      "-Wclippy::doc_markdown",
+      "-Wclippy::empty_enums",
+      "-Wclippy::enum_glob_use",
+      "-Wclippy::exit",
+      "-Wclippy::expl_impl_clone_on_copy",
+      "-Wclippy::explicit_deref_methods",
+      "-Wclippy::explicit_into_iter_loop",
+      "-Wclippy::fallible_impl_from",
+      "-Wclippy::filter_map_next",
+      "-Wclippy::flat_map_option",
+      "-Wclippy::float_cmp_const",
+      "-Wclippy::fn_params_excessive_bools",
+      "-Wclippy::if_let_mutex",
+      "-Wclippy::implicit_clone",
+      "-Wclippy::imprecise_flops",
+      "-Wclippy::inefficient_to_string",
+      "-Wclippy::invalid_upcast_comparisons",
+      "-Wclippy::large_digit_groups",
+      "-Wclippy::large_stack_arrays",
+      "-Wclippy::large_types_passed_by_value",
+      "-Wclippy::let_unit_value",
+      "-Wclippy::linkedlist",
+      "-Wclippy::lossy_float_literal",
+      "-Wclippy::macro_use_imports",
+      "-Wclippy::manual_ok_or",
+      "-Wclippy::map_err_ignore",
+      "-Wclippy::map_flatten",
+      "-Wclippy::map_unwrap_or",
+      "-Wclippy::match_same_arms",
+      "-Wclippy::match_wild_err_arm",
+      "-Wclippy::match_wildcard_for_single_variants",
+      "-Wclippy::mem_forget",
+      "-Wclippy::missing_enforced_import_renames",
+      "-Wclippy::mut_mut",
+      "-Wclippy::mutex_integer",
+      "-Wclippy::needless_borrow",
+      "-Wclippy::needless_continue",
+      "-Wclippy::needless_for_each",
+      "-Wclippy::option_option",
+      "-Wclippy::path_buf_push_overwrite",
+      "-Wclippy::ptr_as_ptr",
+      "-Wclippy::rc_mutex",
+      "-Wclippy::ref_option_ref",
+      "-Wclippy::rest_pat_in_fully_bound_structs",
+      "-Wclippy::same_functions_in_if_condition",
+      "-Wclippy::semicolon_if_nothing_returned",
+      "-Wclippy::single_match_else",
+      "-Wclippy::string_add_assign",
+      "-Wclippy::string_add",
+      "-Wclippy::string_lit_as_bytes",
+      "-Wclippy::todo",
+      "-Wclippy::trait_duplication_in_bounds",
+      "-Wclippy::unimplemented",
+      "-Wclippy::unnested_or_patterns",
+      "-Wclippy::unused_self",
+      "-Wclippy::useless_transmute",
+      "-Wclippy::verbose_file_reads",
+      "-Wclippy::zero_sized_map_values",
+      "-Wfuture_incompatible",
+      "-Wnonstandard_style",
+      "-Wrust_2018_idioms",
+      "-Aunsafe_code"
+     ]
+    }
+   },
+   "alias": {
+    "xtask": "run --package xtask --",
+    "build-test-shader": "xtask test-build",
+    "compiletest": "run --release -p compiletests --",
+    "difftest": "nextest run --release -P difftests -p difftests",
+    "run-wasm": [
+     "run",
+     "--release",
+     "-p",
+     "run-wasm",
+     "--"
+    ]
+   }
+  },
+  "toolchain": {
+   "channel": "nightly-2026-08-15",
+   "components": [
+    "rust-src",
+    "rustc-dev",
+    "llvm-tools"
+   ]
+  },
+  "nextest": {
+   "profiles": [
+    "default",
+    "difftest-runner",
+    "difftests"
+   ],
+   "test_groups": []
+  }
+ },
+ {
+  "repo": "TheDan64__inkwell",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "actix__actix-web",
+  "profiles": {
+   "dev": {
+    "debug": 0
+   },
+   "release": {
+    "lto": true,
+    "opt-level": 3,
+    "codegen-units": 1
+   }
+  },
+  "resolver": "2",
+  "members": 10,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "apache__arrow-rs",
+  "profiles": {
+   "profiling": {
+    "inherits": "release",
+    "debug": true,
+    "strip": false
+   }
+  },
+  "resolver": "3",
+  "members": 28,
+  "workspace_deps": 27,
+  "workspace_lints": [
+   "clippy",
+   "rust",
+   "rustdoc"
+  ],
+  "toolchain": {
+   "channel": "1.100.0",
+   "components": [
+    "rustfmt",
+    "clippy"
+   ]
+  },
+  "nextest": {
+   "profiles": [
+    "default-miri"
+   ],
+   "test_groups": []
+  }
+ },
+ {
+  "repo": "apache__datafusion",
+  "profiles": {
+   "dev": {
+    "debug": "line-tables-only"
+   },
+   "dbg": {
+    "inherits": "dev",
+    "debug": true
+   },
+   "release": {
+    "codegen-units": 1,
+    "lto": true,
+    "strip": true
+   },
+   "release-nonlto": {
+    "inherits": "release",
+    "codegen-units": 16,
+    "lto": false,
+    "strip": false
+   },
+   "profiling": {
+    "inherits": "release",
+    "debug": true,
+    "strip": false
+   },
+   "ci-optimized": {
+    "inherits": "release",
+    "debug-assertions": true,
+    "codegen-units": 16,
+    "lto": "thin"
+   },
+   "ci": {
+    "inherits": "dev",
+    "debug": false,
+    "incremental": false,
+    "package": {
+     "*": {
+      "debug": false,
+      "debug-assertions": false,
+      "strip": "debuginfo",
+      "incremental": false
+     }
+    }
+   },
+   "ci-bench": {
+    "inherits": "ci",
+    "opt-level": 1
+   }
+  },
+  "resolver": "2",
+  "members": 51,
+  "workspace_deps": 100,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "alias": {
+    "xtask": "run --quiet --locked --package datafusion-xtask --",
+    "ci-step": "run --quiet --locked --package datafusion-xtask -- ci step"
+   }
+  },
+  "toolchain": {
+   "channel": "1.99.1",
+   "components": [
+    "rustfmt",
+    "clippy"
+   ]
+  }
+ },
+ {
+  "repo": "axodotdev__cargo-dist",
+  "profiles": {
+   "dev": {
+    "debug": "limited",
+    "lto": false,
+    "package": {
+     "*": {
+      "opt-level": 2
+     }
+    }
+   },
+   "dist": {
+    "inherits": "release",
+    "lto": "thin"
+   }
+  },
+  "resolver": "2",
+  "members": 3,
+  "workspace_deps": 47,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "1.97",
+   "components": [
+    "rustc",
+    "cargo",
+    "rust-std",
+    "clippy",
+    "rustfmt"
+   ]
+  }
+ },
+ {
+  "repo": "bevyengine__bevy",
+  "profiles": {
+   "wasm-release": {
+    "inherits": "release",
+    "opt-level": "z",
+    "lto": "fat",
+    "codegen-units": 1
+   },
+   "stress-test": {
+    "inherits": "release",
+    "lto": "fat",
+    "panic": "abort"
+   },
+   "dev": {
+    "package": {
+     "bevy_mobile_example": {
+      "strip": true
+     }
+    }
+   }
+  },
+  "resolver": "3",
+  "members": 15,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "biomejs__biome",
+  "profiles": {
+   "dev": {
+    "debug": "line-tables-only",
+    "split-debuginfo": "unpacked",
+    "package": {
+     "*": {
+      "debug": false
+     },
+     "biome_wasm": {
+      "opt-level": "s",
+      "debug": true
+     },
+     "insta": {
+      "opt-level": 3
+     },
+     "similar": {
+      "opt-level": 3
+     }
+    }
+   },
+   "release": {
+    "package": {
+     "biome_wasm": {
+      "opt-level": 3,
+      "debug": false
+     }
+    }
+   },
+   "test": {
+    "package": {
+     "biome_wasm": {
+      "opt-level": "s",
+      "debug": true
+     }
+    }
+   },
+   "debugging": {
+    "inherits": "dev",
+    "debug": true
+   },
+   "release-with-debug": {
+    "inherits": "release",
+    "debug": true
+   }
+  },
+  "resolver": "2",
+  "members": 6,
+  "workspace_deps": 213,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "target": {
+    "wasm32-unknown-unknown": {
+     "rustflags": [
+      "--cfg",
+      "getrandom_backend=\"wasm_js\"",
+      "-C",
+      "link-arg=-zstack-size=67108864"
+     ]
+    }
+   },
+   "alias": {
+    "biome-cli": "run -p biome_cli --release --",
+    "biome-cli-dev": "run -p biome_cli --",
+    "codegen": "run -p xtask_codegen --",
+    "codegen-bindings": "run -p xtask_codegen --features schema -- bindings",
+    "codegen-configuration": "run -p xtask_codegen --features configuration -- configuration",
+    "codegen-license": "run -p xtask_codegen --features license -- license",
+    "codegen-migrate": "run -p xtask_codegen --features configuration -- migrate-eslint",
+    "codegen-rules-metadata": "run -p xtask_codegen --features rules_metadata -- rules-metadata",
+    "codegen-schema": "run -p xtask_codegen --features schema -- schema",
+    "contributors": "run -p xtask_contributors --",
+    "coverage": "run -p xtask_coverage --profile=release-with-debug --",
+    "documentation": "    doc -p biome_*formatter -p biome_control_flow -p biome_analyze -p biome_*analyze -p biome_*_syntax -p biome_*_factory -p biome_diagnostics -p biome_service -p biome_cli -p biome_console -p biome_*parser -p biome_text_edit -p biome_text_size -p biome_js_semantic -p biome_markup -p biome_rowan\n    -p biome_string_case -p biome_configuration --no-deps\n",
+    "format": "fmt --all --verbose",
+    "lint": "clippy --workspace --all-features --all-targets -- --deny warnings",
+    "new-crate": "run -p xtask_codegen -- new-crate"
+   },
+   "profile": {
+    "release": {
+     "lto": true
+    }
+   }
+  },
+  "toolchain": {
+   "profile": "default",
+   "channel": "1.100.1",
+   "targets": [
+    "wasm32-unknown-unknown"
+   ]
+  }
+ },
+ {
+  "repo": "bootandy__dust",
+  "profiles": {
+   "release": {
+    "codegen-units": 1,
+    "lto": true,
+    "strip": true
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "bytecodealliance__cargo-component",
+  "profiles": {
+   "release": {
+    "panic": "abort",
+    "lto": true,
+    "codegen-units": 1,
+    "strip": "debuginfo"
+   }
+  },
+  "resolver": null,
+  "members": 1,
+  "workspace_deps": 46,
+  "workspace_lints": []
+ },
+ {
+  "repo": "bytecodealliance__wasm-tools",
+  "profiles": {},
+  "resolver": null,
+  "members": 10,
+  "workspace_deps": 49,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "bytecodealliance__wasmtime",
+  "profiles": {
+   "release": {
+    "build-override": {
+     "opt-level": 0
+    },
+    "package": {
+     "wasi-preview1-component-adapter": {
+      "opt-level": "s",
+      "strip": "debuginfo"
+     }
+    }
+   },
+   "dev": {
+    "package": {
+     "wasi-preview1-component-adapter": {
+      "incremental": false,
+      "opt-level": "s",
+      "debug-assertions": false,
+      "overflow-checks": false
+     },
+     "wit-bindgen": {
+      "incremental": false,
+      "debug-assertions": false,
+      "overflow-checks": false,
+      "opt-level": "s"
+     },
+     "tokio": {
+      "overflow-checks": false
+     },
+     "wasmtime-cli": {
+      "opt-level": 0
+     }
+    }
+   },
+   "profiling": {
+    "inherits": "bench",
+    "debug": "line-tables-only"
+   },
+   "fastest-runtime": {
+    "inherits": "release",
+    "codegen-units": 1,
+    "lto": true
+   }
+  },
+  "resolver": "2",
+  "members": 34,
+  "workspace_deps": 161,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "bytecodealliance__wit-bindgen",
+  "profiles": {},
+  "resolver": "2",
+  "members": 0,
+  "workspace_deps": 29,
+  "workspace_lints": [
+   "clippy"
+  ]
+ },
+ {
+  "repo": "cargo-bins__cargo-binstall",
+  "profiles": {
+   "release": {
+    "opt-level": "z",
+    "lto": true,
+    "codegen-units": 1,
+    "panic": "abort",
+    "strip": "symbols",
+    "build-override": {
+     "inherits": "dev.build-override"
+    },
+    "package": {
+     "zlib-rs": {
+      "opt-level": 3
+     },
+     "miniz_oxide": {
+      "opt-level": 3
+     }
+    }
+   },
+   "dev": {
+    "opt-level": 0,
+    "debug": "line-tables-only",
+    "lto": false,
+    "debug-assertions": true,
+    "overflow-checks": true,
+    "codegen-units": 32,
+    "package": {
+     "*": {
+      "opt-level": 3
+     },
+     "astral-tokio-tar": {
+      "opt-level": "z"
+     },
+     "binstall-tar": {
+      "opt-level": "z"
+     }
+    },
+    "build-override": {
+     "inherits": "dev",
+     "debug": false,
+     "debug-assertions": false,
+     "overflow-checks": false,
+     "incremental": false
+    }
+   },
+   "check-only": {
+    "inherits": "dev",
+    "debug": false,
+    "debug-assertions": false,
+    "overflow-checks": false,
+    "panic": "abort",
+    "build-override": {
+     "inherits": "check-only"
+    },
+    "package": {
+     "*": {
+      "inherits": "check-only"
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 15,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "stable",
+   "profile": "minimal",
+   "components": [
+    "rustfmt",
+    "clippy"
+   ]
+  },
+  "nextest": {
+   "profiles": [
+    "default"
+   ],
+   "test_groups": [
+    "rate-limited"
+   ]
+  }
+ },
+ {
+  "repo": "casey__just",
+  "profiles": {
+   "release": {
+    "lto": true,
+    "codegen-units": 1
+   }
+  },
+  "resolver": null,
+  "members": 2,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "clap-rs__clap",
+  "profiles": {
+   "dev": {
+    "panic": "abort"
+   },
+   "release": {
+    "panic": "abort",
+    "codegen-units": 1,
+    "lto": true,
+    "debug": "line-tables-only"
+   }
+  },
+  "resolver": "2",
+  "members": 7,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {}
+ },
+ {
+  "repo": "cognitive-engineering-lab__argus",
+  "profiles": {
+   "dev": {
+    "package": {
+     "similar": {
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 1,
+  "workspace_deps": 7,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "nightly-2025-08-20",
+   "components": [
+    "rust-src",
+    "rustc-dev",
+    "rustfmt",
+    "clippy",
+    "rust-analyzer"
+   ],
+   "profile": "minimal"
+  }
+ },
+ {
+  "repo": "creusot-rs__creusot",
+  "profiles": {
+   "dev": {
+    "split-debuginfo": "off"
+   }
+  },
+  "resolver": "2",
+  "members": 15,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "[toolchain]\nchannel = \"nightly-2026-10-26\"\ncomponents = [ \"rustfmt\", \"rustc-dev\", \"llvm-tools\" ]"
+  }
+ },
+ {
+  "repo": "cross-rs__cross",
+  "profiles": {
+   "release": {
+    "lto": true
+   }
+  },
+  "resolver": null,
+  "members": 1,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "alias": {
+    "xtask": "run -p xtask --",
+    "build-docker-image": "xtask build-docker-image"
+   }
+  }
+ },
+ {
+  "repo": "crossbeam-rs__crossbeam",
+  "profiles": {},
+  "resolver": "2",
+  "members": 8,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "dfir-dd__dionysos",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "diesel-rs__diesel",
+  "profiles": {
+   "dev": {
+    "package": {
+     "insta": {
+      "opt-level": 3
+     },
+     "similar": {
+      "opt-level": 3
+     }
+    }
+   },
+   "dist": {
+    "inherits": "release",
+    "lto": "thin"
+   }
+  },
+  "resolver": "2",
+  "members": 40,
+  "workspace_deps": 4,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "alias": {
+    "xtask": "run --package xtask --"
+   }
+  },
+  "toolchain": {
+   "channel": "1.100.0",
+   "components": [
+    "clippy",
+    "rustfmt"
+   ]
+  },
+  "nextest": {
+   "profiles": [
+    "default",
+    "mysql"
+   ],
+   "test_groups": [
+    "cli_tests"
+   ]
+  }
+ },
+ {
+  "repo": "dtolnay__cxx",
+  "profiles": {},
+  "resolver": null,
+  "members": 7,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "components": [
+    "rust-src"
+   ]
+  }
+ },
+ {
+  "repo": "dtolnay__proc-macro2",
+  "profiles": {},
+  "resolver": null,
+  "members": 2,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "components": [
+    "rust-src"
+   ]
+  }
+ },
+ {
+  "repo": "dtolnay__quote",
+  "profiles": {},
+  "resolver": null,
+  "members": 1,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "components": [
+    "rust-src"
+   ]
+  }
+ },
+ {
+  "repo": "dtolnay__syn",
+  "profiles": {},
+  "resolver": null,
+  "members": 10,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "eddinos2__aletheia",
+  "profiles": {},
+  "resolver": "3",
+  "members": 3,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "egraphs-good__egg",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "1.94"
+  }
+ },
+ {
+  "repo": "egraphs-good__egglog",
+  "profiles": {
+   "dev": {
+    "debug": "line-tables-only"
+   },
+   "release": {
+    "incremental": true
+   },
+   "profiling": {
+    "inherits": "release",
+    "debug": true
+   }
+  },
+  "resolver": "3",
+  "members": 8,
+  "workspace_deps": 47,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "1.91.0"
+  },
+  "nextest": {
+   "profiles": [
+    "default"
+   ],
+   "test_groups": []
+  }
+ },
+ {
+  "repo": "facebookexperimental__MIRAI",
+  "profiles": {
+   "release": {
+    "debug": true
+   },
+   "bench": {
+    "debug": true
+   }
+  },
+  "resolver": "2",
+  "members": 9,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "nightly-2023-12-30",
+   "components": [
+    "clippy",
+    "rustfmt",
+    "rustc-dev",
+    "rust-src",
+    "rust-std",
+    "llvm-tools-preview"
+   ]
+  }
+ },
+ {
+  "repo": "ferrocene__ferrocene",
+  "profiles": {
+   "release": {
+    "package": {
+     "lld-wrapper": {
+      "debug": 0,
+      "strip": true
+     },
+     "wasm-component-ld-wrapper": {
+      "debug": 0,
+      "strip": true
+     },
+     "test-float-parse": {
+      "opt-level": 3,
+      "codegen-units": 1
+     }
+    }
+   },
+   "dev": {
+    "package": {
+     "test-float-parse": {
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 45,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "flamegraph-rs__flamegraph",
+  "profiles": {
+   "release": {
+    "build-override": {
+     "opt-level": 0
+    }
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "flux-rs__flux",
+  "profiles": {
+   "profiling": {
+    "inherits": "release",
+    "debug": 1
+   }
+  },
+  "resolver": "2",
+  "members": 5,
+  "workspace_deps": 44,
+  "workspace_lints": [
+   "clippy",
+   "rust",
+   "rustdoc"
+  ],
+  "cargo_config": {
+   "alias": {
+    "x": "xtask",
+    "xtask": "run --package xtask --"
+   }
+  },
+  "toolchain": {
+   "channel": "nightly-2026-11-23",
+   "components": [
+    "rust-src",
+    "rustc-dev",
+    "llvm-tools",
+    "rustfmt",
+    "clippy"
+   ]
+  }
+ },
+ {
+  "repo": "gfx-rs__wgpu",
+  "profiles": {
+   "release": {
+    "lto": "thin",
+    "debug": true
+   },
+   "dev": {
+    "package": {
+     "nv-flip-sys": {
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": "3",
+  "members": 27,
+  "workspace_deps": 145,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "build": {
+    "rustflags": [
+     "--cfg",
+     "wgpu_validate_locks_debug"
+    ]
+   },
+   "alias": {
+    "xtask": "run -p wgpu-xtask --"
+   }
+  },
+  "toolchain": {
+   "components": [
+    "cargo",
+    "rustfmt",
+    "clippy",
+    "rust-analyzer"
+   ],
+   "targets": [
+    "wasm32-unknown-unknown"
+   ],
+   "channel": "1.97.1"
+  },
+  "nextest": {
+   "profiles": [
+    "default",
+    "default-miri",
+    "wasm"
+   ],
+   "test_groups": []
+  }
+ },
+ {
+  "repo": "google__autocxx",
+  "profiles": {},
+  "resolver": "2",
+  "members": 9,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "huggingface__candle",
+  "profiles": {
+   "release-with-debug": {
+    "inherits": "release",
+    "debug": true
+   }
+  },
+  "resolver": "2",
+  "members": 9,
+  "workspace_deps": 50,
+  "workspace_lints": [],
+  "cargo_config": {
+   "build": {
+    "rustflags": [
+     "-C",
+     "target-cpu=native"
+    ]
+   },
+   "target": {
+    "wasm32-unknown-unknown": {
+     "rustflags": [
+      "-C",
+      "target-feature=+simd128",
+      "--cfg",
+      "getrandom_backend=\"wasm_js\""
+     ]
+    },
+    "x86_64-apple-darwin": {
+     "rustflags": [
+      "-C",
+      "target-feature=-avx,-avx2"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "repo": "hyperium__hyper",
+  "profiles": {
+   "release": {
+    "codegen-units": 1,
+    "incremental": false
+   },
+   "bench": {
+    "codegen-units": 1,
+    "incremental": false
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "jonhoo__inferno",
+  "profiles": {
+   "release": {
+    "strip": true
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "meta__buck2",
+  "profiles": {
+   "release": {
+    "panic": "abort",
+    "incremental": true
+   },
+   "dev": {
+    "opt-level": 1,
+    "debug": true,
+    "lto": "off",
+    "panic": "abort",
+    "incremental": true
+   },
+   "test": {
+    "incremental": true
+   },
+   "bench": {
+    "incremental": true
+   },
+   "release-symbols": {
+    "debug": true,
+    "incremental": true,
+    "inherits": "release"
+   }
+  },
+  "resolver": "3",
+  "members": 154,
+  "workspace_deps": 348,
+  "workspace_lints": [
+   "clippy",
+   "rust",
+   "rustdoc"
+  ],
+  "cargo_config": {
+   "build": {
+    "rustflags": [
+     "--cfg",
+     "tokio_unstable"
+    ]
+   }
+  },
+  "toolchain": {
+   "channel": "nightly-2026-08-15",
+   "components": [
+    "llvm-tools-preview",
+    "rust-src"
+   ]
+  }
+ },
+ {
+  "repo": "model-checking__kani",
+  "profiles": {
+   "release": {
+    "strip": "debuginfo"
+   },
+   "profiling": {
+    "inherits": "release",
+    "debug": true,
+    "strip": "none",
+    "lto": "off"
+   }
+  },
+  "resolver": null,
+  "members": 11,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy"
+  ],
+  "cargo_config": {
+   "build": {
+    "rustdocflags": [
+     "-Znext-solver=coherence"
+    ]
+   },
+   "target": {
+    "cfg(all())": {
+     "rustflags": [
+      "-Aclippy::expect_fun_call",
+      "-Aclippy::or_fun_call",
+      "-Aclippy::new_without_default",
+      "-Aclippy::needless-borrow",
+      "-Aclippy::bool-to-int-with-if"
+     ]
+    }
+   },
+   "env": {
+    "KANI_REPO_ROOT": {
+     "value": "",
+     "relative": true
+    },
+    "KANI_SYSROOT": {
+     "value": "target/kani",
+     "relative": true
+    },
+    "KANI_BUILD_LIBS": {
+     "value": "target/build-libs",
+     "relative": true
+    },
+    "KANI_LEGACY_LIBS": {
+     "value": "target/legacy-libs",
+     "relative": true
+    },
+    "RUSTC_BOOTSTRAP": "1"
+   },
+   "alias": {
+    "build-dev": "run --target-dir target/tools -p build-kani -- build-dev",
+    "bundle": "run -p build-kani -- bundle"
+   }
+  },
+  "toolchain": {
+   "channel": "nightly-2026-11-23",
+   "components": [
+    "llvm-tools",
+    "rustc-dev",
+    "rust-src",
+    "rustfmt"
+   ]
+  }
+ },
+ {
+  "repo": "mozilla__cargo-vet",
+  "profiles": {
+   "dist": {
+    "inherits": "release",
+    "lto": "thin"
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "mozilla__cbindgen",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "nightly"
+  }
+ },
+ {
+  "repo": "mozilla__grcov",
+  "profiles": {
+   "release": {
+    "lto": "thin"
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "target": {
+    "x86_64-pc-windows-msvc": {
+     "rustflags": [
+      "-Ctarget-feature=+crt-static"
+     ]
+    },
+    "i686-pc-windows-msvc": {
+     "rustflags": [
+      "-Ctarget-feature=+crt-static"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "repo": "mozilla__sccache",
+  "profiles": {
+   "test": {
+    "debug": false
+   },
+   "release": {
+    "codegen-units": 1,
+    "lto": true,
+    "strip": true
+   }
+  },
+  "resolver": null,
+  "members": 1,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "mozilla__uniffi-rs",
+  "profiles": {},
+  "resolver": "2",
+  "members": 86,
+  "workspace_deps": 1,
+  "workspace_lints": [],
+  "cargo_config": {
+   "alias": {
+    "release-backend-crates": [
+     "release",
+     "--execute",
+     "--no-publish",
+     "-p",
+     "uniffi_core",
+     "-p",
+     "uniffi_bindgen",
+     "-p",
+     "uniffi-bindgen-kotlin-jni-runtime",
+     "-p",
+     "uniffi-bindgen-kotlin-jni",
+     "-p",
+     "uniffi_build",
+     "-p",
+     "uniffi_checksum_derive",
+     "-p",
+     "uniffi_internal_macros",
+     "-p",
+     "uniffi_macros",
+     "-p",
+     "uniffi_meta",
+     "-p",
+     "uniffi_parse_rs",
+     "-p",
+     "uniffi_pipeline",
+     "-p",
+     "uniffi_testing",
+     "-p",
+     "uniffi_udl"
+    ],
+    "release-uniffi": [
+     "release",
+     "--execute",
+     "--no-publish",
+     "-p",
+     "uniffi"
+    ],
+    "uniffi-bench": [
+     "bench",
+     "-p",
+     "uniffi-fixture-benchmarks",
+     "--"
+    ]
+   }
+  },
+  "toolchain": {
+   "channel": "1.99.0",
+   "components": [
+    "clippy",
+    "rustfmt"
+   ]
+  }
+ },
+ {
+  "repo": "mstange__samply",
+  "profiles": {
+   "dist": {
+    "inherits": "release",
+    "lto": "thin"
+   }
+  },
+  "resolver": "2",
+  "members": 13,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "napi-rs__napi-rs",
+  "profiles": {
+   "release": {
+    "lto": true
+   },
+   "wasi": {
+    "inherits": "release",
+    "opt-level": "z",
+    "debug": true
+   },
+   "napi-rs-custom": {
+    "inherits": "dev",
+    "codegen-units": 1024
+   }
+  },
+  "resolver": "2",
+  "members": 16,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "target": {
+    "wasm32-wasip1-threads": {
+     "runner": "wasmtime run -S threads --"
+    },
+    "wasm32-wasip1": {
+     "runner": "wasmtime run --"
+    }
+   }
+  }
+ },
+ {
+  "repo": "nextest-rs__nextest",
+  "profiles": {
+   "dev": {
+    "package": {
+     "backtrace": {
+      "opt-level": 3
+     },
+     "insta": {
+      "opt-level": 3
+     },
+     "similar": {
+      "opt-level": 3
+     },
+     "zstd-sys": {
+      "opt-level": 3
+     }
+    }
+   },
+   "release": {
+    "strip": "none"
+   }
+  },
+  "resolver": "2",
+  "members": 9,
+  "workspace_deps": 123,
+  "workspace_lints": [
+   "clippy"
+  ],
+  "cargo_config": {
+   "build": {
+    "rustflags": [
+     "--cfg",
+     "tokio_unstable"
+    ]
+   },
+   "target": {
+    "cfg(target_env = \"musl\")": {
+     "rustflags": [
+      "-C",
+      "target-feature=+crt-static",
+      "--cfg",
+      "tokio_unstable"
+     ]
+    }
+   },
+   "alias": {
+    "xfmt": "fmt -- --config imports_granularity=Crate --config group_imports=One --config format_code_in_doc_comments=true",
+    "local-nt": "run --package cargo-nextest -- nextest"
+   }
+  },
+  "nextest": {
+   "profiles": [
+    "ci",
+    "default",
+    "serial",
+    "test-retries",
+    "test-slow",
+    "test-slow-with-timeout",
+    "with-junit"
+   ],
+   "test_groups": [
+    "my-group",
+    "unused-group"
+   ]
+  }
+ },
+ {
+  "repo": "nnethercote__dhat-rs",
+  "profiles": {
+   "bench": {
+    "debug": 1
+   },
+   "release": {
+    "debug": 1
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "obi1kenobi__cargo-semver-checks",
+  "profiles": {
+   "dev": {
+    "package": {
+     "*": {
+      "opt-level": 3,
+      "debug-assertions": true,
+      "overflow-checks": true,
+      "codegen-units": 16
+     }
+    }
+   },
+   "test": {
+    "package": {
+     "*": {
+      "opt-level": 3,
+      "debug-assertions": true,
+      "overflow-checks": true,
+      "codegen-units": 16
+     }
+    }
+   },
+   "release": {
+    "lto": true,
+    "codegen-units": 1
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "pkolaczk__fclones",
+  "profiles": {
+   "release": {
+    "panic": "abort",
+    "lto": true
+   }
+  },
+  "resolver": "2",
+  "members": 2,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "pola-rs__polars",
+  "profiles": {
+   "dev": {
+    "debug": "line-tables-only"
+   },
+   "debug-dev": {
+    "inherits": "dev",
+    "debug": true
+   },
+   "release": {
+    "lto": "thin",
+    "debug": "line-tables-only",
+    "package": {
+     "sqlparser": {
+      "opt-level": "s"
+     },
+     "polars-sql": {
+      "opt-level": "s"
+     }
+    }
+   },
+   "nodebug-release": {
+    "inherits": "release",
+    "debug": false
+   },
+   "fast-release": {
+    "inherits": "release",
+    "lto": false
+   },
+   "debug-release": {
+    "inherits": "release",
+    "debug": true
+   },
+   "dist-release": {
+    "inherits": "release",
+    "codegen-units": 1,
+    "debug": false,
+    "lto": "fat"
+   }
+  },
+  "resolver": "2",
+  "members": 12,
+  "workspace_deps": 131,
+  "workspace_lints": [
+   "clippy"
+  ],
+  "cargo_config": {
+   "unstable": {
+    "min-publish-age": true
+   }
+  },
+  "toolchain": {
+   "channel": "nightly-2026-09-01"
+  }
+ },
+ {
+  "repo": "prusti__prusti",
+  "profiles": {
+   "dev": {
+    "debug": 1,
+    "build-override": {
+     "debug": 1
+    }
+   },
+   "test": {
+    "debug": 1
+   },
+   "release": {
+    "codegen-units": 1
+   }
+  },
+  "resolver": "1",
+  "members": 22,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "unstable": {
+    "bindeps": true,
+    "feature-unification": true
+   }
+  },
+  "toolchain": {
+   "channel": "[toolchain]\nchannel = \"nightly-2026-08-15\"\ncomponents = [ \"rustc-dev\", \"llvm-tools-preview\", \"rust-std\", \"rustfmt\", \"clippy\", \"rust-analyzer\" ]\nprofile = \"minimal\""
+  }
+ },
+ {
+  "repo": "raviqqe__melior",
+  "profiles": {
+   "release": {
+    "lto": true
+   }
+  },
+  "resolver": "2",
+  "members": 2,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "stable",
+   "components": [
+    "clippy",
+    "rustfmt",
+    "rust-analyzer",
+    "rust-src"
+   ]
+  }
+ },
+ {
+  "repo": "rayon-rs__rayon",
+  "profiles": {},
+  "resolver": null,
+  "members": 2,
+  "workspace_deps": 7,
+  "workspace_lints": [
+   "rust"
+  ]
+ },
+ {
+  "repo": "rome__tools",
+  "profiles": {
+   "release-with-debug": {
+    "debug": true,
+    "inherits": "release"
+   },
+   "dev": {
+    "package": {
+     "rome_wasm": {
+      "debug": true,
+      "opt-level": "s"
+     }
+    }
+   },
+   "test": {
+    "package": {
+     "rome_wasm": {
+      "debug": true,
+      "opt-level": "s"
+     }
+    }
+   },
+   "release": {
+    "package": {
+     "rome_wasm": {
+      "debug": false,
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 7,
+  "workspace_deps": 57,
+  "workspace_lints": [],
+  "cargo_config": {
+   "alias": {
+    "bench_analyzer": "run -p xtask_bench --release -- --feature analyzer",
+    "bench_formatter": "run -p xtask_bench --release -- --feature formatter",
+    "bench_parser": "run -p xtask_bench --release -- --feature parser",
+    "codegen": "run -p xtask_codegen --",
+    "codegen-bindings": "run -p xtask_codegen --features schema -- bindings",
+    "codegen-configuration": "run -p xtask_codegen --features configuration -- configuration",
+    "codegen-schema": "run -p xtask_codegen --features schema -- schema",
+    "codegen-website": "run -p xtask_codegen --features website -- website",
+    "contributors": "run -p xtask_contributors --",
+    "coverage": "run -p xtask_coverage --profile=release-with-debug --",
+    "documentation": "    doc -p rome_*formatter -p rome_control_flow -p rome_analyze -p rome_*analyze -p rome_*_syntax -p rome_*_factory -p rome_diagnostics -p rome_service -p rome_cli -p rome_console -p rome_*parser -p rome_text_edit -p rome_text_size -p rome_js_semantic -p rome_markup -p rome_rowan\n    --no-deps\n",
+    "format": "fmt --all --verbose",
+    "lint": "clippy --workspace --all-targets --verbose -- --deny warnings -W clippy::cargo -W clippy::dbg_macro -A clippy::cargo_common_metadata -A clippy::multiple_crate_versions",
+    "lintdoc": "run -p xtask_lintdoc --",
+    "rome-cli": "run -p rome_cli --release --",
+    "rome-cli-dev": "run -p rome_cli --"
+   },
+   "profile": {
+    "release": {
+     "lto": true
+    }
+   }
+  },
+  "toolchain": {
+   "profile": "default",
+   "channel": "1.70.0"
+  }
+ },
+ {
+  "repo": "rui314__mold",
+  "profiles": {
+   "release": {
+    "panic": "abort",
+    "codegen-units": 1
+   }
+  },
+  "resolver": "3",
+  "members": 6,
+  "workspace_deps": 26,
+  "workspace_lints": [],
+  "cargo_config": {
+   "target": {
+    "cfg(target_arch = \"loongarch64\")": {
+     "rustflags": [
+      "-Ccode-model=medium"
+     ]
+    },
+    "cfg(all())": {
+     "rustflags": [
+      "-Cllvm-args=-addrsig"
+     ]
+    },
+    "cfg(target_env = \"musl\")": {
+     "rustflags": [
+      "-Ctarget-feature=-crt-static"
+     ]
+    }
+   }
+  },
+  "toolchain": {
+   "channel": "stable"
+  }
+ },
+ {
+  "repo": "rust-embedded__cargo-binutils",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-fuzz__afl.rs",
+  "profiles": {
+   "release": {
+    "lto": "fat",
+    "strip": "symbols",
+    "codegen-units": 1
+   }
+  },
+  "resolver": "2",
+  "members": 3,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "rust-fuzz__cargo-fuzz",
+  "profiles": {},
+  "resolver": null,
+  "members": 1,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__backtrace-rs",
+  "profiles": {},
+  "resolver": null,
+  "members": 2,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__book",
+  "profiles": {},
+  "resolver": "2",
+  "members": 1,
+  "workspace_deps": 7,
+  "workspace_lints": [],
+  "cargo_config": {},
+  "toolchain": {
+   "channel": "1.99"
+  }
+ },
+ {
+  "repo": "rust-lang__cargo",
+  "profiles": {},
+  "resolver": "2",
+  "members": 4,
+  "workspace_deps": 108,
+  "workspace_lints": [
+   "clippy",
+   "rust",
+   "rustdoc"
+  ],
+  "cargo_config": {
+   "env": {
+    "CARGO_RUSTC_CURRENT_DIR": {
+     "value": "",
+     "relative": true
+    }
+   },
+   "alias": {
+    "build-man": "run --package xtask-build-man --",
+    "stale-label": "run --package xtask-stale-label --",
+    "bump-check": "run --package xtask-bump-check --",
+    "lint-docs": "run --package xtask-lint-docs --",
+    "spellcheck": "run --package xtask-spellcheck --"
+   }
+  }
+ },
+ {
+  "repo": "rust-lang__chalk",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__compiler-builtins",
+  "profiles": {
+   "release": {
+    "panic": "abort"
+   },
+   "dev": {
+    "panic": "abort"
+   },
+   "release-checked": {
+    "inherits": "release",
+    "debug-assertions": true,
+    "overflow-checks": true
+   },
+   "release-opt": {
+    "inherits": "release",
+    "codegen-units": 1,
+    "lto": "fat"
+   },
+   "bench": {
+    "codegen-units": 1,
+    "debug": true,
+    "strip": false
+   }
+  },
+  "resolver": "2",
+  "members": 12,
+  "workspace_deps": 35,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__futures-rs",
+  "profiles": {},
+  "resolver": null,
+  "members": 15,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "rust-lang__goals",
+  "profiles": {
+   "dev": {
+    "opt-level": 1
+   }
+  },
+  "resolver": "2",
+  "members": 4,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "alias": {
+    "rpg": "run -q --bin rust-project-goals-cli --"
+   }
+  }
+ },
+ {
+  "repo": "rust-lang__measureme",
+  "profiles": {},
+  "resolver": "3",
+  "members": 9,
+  "workspace_deps": 18,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__miri",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__polonius",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "beta"
+  }
+ },
+ {
+  "repo": "rust-lang__reference",
+  "profiles": {},
+  "resolver": "2",
+  "members": 1,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "alias": {
+    "xtask": "run --package xtask --"
+   }
+  },
+  "toolchain": {
+   "channel": "nightly"
+  }
+ },
+ {
+  "repo": "rust-lang__regex",
+  "profiles": {
+   "release": {
+    "debug": true
+   },
+   "bench": {
+    "debug": true
+   },
+   "dev": {
+    "opt-level": 3,
+    "debug": true
+   },
+   "test": {
+    "opt-level": 3,
+    "debug": true
+   }
+  },
+  "resolver": null,
+  "members": 6,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__rust",
+  "profiles": {
+   "release": {
+    "package": {
+     "lld-wrapper": {
+      "debug": 0,
+      "strip": true
+     },
+     "wasm-component-ld-wrapper": {
+      "debug": 0,
+      "strip": true
+     },
+     "test-float-parse": {
+      "opt-level": 3,
+      "codegen-units": 1
+     }
+    }
+   },
+   "dev": {
+    "package": {
+     "test-float-parse": {
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 46,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__rust-analyzer",
+  "profiles": {
+   "dev": {
+    "debug": 1,
+    "package": {
+     "rowan": {
+      "opt-level": 3
+     },
+     "rustc-hash": {
+      "opt-level": 3
+     },
+     "smol_str": {
+      "opt-level": 3
+     },
+     "text-size": {
+      "opt-level": 3
+     },
+     "serde": {
+      "opt-level": 3
+     },
+     "salsa": {
+      "opt-level": 3
+     },
+     "dissimilar": {
+      "opt-level": 3
+     },
+     "miniz_oxide": {
+      "opt-level": 3
+     }
+    }
+   },
+   "release": {
+    "debug": 0
+   },
+   "dev-rel": {
+    "inherits": "release",
+    "debug": 2
+   }
+  },
+  "resolver": "2",
+  "members": 4,
+  "workspace_deps": 89,
+  "workspace_lints": [
+   "cargo",
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "target": {
+    "x86_64-pc-windows-msvc": {
+     "linker": "rust-lld"
+    },
+    "arm-unknown-linux-gnueabihf": {
+     "linker": "arm-linux-gnueabihf-gcc-8"
+    }
+   },
+   "env": {
+    "CARGO_WORKSPACE_DIR": {
+     "value": "",
+     "relative": true
+    }
+   },
+   "alias": {
+    "xtask": "run --package xtask --bin xtask --",
+    "tq": "test -- -q",
+    "qt": "tq",
+    "lint": "clippy --all-targets -- --cap-lints warn",
+    "codegen": "run --package xtask --bin xtask -- codegen",
+    "dist": "run --package xtask --bin xtask -- dist"
+   }
+  },
+  "nextest": {
+   "profiles": [
+    "default"
+   ],
+   "test_groups": []
+  }
+ },
+ {
+  "repo": "rust-lang__rust-bindgen",
+  "profiles": {
+   "dist": {
+    "inherits": "release",
+    "lto": "thin"
+   }
+  },
+  "resolver": "2",
+  "members": 6,
+  "workspace_deps": 24,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "rust-lang__rust-clippy",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "build": {
+    "rustflags": [
+     "-Zunstable-options",
+     "-Zbinary-dep-depinfo"
+    ],
+    "target-dir": "target"
+   },
+   "alias": {
+    "bless": "test --config env.RUSTC_BLESS='1'",
+    "uitest": "test --test compile-test",
+    "uibless": "bless --test compile-test",
+    "dev": "run --package clippy-dev --bin clippy-dev --manifest-path clippy_dev/Cargo.toml --",
+    "lintcheck": "run --package lintcheck --bin lintcheck --manifest-path lintcheck/Cargo.toml  -- ",
+    "collect-metadata": "test --test compile-test --config env.COLLECT_METADATA='1'",
+    "remark": "dev remark"
+   },
+   "profile": {
+    "dev": {
+     "split-debuginfo": "unpacked",
+     "package": {
+      "clippy-dev": {
+       "rustflags": [
+        "--remap-path-prefix",
+        "=clippy_dev"
+       ]
+      },
+      "lintcheck": {
+       "rustflags": [
+        "--remap-path-prefix",
+        "=lintcheck"
+       ]
+      },
+      "quine-mc_cluskey": {
+       "opt-level": 3
+      }
+     }
+    }
+   },
+   "unstable": {
+    "binary-dep-depinfo": true,
+    "profile-rustflags": true
+   }
+  },
+  "toolchain": {
+   "channel": "nightly-2026-11-26",
+   "components": [
+    "cargo",
+    "llvm-tools",
+    "rust-src",
+    "rust-std",
+    "rustc",
+    "rustc-dev",
+    "rustfmt"
+   ],
+   "profile": "minimal"
+  }
+ },
+ {
+  "repo": "rust-lang__rustc-perf",
+  "profiles": {
+   "release": {
+    "package": {
+     "site": {
+      "debug": 1
+     },
+     "collector": {
+      "debug": 1
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 5,
+  "workspace_deps": 10,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rust-lang__rustc_codegen_cranelift",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "nightly-2026-11-30",
+   "components": [
+    "rust-src",
+    "rustc-dev",
+    "llvm-tools",
+    "rustfmt"
+   ],
+   "profile": "minimal"
+  }
+ },
+ {
+  "repo": "rust-lang__rustc_codegen_gcc",
+  "profiles": {
+   "dev": {
+    "opt-level": 3,
+    "package": {
+     "rustc_codegen_gcc": {
+      "opt-level": 0
+     }
+    },
+    "build-override": {
+     "opt-level": 0,
+     "debug": false
+    }
+   },
+   "release": {
+    "build-override": {
+     "opt-level": 0,
+     "debug": false
+    }
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "nightly-2026-11-26",
+   "components": [
+    "rust-src",
+    "rustc-dev",
+    "llvm-tools-preview"
+   ]
+  }
+ },
+ {
+  "repo": "rust-lang__rustfmt",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {},
+  "toolchain": {
+   "channel": "nightly-2026-11-18",
+   "components": [
+    "llvm-tools",
+    "rustc-dev"
+   ]
+  }
+ },
+ {
+  "repo": "rust-lang__rustup",
+  "profiles": {
+   "release": {
+    "codegen-units": 1,
+    "lto": true,
+    "build-override": {
+     "opt-level": 0
+    }
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "cargo_config": {
+   "alias": {
+    "dev-install": "run -- --no-modify-path -y",
+    "run-rustup": [
+     "run",
+     "--config",
+     "env.RUSTUP_FORCE_ARG0='rustup'"
+    ],
+    "xfmt": [
+     "fmt",
+     "--all",
+     "--",
+     "--config-path=.rustfmt.unstable.toml"
+    ]
+   }
+  }
+ },
+ {
+  "repo": "rust-unofficial__awesome-rust",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "rustls__rustls",
+  "profiles": {
+   "bench": {
+    "codegen-units": 1,
+    "lto": true
+   }
+  },
+  "resolver": "2",
+  "members": 14,
+  "workspace_deps": 39,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "alias": {
+    "fmt-unstable": [
+     "fmt",
+     "--all",
+     "--",
+     "--config-path",
+     ".rustfmt.unstable.toml"
+    ]
+   }
+  }
+ },
+ {
+  "repo": "rustsec__rustsec",
+  "profiles": {
+   "release": {
+    "lto": "fat",
+    "strip": "symbols",
+    "codegen-units": 1
+   }
+  },
+  "resolver": "2",
+  "members": 9,
+  "workspace_deps": 36,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "target": {
+    "cfg(all())": {
+     "rustflags": [
+      "-Aclippy::uninlined_format_args"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "repo": "safer-rust__RAPx",
+  "profiles": {},
+  "resolver": "3",
+  "members": 2,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "nightly",
+   "components": [
+    "rustc-dev",
+    "rust-src",
+    "llvm-tools-preview",
+    "rustfmt"
+   ]
+  }
+ },
+ {
+  "repo": "seanmonstar__reqwest",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "serde-rs__json",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "serde-rs__serde",
+  "profiles": {},
+  "resolver": "2",
+  "members": 5,
+  "workspace_deps": 3,
+  "workspace_lints": []
+ },
+ {
+  "repo": "servo__servo",
+  "profiles": {
+   "dev": {
+    "package": {
+     "crypto-bigint": {
+      "opt-level": 3
+     },
+     "servo-script": {
+      "codegen-units": 16
+     },
+     "sha1": {
+      "opt-level": 3
+     },
+     "sha2": {
+      "opt-level": 3
+     },
+     "tikv-jemalloc-sys": {
+      "opt-level": 1
+     }
+    }
+   },
+   "checked-release": {
+    "inherits": "release",
+    "debug-assertions": true,
+    "overflow-checks": true
+   },
+   "coverage": {
+    "inherits": "dev",
+    "incremental": false,
+    "debug": false
+   },
+   "medium": {
+    "inherits": "dev",
+    "opt-level": 2,
+    "incremental": true,
+    "debug": "line-tables-only"
+   },
+   "production": {
+    "inherits": "release",
+    "debug-assertions": false,
+    "lto": true,
+    "codegen-units": 1,
+    "opt-level": "s"
+   },
+   "production-stripped": {
+    "inherits": "production",
+    "strip": true
+   },
+   "profiling": {
+    "inherits": "release",
+    "debug-assertions": false,
+    "debug": true,
+    "lto": "thin",
+    "codegen-units": 1
+   }
+  },
+  "resolver": "2",
+  "members": 7,
+  "workspace_deps": 346,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "build": {
+    "rustdocflags": [
+     "--document-private-items"
+    ]
+   },
+   "target": {
+    "aarch64-linux-android": {
+     "linker": "aarch64-linux-android30-clang"
+    },
+    "armv7-linux-androideabi": {
+     "linker": "armv7a-linux-androideabi30-clang"
+    },
+    "armv-linux-androideabi": {
+     "linker": "armv7a-linux-androideabi30-clang"
+    },
+    "i686-linux-android": {
+     "linker": "i686-linux-android30-clang"
+    },
+    "x86_64-linux-android": {
+     "linker": "x86_64-linux-android30-clang"
+    },
+    "x86_64-pc-windows-msvc": {
+     "linker": "lld-link.exe"
+    },
+    "x86_64-uwp-windows-msvc": {
+     "linker": "lld-link.exe"
+    },
+    "i686-pc-windows-msvc": {
+     "linker": "lld-link.exe"
+    },
+    "aarch64-pc-windows-msvc": {
+     "linker": "lld-link.exe"
+    },
+    "aarch64-uwp-windows-msvc": {
+     "linker": "lld-link.exe"
+    }
+   },
+   "env": {
+    "MACOSX_DEPLOYMENT_TARGET": "13.0",
+    "RUSTC_BOOTSTRAP": "crown,script,script_webcrypto,script_webgpu,script_bindings,style_tests,mozjs,mozjs_sys",
+    "SERVO_STYLE_THREAD_STACK_SIZE_KB": "8192",
+    "AARCH64_UNKNOWN_LINUX_GNU_JEMALLOC_SYS_WITH_LG_PAGE": "16",
+    "CC_x86_64_pc_windows_msvc": "clang-cl.exe",
+    "CXX_x86_64_pc_windows_msvc": "clang-cl.exe",
+    "CC_aarch64_pc_windows_msvc": "clang-cl.exe",
+    "CXX_aarch64_pc_windows_msvc": "clang-cl.exe"
+   }
+  },
+  "toolchain": {
+   "channel": "1.99.1",
+   "components": [
+    "clippy",
+    "llvm-tools",
+    "rustc-dev",
+    "rustfmt",
+    "rust-src"
+   ]
+  },
+  "nextest": {
+   "profiles": [
+    "ci",
+    "default"
+   ],
+   "test_groups": [
+    "ohos-device"
+   ]
+  }
+ },
+ {
+  "repo": "sharkdp__hyperfine",
+  "profiles": {
+   "dev": {
+    "package": {
+     "insta": {
+      "opt-level": 3
+     },
+     "similar": {
+      "opt-level": 3
+     }
+    }
+   },
+   "release": {
+    "lto": true,
+    "strip": true,
+    "codegen-units": 1
+   }
+  },
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "smol-rs__smol",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "sslab-gatech__Rudra",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": [],
+  "toolchain": {
+   "channel": "nightly-2021-10-21",
+   "components": [
+    "rustc-dev",
+    "llvm-tools-preview"
+   ]
+  }
+ },
+ {
+  "repo": "tauri-apps__tauri",
+  "profiles": {
+   "release": {
+    "panic": "abort",
+    "codegen-units": 1,
+    "lto": true,
+    "incremental": false,
+    "opt-level": "s",
+    "strip": true
+   },
+   "dev": {
+    "package": {
+     "miniz_oxide": {
+      "opt-level": 3
+     }
+    }
+   },
+   "release-size-optimized": {
+    "inherits": "release",
+    "codegen-units": 1,
+    "lto": true,
+    "incremental": false,
+    "opt-level": "s"
+   }
+  },
+  "resolver": "3",
+  "members": 25,
+  "workspace_deps": 10,
+  "workspace_lints": [
+   "cargo",
+   "clippy"
+  ],
+  "cargo_config": {
+   "env": {
+    "__TAURI_WORKSPACE__": "true"
+   }
+  }
+ },
+ {
+  "repo": "tokio-rs__axum",
+  "profiles": {},
+  "resolver": "2",
+  "members": 3,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "tokio-rs__loom",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "tokio-rs__tokio",
+  "profiles": {},
+  "resolver": "2",
+  "members": 10,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "rust"
+  ]
+ },
+ {
+  "repo": "tokio-rs__tracing",
+  "profiles": {},
+  "resolver": "2",
+  "members": 16,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "rust"
+  ],
+  "nextest": {
+   "profiles": [
+    "ci"
+   ],
+   "test_groups": []
+  }
+ },
+ {
+  "repo": "tower-rs__tower",
+  "profiles": {},
+  "resolver": null,
+  "members": 4,
+  "workspace_deps": 17,
+  "workspace_lints": []
+ },
+ {
+  "repo": "tpt-solutions__tpt-moira",
+  "profiles": {},
+  "resolver": null,
+  "members": 5,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "tracel-ai__burn",
+  "profiles": {
+   "dev": {
+    "debug": 1
+   }
+  },
+  "resolver": "3",
+  "members": 5,
+  "workspace_deps": 150,
+  "workspace_lints": [
+   "clippy",
+   "rustdoc"
+  ],
+  "cargo_config": {
+   "alias": {
+    "xtask": "run --target-dir target/xtask --color always --package xtask --bin xtask --",
+    "run-checks": "xtask validate"
+   }
+  }
+ },
+ {
+  "repo": "trailofbits__dylint",
+  "profiles": {},
+  "resolver": "2",
+  "members": 9,
+  "workspace_deps": 45,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ]
+ },
+ {
+  "repo": "transact-rs__sqlx",
+  "profiles": {},
+  "resolver": null,
+  "members": 24,
+  "workspace_deps": 33,
+  "workspace_lints": [
+   "clippy"
+  ],
+  "toolchain": {
+   "channel": "1.94",
+   "profile": "minimal"
+  }
+ },
+ {
+  "repo": "verus-lang__verus",
+  "toolchain": {
+   "channel": "1.100.0",
+   "components": [
+    "rustc",
+    "rust-std",
+    "cargo",
+    "rustfmt",
+    "rustc-dev",
+    "llvm-tools"
+   ]
+  }
+ },
+ {
+  "repo": "wasm-bindgen__wasm-bindgen",
+  "profiles": {},
+  "resolver": "2",
+  "members": 47,
+  "workspace_deps": 0,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "cargo_config": {
+   "build": {},
+   "target": {
+    "cfg(target_arch = \"wasm32\")": {
+     "runner": "cargo run -p wasm-bindgen-cli --bin wasm-bindgen-test-runner --"
+    },
+    "cfg(target_arch = \"wasm64\")": {
+     "runner": "cargo run -p wasm-bindgen-cli --bin wasm-bindgen-test-runner --"
+    },
+    "cfg(all(target_arch = \"wasm32\", target_os = \"emscripten\"))": {
+     "rustflags": [
+      "-Clink-arg=-sDISABLE_EXCEPTION_CATCHING=1",
+      "-Clink-arg=-sERROR_ON_UNDEFINED_SYMBOLS=0",
+      "-Crelocation-model=static",
+      "--cfg=tokio_unstable",
+      "--cfg=wasm_bindgen_unstable_tokio"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "repo": "wasm-bindgen__wasm-pack",
+  "profiles": {},
+  "resolver": null,
+  "members": 0,
+  "workspace_deps": 0,
+  "workspace_lints": []
+ },
+ {
+  "repo": "wasmerio__wasmer",
+  "profiles": {
+   "release-debug": {
+    "inherits": "release",
+    "debug": true
+   },
+   "dev": {
+    "package": {
+     "cranelift-codegen": {
+      "opt-level": 3
+     },
+     "regalloc2": {
+      "opt-level": 3
+     },
+     "wasmparser": {
+      "opt-level": 3
+     },
+     "rkyv": {
+      "opt-level": 3
+     },
+     "wasmer-types": {
+      "opt-level": 3
+     },
+     "sha2": {
+      "opt-level": 3
+     },
+     "xxhash-rust": {
+      "opt-level": 3
+     },
+     "digest": {
+      "opt-level": 3
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 33,
+  "workspace_deps": 220,
+  "workspace_lints": [],
+  "cargo_config": {},
+  "toolchain": {
+   "channel": "1.99",
+   "components": [
+    "rustfmt",
+    "clippy"
+   ]
+  },
+  "nextest": {
+   "profiles": [
+    "ci"
+   ],
+   "test_groups": []
+  }
+ },
+ {
+  "repo": "wild-linker__wild",
+  "profiles": {
+   "release": {
+    "codegen-units": 1
+   },
+   "release-debug": {
+    "inherits": "release",
+    "debug": true
+   },
+   "opt": {
+    "inherits": "release",
+    "codegen-units": 16
+   },
+   "opt-debug": {
+    "inherits": "opt",
+    "debug": true
+   },
+   "dist": {
+    "inherits": "release",
+    "strip": true
+   },
+   "ci": {
+    "inherits": "dev",
+    "debug": 0
+   },
+   "dev": {
+    "package": {
+     "foldhash": {
+      "opt-level": 2
+     }
+    }
+   }
+  },
+  "resolver": "2",
+  "members": 7,
+  "workspace_deps": 73,
+  "workspace_lints": [
+   "clippy",
+   "rust"
+  ],
+  "toolchain": {
+   "channel": "1.99.1",
+   "profile": "minimal",
+   "components": [
+    "clippy"
+   ],
+   "targets": [
+    "wasm32-wasip1"
+   ]
+  }
+ }
+]

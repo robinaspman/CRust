@@ -1,0 +1,4 @@
+[package]
+name = "crust_demo_core"
+version = "0.1.0"
+edition = "2021"

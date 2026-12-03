@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "operation": "build",
+  "lockfile_identical": true,
+  "cargo_version": "cargo 1.100",
+  "rustc_version": "rustc 1.100",
+  "sources": {
+    "baseline": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "candidate": {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "samples": [
+    {
+      "repeat": 1,
+      "variant": "baseline",
+      "cold": {
+        "elapsed_seconds": 16.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 100000000
+        }
+      },
+      "warm": {
+        "elapsed_seconds": 1.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 100000000
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "variant": "candidate",
+      "cold": {
+        "elapsed_seconds": 8.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 50000000
+        }
+      },
+      "warm": {
+        "elapsed_seconds": 1.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 50000000
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "variant": "baseline",
+      "cold": {
+        "elapsed_seconds": 16.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 100000000
+        }
+      },
+      "warm": {
+        "elapsed_seconds": 1.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 100000000
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "variant": "candidate",
+      "cold": {
+        "elapsed_seconds": 8.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 50000000
+        }
+      },
+      "warm": {
+        "elapsed_seconds": 1.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 50000000
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "variant": "baseline",
+      "cold": {
+        "elapsed_seconds": 16.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 100000000
+        }
+      },
+      "warm": {
+        "elapsed_seconds": 1.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 100000000
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "variant": "candidate",
+      "cold": {
+        "elapsed_seconds": 8.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 50000000
+        }
+      },
+      "warm": {
+        "elapsed_seconds": 1.0,
+        "exit_code": 0,
+        "cargo_success": true,
+        "events": {
+          "build_finished": true,
+          "compiler_errors": 0,
+          "compiled": 1
+        },
+        "disk_after": {
+          "logical_bytes": 50000000
+        }
+      }
+    }
+  ]
+}

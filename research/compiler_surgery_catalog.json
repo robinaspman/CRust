@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "release": "13.0",
+  "dataset": "curated design hypotheses; not claimed Rust defects or proven patches",
+  "as_of": "2026-12-01",
+  "entries": [
+    {
+      "id": "CPP-MODULE-INTERFACES",
+      "origin": "C++ / Clang",
+      "idea": "Precompiled module interfaces and reduced BMI concepts",
+      "rust_status": "partial",
+      "priority": "P0",
+      "surface": "rustc",
+      "issues": [
+        3,
+        14,
+        26
+      ],
+      "intervention": "Explore small semantic interface artifacts whose identity is independent of irrelevant implementation details; integrate only with rustc-verified dependency information.",
+      "experiment": "Edit private code, public const, inline generic, trait implementation; compare dependent build work and actual outputs against unmodified rustc.",
+      "guard": "Crate boundaries and .rmeta already exist; public signatures alone are insufficient, especially with generics, inlining and const evaluation.",
+      "upstream_docs": [
+        "https://clang.llvm.org/docs/StandardCPlusPlusModules.html",
+        "https://goals.rust-lang.org/2026/relink-dont-rebuild.html"
+      ],
+      "engineering_difficulty": "very-high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CPP-INCREMENTAL-LINK",
+      "origin": "C++ / Visual Studio",
+      "idea": "Incremental native linking during edit-build-debug loops",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "linker",
+      "issues": [
+        2,
+        8,
+        41
+      ],
+      "intervention": "Benchmark linker substitutions, incremental link capabilities and stable object partitioning for dev builds, never claim universal reuse.",
+      "experiment": "Measure tiny-body edit versus full link, repeat on Linux/Windows/macOS with correct symbols and debug info.",
+      "guard": "Native Rust ABI is not stable; inlining and LTO can invalidate object reuse.",
+      "upstream_docs": [
+        "https://learn.microsoft.com/en-us/visualstudio/debugger/supported-code-changes-cpp?view=visualstudio",
+        "https://doc.rust-lang.org/rustc/codegen-options/index.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CPP-PRECOMPILED-INPUTS",
+      "origin": "C++ / Clang",
+      "idea": "Precompiled headers and import-once scaling lessons",
+      "rust_status": "partial",
+      "priority": "P2",
+      "surface": "rustc",
+      "issues": [
+        1,
+        14,
+        24
+      ],
+      "intervention": "Investigate why Rust compiler metadata requires repeated loading; profile shared immutable metadata representations instead of copying PCH.",
+      "experiment": "Count repeated metadata reads/allocations during clean and warm builds; compare CPU and peak RSS.",
+      "guard": "Rust does not use C++ textual headers; literal PCH transplantation would be redundant.",
+      "upstream_docs": [
+        "https://clang.llvm.org/docs/Modules.html",
+        "https://doc.rust-lang.org/stable/nightly-rustc/cargo/compiler/fingerprint/index.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CPP-THINLTO-CACHE",
+      "origin": "C++ / LLVM",
+      "idea": "ThinLTO incremental backend cache reuse",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "linker",
+      "issues": [
+        8,
+        18,
+        37,
+        38
+      ],
+      "intervention": "Measure ThinLTO cross-configuration reuse and stale cache invalidation; propose better orchestration only where existing LLVM support falls short.",
+      "experiment": "Build debug/release and different feature combinations; record link duration, cache hit rate and final binary equivalence.",
+      "guard": "Rust already supports ThinLTO and PGO; this is integration research, not a missing optimization pass.",
+      "upstream_docs": [
+        "https://clang.llvm.org/docs/ThinLTO.html",
+        "https://doc.rust-lang.org/rustc/codegen-options/index.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CPP-PGO-AUTOPILOT",
+      "origin": "C++ / LLVM",
+      "idea": "Profile-guided optimization with automated workload selection",
+      "rust_status": "already-present",
+      "priority": "P2",
+      "surface": "tool",
+      "issues": [
+        9,
+        31,
+        38
+      ],
+      "intervention": "Automate Rust PGO collection, workload coverage reporting and before/after benchmarks without changing language semantics.",
+      "experiment": "Run representative test workload with and without Rust PGO and record steady-state performance and compilation overhead.",
+      "guard": "Rust already has PGO; gains are workload-dependent and compiler build-time may rise.",
+      "upstream_docs": [
+        "https://doc.rust-lang.org/rustc/profile-guided-optimization.html"
+      ],
+      "engineering_difficulty": "low",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CSHARP-INCREMENTAL-GENERATORS",
+      "origin": "C# / Roslyn",
+      "idea": "Incremental source generators with cached dependency transforms",
+      "rust_status": "partial",
+      "priority": "P0",
+      "surface": "Cargo",
+      "issues": [
+        2,
+        7,
+        28,
+        31
+      ],
+      "intervention": "Design a deterministic, opt-in code-generation task DAG with explicit input tracking and cacheable outputs; start as a Cargo-adjacent tool.",
+      "experiment": "Touch an unrelated source/config file and compare generator invocation counts, output digests and build time.",
+      "guard": "Rust proc macros and build.rs already exist; new mechanism must not bypass Cargo rerun-if or execute untrusted code automatically.",
+      "upstream_docs": [
+        "https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.cookbook.md",
+        "https://doc.rust-lang.org/cargo/reference/build-scripts.html"
+      ],
+      "engineering_difficulty": "medium",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CSHARP-INCREMENTAL-PARSING",
+      "origin": "C# / Roslyn",
+      "idea": "Incremental syntax-tree reparsing",
+      "rust_status": "already-present",
+      "priority": "P2",
+      "surface": "rustc",
+      "issues": [
+        1,
+        2,
+        57
+      ],
+      "intervention": "Profile parser/query invalidation granularity; investigate where rustc and rust-analyzer differ, rather than porting Roslyn parser wholesale.",
+      "experiment": "Measure parse time and invalidated queries after localized edits across a large crate.",
+      "guard": "Rust already has query-based incremental compilation and rust-analyzer incremental syntax; do not describe parsing as absent.",
+      "upstream_docs": [
+        "https://github.com/dotnet/roslyn/blob/main/docs/compilers/Design/Incremental%20Parser.md",
+        "https://doc.rust-lang.org/rustc/queries/incremental-compilation-in-detail.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CSHARP-HOT-RELOAD",
+      "origin": "C# / .NET",
+      "idea": "Edit-and-Continue / Hot Reload for running processes",
+      "rust_status": "research",
+      "priority": "P2",
+      "surface": "runtime",
+      "issues": [
+        2,
+        8,
+        41,
+        58
+      ],
+      "intervention": "Prototype opt-in dev-only replaceable dynamic component boundaries for designated Rust functions, preserving strong rebuild fallback.",
+      "experiment": "Change method body and validate running state, debugger symbols and failure handling across platforms.",
+      "guard": ".NET runtime supports metadata update machinery; Rust native binaries generally do not have equivalent guaranteed ABI. Not a simple compiler patch.",
+      "upstream_docs": [
+        "https://learn.microsoft.com/en-us/visualstudio/debugger/supported-code-changes-csharp?view=visualstudio",
+        "https://goals.rust-lang.org/2026/relink-dont-rebuild.html"
+      ],
+      "engineering_difficulty": "very-high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "CSHARP-COMPILER-PLATFORM",
+      "origin": "C# / Roslyn",
+      "idea": "Compiler-as-a-service APIs and structured diagnostics",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "tool",
+      "issues": [
+        31,
+        43,
+        61,
+        62
+      ],
+      "intervention": "Provide stable CRust reports and actionable build diagnostics using supported rustc/Cargo interfaces, with experimental adapters isolated.",
+      "experiment": "Aggregate Cargo JSON messages and timing data; show root causes for rebuilds without leaking source paths.",
+      "guard": "Rust has rustc_driver and rust-analyzer integrations; stable public API coverage differs and should not be assumed.",
+      "upstream_docs": [
+        "https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/source-generators-overview",
+        "https://doc.rust-lang.org/cargo/reference/timings.html"
+      ],
+      "engineering_difficulty": "medium",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "GO-CACHE-EXPLAIN",
+      "origin": "Go toolchain",
+      "idea": "Content-hash cache-key explanation (gocachehash)",
+      "rust_status": "gap",
+      "priority": "P0",
+      "surface": "tool",
+      "issues": [
+        3,
+        25,
+        28,
+        31
+      ],
+      "intervention": "Build a privacy-aware cache-miss explainer that relates changed inputs, Cargo fingerprints, features and toolchain differences.",
+      "experiment": "Perform five controlled changes and report observed Cargo rebuild reasons versus raw Go-style hash introspection.",
+      "guard": "Cargo fingerprints are internal and not stable; no compatibility or reuse authority is inferred.",
+      "upstream_docs": [
+        "https://pkg.go.dev/cmd/go",
+        "https://doc.rust-lang.org/stable/nightly-rustc/cargo/compiler/fingerprint/index.html"
+      ],
+      "engineering_difficulty": "low",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "GO-SHARED-BUILD-CACHE",
+      "origin": "Go toolchain",
+      "idea": "Content-addressed shared build cache",
+      "rust_status": "partial",
+      "priority": "P0",
+      "surface": "Cargo",
+      "issues": [
+        17,
+        18,
+        22,
+        25
+      ],
+      "intervention": "Benchmark immutable local cache keyed by all relevant build inputs; investigate compatible cross-workspace artifact reuse.",
+      "experiment": "Use identical pinned crates in two workspaces; evaluate correctness, cache-hit rate, disk footprint and rebuild time.",
+      "guard": "Rust already has sccache/RUSTC_WRAPPER; compiler version, flags, env, target, proc macros and build-script inputs must be keyed.",
+      "upstream_docs": [
+        "https://pkg.go.dev/cmd/go",
+        "https://doc.rust-lang.org/cargo/reference/build-cache.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "GO-BUILD-SIMPLICITY",
+      "origin": "Go toolchain",
+      "idea": "Small, predictable compile-unit pipeline",
+      "rust_status": "research",
+      "priority": "P2",
+      "surface": "rustc",
+      "issues": [
+        1,
+        9,
+        10,
+        33
+      ],
+      "intervention": "Profile where Rust language semantics, LLVM and generic monomorphization dominate cost; propose targeted work avoidance rather than imitating Go semantics.",
+      "experiment": "Create rustc-perf baseline and compare check vs dev vs release stages; monitor code correctness and output.",
+      "guard": "Go and Rust have different generics/ownership/codegen guarantees; raw compile-speed comparisons are not equivalent.",
+      "upstream_docs": [
+        "https://go.dev/doc/faq",
+        "https://doc.rust-lang.org/rustc/codegen-options/index.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "BAZEL-CAS-BUILD-ACTIONS",
+      "origin": "Bazel (multi-language build system)",
+      "idea": "Content-addressed action cache and immutable result store",
+      "rust_status": "partial",
+      "priority": "P0",
+      "surface": "Cargo",
+      "issues": [
+        17,
+        18,
+        21,
+        22,
+        23,
+        25
+      ],
+      "intervention": "Design an opt-in bounded CAS for verified Cargo artifacts and strict source/config identity, starting with passive dry-run reports.",
+      "experiment": "Measure multi-workspace cache hit rates, disk size, cold/warm builds; fault-inject cache corruption and test safe rejection.",
+      "guard": "Remote cache is a supply-chain boundary; never trust unsigned or unverified executable artifacts.",
+      "upstream_docs": [
+        "https://bazel.build/versions/7.3.0/remote/caching",
+        "https://doc.rust-lang.org/cargo/reference/build-cache.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "BAZEL-HERMETIC-ACTIONS",
+      "origin": "Bazel (multi-language build system)",
+      "idea": "Hermetic sandboxed compilation actions",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "Cargo",
+      "issues": [
+        28,
+        32,
+        63,
+        64,
+        71
+      ],
+      "intervention": "Prototype observational input manifests and optional sandboxed build scripts for experiments, flagging undeclared environmental dependencies.",
+      "experiment": "Execute trusted fixture with changed environment variable / filesystem and confirm invalidation results.",
+      "guard": "Build scripts can read arbitrary resources and make network calls; full hermeticity is difficult and can break projects.",
+      "upstream_docs": [
+        "https://docs.bazel.build/versions/main/remote-execution-rules.html",
+        "https://doc.rust-lang.org/cargo/reference/build-scripts.html"
+      ],
+      "engineering_difficulty": "very-high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "GRADLE-CACHEABLE-TASKS",
+      "origin": "Gradle / JVM",
+      "idea": "Declared inputs/outputs and cacheable build tasks",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "Cargo",
+      "issues": [
+        7,
+        28,
+        31,
+        32
+      ],
+      "intervention": "Create an optional build-script diagnostics layer that suggests `rerun-if-changed`/`rerun-if-env-changed` and measures outputs.",
+      "experiment": "Mutate declared vs undeclared input; compare Cargo build-script execution and artifacts.",
+      "guard": "Rust already has build script invalidation statements; this is tooling and enforcement research.",
+      "upstream_docs": [
+        "https://docs.gradle.org/current/userguide/build_cache_concepts.html",
+        "https://doc.rust-lang.org/cargo/reference/build-scripts.html"
+      ],
+      "engineering_difficulty": "medium",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "GRADLE-LOCAL-REMOTE-CACHE",
+      "origin": "Gradle / JVM",
+      "idea": "Local and remote caches with separate write policies",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "Cargo",
+      "issues": [
+        17,
+        22,
+        25,
+        63
+      ],
+      "intervention": "Benchmark tiered cache where developer builds read trusted verified immutable artifacts and CI acts as a controlled writer.",
+      "experiment": "Compare workstation/CI workload sets with cache ACLs and content integrity checks.",
+      "guard": "Cache poisoning is a code execution risk; authenticated writes and complete keying are required.",
+      "upstream_docs": [
+        "https://docs.gradle.org/current/userguide/build_cache.html",
+        "https://docs.gradle.org/current/userguide/securing_build_tool.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "SWIFT-BUILD-TRACES",
+      "origin": "Swift / SwiftPM",
+      "idea": "Event-based build trace explaining why tasks rebuilt",
+      "rust_status": "partial",
+      "priority": "P0",
+      "surface": "tool",
+      "issues": [
+        2,
+        3,
+        31,
+        60
+      ],
+      "intervention": "Integrate actual Cargo timing files, JSON compiler events and available fingerprint diagnostics into one causal report.",
+      "experiment": "Run cold/warm/edit trials; confirm all reported crate rebuilds correspond to recorded Cargo events.",
+      "guard": "Diagnostic logs are heuristic and internal formats unstable; reports should mark uncertainty explicitly.",
+      "upstream_docs": [
+        "https://docs.swift.org/main/documentation/packagemanagerdocs/understandingbuildperformance/",
+        "https://doc.rust-lang.org/cargo/reference/timings.html"
+      ],
+      "engineering_difficulty": "low",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "SWIFT-RESILIENT-ABI",
+      "origin": "Swift",
+      "idea": "Resilient library evolution across binary versions",
+      "rust_status": "research",
+      "priority": "P3",
+      "surface": "language",
+      "issues": [
+        41,
+        70,
+        75
+      ],
+      "intervention": "Explore explicit versioned C ABI boundaries for plugin ecosystems as an opt-in tool; do not promise a general stable Rust ABI.",
+      "experiment": "Build versioned C ABI sample across Rust toolchains and evaluate symbol/layout/FFI safety.",
+      "guard": "Changes to Rust ABI or crate semantics require broad language governance; outside core CRust compression mission.",
+      "upstream_docs": [
+        "https://www.swift.org/blog/library-evolution/",
+        "https://doc.rust-lang.org/reference/items/external-blocks.html"
+      ],
+      "engineering_difficulty": "very-high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "OCAML-COMPILED-INTERFACES",
+      "origin": "OCaml",
+      "idea": "Separate .cmi module interface outputs",
+      "rust_status": "partial",
+      "priority": "P0",
+      "surface": "rustc",
+      "issues": [
+        3,
+        14,
+        26
+      ],
+      "intervention": "Prototype a research-only semantic boundary report comparing compiler-relevant interface changes rather than relying solely on source timestamps.",
+      "experiment": "Diff private-body versus exported-constant versus generic/trait edit; compare current Rust metadata and downstream builds.",
+      "guard": "Rust already exports rmeta; replacing it with CMI would lose Rust-specific information, so borrow design not format.",
+      "upstream_docs": [
+        "https://ocaml.org/docs/compiler-backend",
+        "https://goals.rust-lang.org/2026/relink-dont-rebuild.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "OCAML-DEPENDENCY-INTERFACES",
+      "origin": "OCaml",
+      "idea": "Verified dependency interface identity for separate compilation",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "rustc",
+      "issues": [
+        3,
+        14,
+        25
+      ],
+      "intervention": "Check consistency of compiler version, dependency metadata and cross-crate identities before proposing any reuse.",
+      "experiment": "Create stale metadata and cross-version conditions; ensure tool refuses incompatible dependencies.",
+      "guard": "Consistency requires more than unchanged public symbol names.",
+      "upstream_docs": [
+        "https://ocaml.org/docs/compiler-frontend",
+        "https://doc.rust-lang.org/stable/nightly-rustc/cargo/compiler/fingerprint/index.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "HASKELL-HI-RECOMPILATION",
+      "origin": "Haskell / GHC",
+      "idea": "Interface-file recompilation checking",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "rustc",
+      "issues": [
+        2,
+        3,
+        26
+      ],
+      "intervention": "Build a decision tree of when GHC-style interface hashing might reduce Rust reverse-dependency builds under rustc guarantees.",
+      "experiment": "Compare compile dependency closure after function-body, inline, const and trait edits.",
+      "guard": "Rust inline/generic/codegen details influence compiled dependents, unlike simple separate compilation guarantees.",
+      "upstream_docs": [
+        "https://ghc.gitlab.haskell.org/ghc/doc/users_guide/separate_compilation.html",
+        "https://goals.rust-lang.org/2026/relink-dont-rebuild.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "ADA-SPARK-CONTRACT-GATES",
+      "origin": "Ada / SPARK",
+      "idea": "Formal preconditions, postconditions and modular verification",
+      "rust_status": "gap",
+      "priority": "P1",
+      "surface": "tool",
+      "issues": [
+        50,
+        73,
+        74,
+        76
+      ],
+      "intervention": "Define optional correctness gate for optimization patches: compile, validate, differential test and where feasible formal proof via existing Rust verification ecosystem.",
+      "experiment": "Validate optimization with compile-fail tests, Miri/Kani/Verus as appropriate, and differential outputs.",
+      "guard": "Contracts cannot prove full rustc optimization correctness automatically; avoid claims of blanket formal verification.",
+      "upstream_docs": [
+        "https://docs.adacore.com/spark2014-docs/html/ug/en/introduction.html",
+        "https://docs.adacore.com/spark2014-docs/html/ug/en/source/how_to_write_subprogram_contracts.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "ADA-PREDICTABLE-RESOURCES",
+      "origin": "Ada / SPARK",
+      "idea": "Explicit resource budgets and deterministic contracts",
+      "rust_status": "partial",
+      "priority": "P0",
+      "surface": "tool",
+      "issues": [
+        21,
+        24,
+        33,
+        36
+      ],
+      "intervention": "Implement experimental storage / peak-RSS / wall-time budgets with warnings and opt-in cancellation; measure before taking action.",
+      "experiment": "Use project-size matrix, cargo jobs variations and resource probes to identify predictable envelopes.",
+      "guard": "An arbitrary project cannot be guaranteed to compile within fixed storage or RAM; distinguish hard limits from aspirational targets.",
+      "upstream_docs": [
+        "https://docs.adacore.com/spark2014-docs/html/ug/en/introduction.html",
+        "https://doc.rust-lang.org/cargo/reference/timings.html"
+      ],
+      "engineering_difficulty": "medium",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "JAVA-JVM-HOTSWAP",
+      "origin": "Java / JVM",
+      "idea": "Replace method implementations in a live VM",
+      "rust_status": "research",
+      "priority": "P3",
+      "surface": "runtime",
+      "issues": [
+        2,
+        8,
+        41,
+        58
+      ],
+      "intervention": "Explore a restricted dev-only component update mechanism with explicit stable FFI boundaries; never patch arbitrary Rust code in place.",
+      "experiment": "Change an isolated function in a running local sample and ensure state/ABI safety on supported targets.",
+      "guard": "Rust native code lacks JVM classloader and managed-object updating semantics.",
+      "upstream_docs": [
+        "https://docs.oracle.com/en/java/javase/24/docs/specs/jvmti.html",
+        "https://learn.microsoft.com/en-us/visualstudio/debugger/hot-reload"
+      ],
+      "engineering_difficulty": "very-high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "JAVA-FLIGHT-RECORDER-MODEL",
+      "origin": "Java / JVM",
+      "idea": "Low-overhead event tracing for diagnosis",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "tool",
+      "issues": [
+        31,
+        33,
+        57,
+        60,
+        62
+      ],
+      "intervention": "Unify existing rustc-perf, Cargo timing and system-resource metrics in a single trace session.",
+      "experiment": "Measure observer effect using control benchmarks with and without probes.",
+      "guard": "Tracing itself consumes CPU/storage; protect privacy by stripping paths and secrets.",
+      "upstream_docs": [
+        "https://docs.oracle.com/en/java/javase/24/jfapi/",
+        "https://doc.rust-lang.org/cargo/reference/timings.html"
+      ],
+      "engineering_difficulty": "medium",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "NIX-IMMUTABLE-STORE",
+      "origin": "Nix",
+      "idea": "Immutable derivation/build results for reproducibility",
+      "rust_status": "partial",
+      "priority": "P1",
+      "surface": "CI",
+      "issues": [
+        17,
+        22,
+        23,
+        25,
+        63
+      ],
+      "intervention": "Prototype provenance and immutable artifact index; require exact source, toolchain, environment and target digest before trusting outputs.",
+      "experiment": "Duplicate two workspaces with identical inputs; compare reuse and corruption rejection.",
+      "guard": "Bit-for-bit reproducibility cannot be assumed for all Rust builds with native dependencies or unstable inputs.",
+      "upstream_docs": [
+        "https://releases.nixos.org/nix/nix-2.35.3/manual/store/derivation/index.html",
+        "https://doc.rust-lang.org/cargo/reference/build-cache.html"
+      ],
+      "engineering_difficulty": "high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "ERLANG-HOT-CODE-UPGRADE",
+      "origin": "Erlang / BEAM",
+      "idea": "Hot code upgrades with explicit state migration",
+      "rust_status": "research",
+      "priority": "P3",
+      "surface": "runtime",
+      "issues": [
+        8,
+        41,
+        51
+      ],
+      "intervention": "Consider plugin-host protocols with explicit versioning and restart/fallback instead of native live code swapping as a core requirement.",
+      "experiment": "Inject incompatible state change and validate safe rollback and recovery.",
+      "guard": "BEAM process/code loading model is fundamentally different from native Rust binaries.",
+      "upstream_docs": [
+        "https://www.erlang.org/docs/26/design_principles/release_handling.html"
+      ],
+      "engineering_difficulty": "very-high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "LLVM-DISTRIBUTED-LTO",
+      "origin": "LLVM",
+      "idea": "Distributed ThinLTO backend execution",
+      "rust_status": "partial",
+      "priority": "P2",
+      "surface": "linker",
+      "issues": [
+        8,
+        9,
+        10,
+        22
+      ],
+      "intervention": "Research distribution of verified, isolated codegen units on large CI workers after proving local costs justify complexity.",
+      "experiment": "Compare distributed versus local builds across machine sizes, including network traffic and total resource cost.",
+      "guard": "Rust already uses LLVM and LTO; distributed support is infrastructure-specific and not a universal improvement.",
+      "upstream_docs": [
+        "https://www.llvm.org/docs/DTLTO.html",
+        "https://doc.rust-lang.org/rustc/codegen-options/index.html"
+      ],
+      "engineering_difficulty": "very-high",
+      "benefit_status": "unknown"
+    },
+    {
+      "id": "LLVM-SPLIT-DEBUG-INFO",
+      "origin": "LLVM / DWARF",
+      "idea": "Separated and deduplicated debug symbol storage",
+      "rust_status": "already-present",
+      "priority": "P1",
+      "surface": "tool",
+      "issues": [
+        13,
+        16,
+        19,
+        59
+      ],
+      "intervention": "Profile target directory debug artifact retention and advise existing split-debuginfo options across supported platforms.",
+      "experiment": "Compare debug/release with split debug info, debugger usability, artifact size and link time.",
+      "guard": "Rust has split-debuginfo support; benefits are platform-specific and debug symbols may remain necessary.",
+      "upstream_docs": [
+        "https://doc.rust-lang.org/rustc/codegen-options/index.html"
+      ],
+      "engineering_difficulty": "low",
+      "benefit_status": "unknown"
+    }
+  ]
+}

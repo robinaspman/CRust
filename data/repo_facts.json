@@ -1,0 +1,1979 @@
+[
+ {
+  "repo": "AeneasVerif__charon",
+  "about": "Patinir, E., 1515-1524, Landscape with Charon crossing the Styx [Oil on wood]. Museo del Prado, Madrid. Source",
+  "license": "LICENSE.md",
+  "manifests": 31,
+  "rs_files": 780,
+  "rs_lines": 95923,
+  "build_rs": 4,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "5595",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "AlexEne__twiggy",
+  "about": "Guide | Contributing | Chat",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 9,
+  "rs_files": 37,
+  "rs_lines": 6517,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "incremental"
+  ],
+  "nextest_config": false,
+  "commits": "648",
+  "last_commit": "2026-02-18"
+ },
+ {
+  "repo": "BurntSushi__ripgrep",
+  "about": "ripgrep (rg) ------------ ripgrep is a line-oriented search tool that recursively searches the current directory for a regex pattern. By default, ripgrep will respect gitignore rules and automatically skip hidden files/directories and binary files. (To disable all automatic filtering by default, use `rg -uuu`.) ripgrep has first class support on Windows, macOS and Linux, with binary downloads available for [every rel",
+  "license": "Unlicense OR MIT",
+  "manifests": 11,
+  "rs_files": 104,
+  "rs_lines": 58472,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "rustflags",
+   "codegen-units",
+   "lto",
+   "debug",
+   "incremental"
+  ],
+  "nextest_config": false,
+  "commits": "2381",
+  "last_commit": "2026-11-24"
+ },
+ {
+  "repo": "Byron__dua-cli",
+  "about": "**dua** (-> _Disk Usage Analyzer_) is a tool to conveniently learn about the usage of disk space of a given directory. It's parallel by default and will max out your SSD, providing relevant information as fast as possible. Optionally delete superfluous data, and do so more quickly than `rm`.",
+  "license": "MIT",
+  "manifests": 2,
+  "rs_files": 61,
+  "rs_lines": 35479,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "incremental",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "1376",
+  "last_commit": "2026-11-28"
+ },
+ {
+  "repo": "DioxusLabs__dioxus",
+  "about": "Website | Examples | Tutorial | 中文 | PT-BR | 日本語 | Türkçe | 한국어",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 123,
+  "rs_files": 888,
+  "rs_lines": 202599,
+  "build_rs": 7,
+  "proc_macro_crates": 9,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "incremental",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "7292",
+  "last_commit": "2026-11-27"
+ },
+ {
+  "repo": "EmbarkStudios__cargo-deny",
+  "about": "**Cargo plugin for linting your dependencies**",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 56,
+  "rs_files": 107,
+  "rs_lines": 24063,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "rustflags",
+   "codegen-units",
+   "lto",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "626",
+  "last_commit": "2026-11-27"
+ },
+ {
+  "repo": "PyO3__maturin",
+  "about": "Build and publish crates with [pyo3, cffi and uniffi bindings](https://maturin.rs/bindings) as well as rust binaries as python packages with minimal configuration. It supports building wheels for python 3.8+ on Windows, Linux, macOS and FreeBSD, can upload them to [pypi](https://pypi.org/) and has basic PyPy and GraalPy support.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 77,
+  "rs_files": 170,
+  "rs_lines": 39880,
+  "build_rs": 7,
+  "proc_macro_crates": 0,
+  "levers": [
+   "rustflags",
+   "debug",
+   "profile.dev.package"
+  ],
+  "nextest_config": true,
+  "commits": "4131",
+  "last_commit": "2026-11-26"
+ },
+ {
+  "repo": "PyO3__pyo3",
+  "about": "- User Guide: [stable](https://pyo3.rs) | [main](https://pyo3.rs/main)",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 25,
+  "rs_files": 477,
+  "rs_lines": 127584,
+  "build_rs": 9,
+  "proc_macro_crates": 2,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "7730",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "Rust-GPU__rust-cuda",
+  "about": "An ecosystem of libraries and tools for writing and executing extremely fast GPU code fully in Rust",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 44,
+  "rs_files": 355,
+  "rs_lines": 77890,
+  "build_rs": 14,
+  "proc_macro_crates": 4,
+  "levers": [
+   "resolver",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "499",
+  "last_commit": "2026-09-30"
+ },
+ {
+  "repo": "Rust-GPU__rust-gpu",
+  "about": "**Rust as a first-class language and ecosystem for GPU graphics & compute shaders**",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 88,
+  "rs_files": 600,
+  "rs_lines": 69033,
+  "build_rs": 4,
+  "proc_macro_crates": 1,
+  "levers": [
+   "linker",
+   "rustflags",
+   "codegen-units",
+   "incremental",
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": true,
+  "commits": "2334",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "TheDan64__inkwell",
+  "about": "**I**t's a **N**ew **K**ind of **W**rapper for **E**xposing **LL**VM (*S*afely)",
+  "license": "Apache-2.0",
+  "manifests": 2,
+  "rs_files": 77,
+  "rs_lines": 38870,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "1383",
+  "last_commit": "2026-11-27"
+ },
+ {
+  "repo": "actix__actix-web",
+  "about": "Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 12,
+  "rs_files": 329,
+  "rs_lines": 93595,
+  "build_rs": 0,
+  "proc_macro_crates": 2,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "5402",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "apache__arrow-rs",
+  "about": "Welcome to the [Rust][rust] implementation of [Apache Arrow], a popular in-memory columnar format and [Apache Parquet], a popular columnar file format.",
+  "license": "Apache-2.0",
+  "manifests": 31,
+  "rs_files": 760,
+  "rs_lines": 545891,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": true,
+  "commits": "8836",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "apache__datafusion",
+  "about": "DataFusion is an extensible query engine written in [Rust] that uses [Apache Arrow] as its in-memory format.",
+  "license": "Apache-2.0",
+  "manifests": 52,
+  "rs_files": 1717,
+  "rs_lines": 1089742,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "lto",
+   "debug",
+   "incremental",
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "15852",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "axodotdev__cargo-dist",
+  "about": "The TL;DR is that with dist set up, just doing this:",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 15,
+  "rs_files": 100,
+  "rs_lines": 34708,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "lto",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "3576",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "bevyengine__bevy",
+  "about": "Bevy is a refreshingly simple data-driven game engine built in Rust. It is free and open-source forever!",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 104,
+  "rs_files": 2039,
+  "rs_lines": 728428,
+  "build_rs": 0,
+  "proc_macro_crates": 13,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "12672",
+  "last_commit": "2026-11-29"
+ },
+ {
+  "repo": "biomejs__biome",
+  "about": "**Biome** is a performant toolchain for web projects, it aims to provide developer tools to maintain the health of said projects.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 114,
+  "rs_files": 5634,
+  "rs_lines": 1417082,
+  "build_rs": 10,
+  "proc_macro_crates": 6,
+  "levers": [
+   "rustflags",
+   "lto",
+   "debug",
+   "split-debuginfo",
+   "resolver",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "11952",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "bootandy__dust",
+  "about": "du + rust = dust. Like du but more intuitive.",
+  "license": "Apache-2.0",
+  "manifests": 1,
+  "rs_files": 16,
+  "rs_lines": 5131,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto"
+  ],
+  "nextest_config": false,
+  "commits": "658",
+  "last_commit": "2026-11-25"
+ },
+ {
+  "repo": "bytecodealliance__cargo-component",
+  "about": "A cargo subcommand for building WebAssembly components according to the component model proposal .",
+  "license": "Apache-2.0 WITH LLVM-exception",
+  "manifests": 3,
+  "rs_files": 38,
+  "rs_lines": 11013,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto"
+  ],
+  "nextest_config": false,
+  "commits": "227",
+  "last_commit": "2025-07-14"
+ },
+ {
+  "repo": "bytecodealliance__wasm-tools",
+  "about": "CLI and Rust libraries for low-level manipulation of WebAssembly modules",
+  "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+  "manifests": 28,
+  "rs_files": 434,
+  "rs_lines": 203541,
+  "build_rs": 3,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "3490",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "bytecodealliance__wasmtime",
+  "about": "A standalone runtime for WebAssembly",
+  "license": "Apache-2.0 WITH LLVM-exception",
+  "manifests": 103,
+  "rs_files": 2129,
+  "rs_lines": 842934,
+  "build_rs": 24,
+  "proc_macro_crates": 9,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "incremental",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "17850",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "bytecodealliance__wit-bindgen",
+  "about": "Guest language bindings generator for WIT and the Component Model",
+  "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+  "manifests": 15,
+  "rs_files": 289,
+  "rs_lines": 62151,
+  "build_rs": 3,
+  "proc_macro_crates": 2,
+  "levers": [
+   "linker",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "1393",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "cargo-bins__cargo-binstall",
+  "about": "Binstall provides a low-complexity mechanism for installing Rust binaries as an alternative to building from source (via `cargo install`) or manually downloading packages. This is intended to work with existing CI artifacts and infrastructure, and with minimal overhead for package maintainers.",
+  "license": "none found",
+  "manifests": 20,
+  "rs_files": 112,
+  "rs_lines": 32269,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "incremental",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": true,
+  "commits": "2737",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "casey__just",
+  "about": "`just` is a handy way to save and run project-specific commands.",
+  "license": "CC0-1.0",
+  "manifests": 3,
+  "rs_files": 276,
+  "rs_lines": 66683,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "lto"
+  ],
+  "nextest_config": false,
+  "commits": "2017",
+  "last_commit": "2026-11-14"
+ },
+ {
+  "repo": "clap-rs__clap",
+  "about": "> **Command Line Argument Parser for Rust**",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 8,
+  "rs_files": 337,
+  "rs_lines": 84730,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "9269",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "cognitive-engineering-lab__argus",
+  "about": "Argus is a tool to help you with compiler errors related to traits. If you have ever seen an error that says `the trait bound ... is not satisfied`, that is a good opportunity to use Argus. An IDE extension is available for VSCode which provides the Argus Inspection Panel. Read the [trait debugging tutorial](https://cel.cs.brown.edu/argus/) to learn more.",
+  "license": "LICENSE",
+  "manifests": 19,
+  "rs_files": 89,
+  "rs_lines": 12840,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "218",
+  "last_commit": "2025-09-15"
+ },
+ {
+  "repo": "creusot-rs__creusot",
+  "about": "*Le marteau-pilon, forges et aciéries de Saint-Chamond, Joseph-Fortuné LAYRAUD, 1889*",
+  "license": "LICENSE",
+  "manifests": 16,
+  "rs_files": 803,
+  "rs_lines": 101297,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [
+   "split-debuginfo",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "5520",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "cross-rs__cross",
+  "about": "> “Zero setup” cross compilation and “cross testing” of Rust crates",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 2,
+  "rs_files": 44,
+  "rs_lines": 16427,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [
+   "lto",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "2026",
+  "last_commit": "2026-10-31"
+ },
+ {
+  "repo": "crossbeam-rs__crossbeam",
+  "about": "This crate provides a set of tools for concurrent programming:",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 8,
+  "rs_files": 117,
+  "rs_lines": 46429,
+  "build_rs": 3,
+  "proc_macro_crates": 0,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "2392",
+  "last_commit": "2026-11-22"
+ },
+ {
+  "repo": "dfir-dd__dionysos",
+  "about": "Options: -v, --verbose... Increase logging verbosity -q, --quiet... Decrease logging verbosity -P, --path path which must be scanned -f, --format output format [default: txt] [possible values: csv, txt, json] -O, --output-file path of the file to write results to. Specify '-' write to STDOUT, which is the default -Y, --yara use yara scanner with the specified ruleset. This can be a single file, a zip file or a direct",
+  "license": "GPL-3.0",
+  "manifests": 1,
+  "rs_files": 26,
+  "rs_lines": 2639,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "197",
+  "last_commit": "2025-01-29"
+ },
+ {
+  "repo": "diesel-rs__diesel",
+  "about": "API Documentation: [latest release](https://docs.rs/diesel) – [main branch](https://docs.diesel.rs/main/diesel/index.html)",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 50,
+  "rs_files": 982,
+  "rs_lines": 206292,
+  "build_rs": 2,
+  "proc_macro_crates": 3,
+  "levers": [
+   "lto",
+   "resolver",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": true,
+  "commits": "8893",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "dtolnay__cxx",
+  "about": "CXX &mdash; safe FFI between Rust and C++ =========================================",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 9,
+  "rs_files": 208,
+  "rs_lines": 24266,
+  "build_rs": 8,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "4468",
+  "last_commit": "2026-11-15"
+ },
+ {
+  "repo": "dtolnay__proc-macro2",
+  "about": "A wrapper around the procedural macro API of the compiler's `proc_macro` crate. This library serves two purposes:",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 4,
+  "rs_files": 26,
+  "rs_lines": 7572,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "1297",
+  "last_commit": "2026-11-28"
+ },
+ {
+  "repo": "dtolnay__quote",
+  "about": "This crate provides the [`quote!`] macro for turning Rust syntax tree data structures into tokens of source code.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 2,
+  "rs_files": 19,
+  "rs_lines": 3595,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "764",
+  "last_commit": "2026-11-22"
+ },
+ {
+  "repo": "dtolnay__syn",
+  "about": "Parser for Rust source code ===========================",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 15,
+  "rs_files": 132,
+  "rs_lines": 70964,
+  "build_rs": 1,
+  "proc_macro_crates": 4,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "5543",
+  "last_commit": "2026-11-28"
+ },
+ {
+  "repo": "eddinos2__aletheia",
+  "about": "**Open-source binary analysis for researchers** — a clean-room Rust toolkit for disassembly, recovery, decompilation, surgical patch/diff, and **agent-driven reverse-engineering workflows**.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 3,
+  "rs_files": 65,
+  "rs_lines": 96866,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "37",
+  "last_commit": "2026-08-16"
+ },
+ {
+  "repo": "egraphs-good__egg",
+  "about": "egg is a library for e-graphs and equality saturation. It can be used to build program optimizers, synthesizers, verifiers, and more. For more information, see these resources:",
+  "license": "MIT",
+  "manifests": 1,
+  "rs_files": 28,
+  "rs_lines": 12015,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "621",
+  "last_commit": "2026-09-28"
+ },
+ {
+  "repo": "egraphs-good__egglog",
+  "about": "This is the repo for the core of the `egglog` engine, which combines the power of equality saturation and Datalog.",
+  "license": "MIT",
+  "manifests": 10,
+  "rs_files": 160,
+  "rs_lines": 83274,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [
+   "debug",
+   "incremental",
+   "resolver"
+  ],
+  "nextest_config": true,
+  "commits": "2801",
+  "last_commit": "2026-11-11"
+ },
+ {
+  "repo": "facebookexperimental__MIRAI",
+  "about": "MIRAI is an abstract interpreter for the [Rust](https://www.rust-lang.org/) compiler's [mid-level intermediate representation](https://github.com/rust-lang/rfcs/blob/master/text/1211-mir.md) (MIR).",
+  "license": "LICENSE",
+  "manifests": 11,
+  "rs_files": 282,
+  "rs_lines": 51800,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "1205",
+  "last_commit": "2024-08-21"
+ },
+ {
+  "repo": "ferrocene__ferrocene",
+  "about": "Ferrocene is a toolchain to enable the use of the Rust programming language in safety-critical environments. It is a proper downstream of the main Rust compiler - rustc, maintained by the Rust project on [`rust-lang/rust`].",
+  "license": "LICENSE-APACHE,LICENSE-MIT,LICENSES,license-metadata.json",
+  "manifests": 408,
+  "rs_files": 39816,
+  "rs_lines": 2751032,
+  "build_rs": 48,
+  "proc_macro_crates": 12,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "367866",
+  "last_commit": "2026-11-25"
+ },
+ {
+  "repo": "flamegraph-rs__flamegraph",
+  "about": "A Rust-powered flamegraph generator with additional support for Cargo projects! It can be used to profile anything, not just Rust projects! No perl or pipes required [!TIP] > You might want to also try [samply](https://github.com/mstange/samply), which provides a more interactive UI > using a seamless integration with Firefox's Profiler web UI. It is also written in Rust and has better macOS support.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 1,
+  "rs_files": 3,
+  "rs_lines": 1394,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "442",
+  "last_commit": "2026-11-02"
+ },
+ {
+  "repo": "flux-rs__flux",
+  "about": "Flux is a refinement type checker for Rust.",
+  "license": "LICENSE",
+  "manifests": 27,
+  "rs_files": 1457,
+  "rs_lines": 122453,
+  "build_rs": 2,
+  "proc_macro_crates": 2,
+  "levers": [
+   "debug",
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "2106",
+  "last_commit": "2026-11-27"
+ },
+ {
+  "repo": "gfx-rs__wgpu",
+  "about": "`wgpu` is a cross-platform, safe, pure-Rust graphics API. It runs natively on Vulkan, Metal, D3D12, and OpenGL; and on top of WebGL2 and WebGPU on wasm.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 36,
+  "rs_files": 881,
+  "rs_lines": 406687,
+  "build_rs": 5,
+  "proc_macro_crates": 0,
+  "levers": [
+   "rustflags",
+   "lto",
+   "debug",
+   "resolver",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": true,
+  "commits": "11672",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "google__autocxx",
+  "about": "> [!NOTE] Autocxx is no longer maintained by Google. If you rely on the project, you might want to consider supporting an actively maintained fork, such as https://github.com/Choochmeque/autocxx.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 20,
+  "rs_files": 103,
+  "rs_lines": 37517,
+  "build_rs": 13,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "3118",
+  "last_commit": "2026-09-15"
+ },
+ {
+  "repo": "huggingface__candle",
+  "about": "Candle is a minimalist ML framework for Rust with a focus on performance (including GPU support) and ease of use. Try our online demos: [whisper](https://huggingface.co/spaces/lmz/candle-whisper), [LLaMA2](https://huggingface.co/spaces/lmz/candle-llama2), [T5](https://huggingface.co/spaces/radames/Candle-T5-Generation-Wasm), [yolo](https://huggingface.co/spaces/lmz/candle-yolo), [Segment Anything](https://huggingface",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 26,
+  "rs_files": 629,
+  "rs_lines": 226177,
+  "build_rs": 6,
+  "proc_macro_crates": 0,
+  "levers": [
+   "rustflags",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "2734",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "hyperium__hyper",
+  "about": "A protective and efficient HTTP library for all.",
+  "license": "MIT",
+  "manifests": 1,
+  "rs_files": 100,
+  "rs_lines": 36523,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "incremental"
+  ],
+  "nextest_config": false,
+  "commits": "3039",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "jonhoo__inferno",
+  "about": "Inferno is a port of parts of the [flamegraph toolkit](http://www.brendangregg.com/flamegraphs.html) to Rust, with the aim of improving the performance of the original flamegraph tools. The primary focus is on speeding up the `stackcollapse-*` tools that process output from various profiling tools into the \"folded\" format expected by the `flamegraph` plotting tool. So far, the focus has been on parsing profiling resu",
+  "license": "CDDL-1.0",
+  "manifests": 1,
+  "rs_files": 48,
+  "rs_lines": 12207,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "795",
+  "last_commit": "2026-11-15"
+ },
+ {
+  "repo": "meta__buck2",
+  "about": "![Version] ![License] [![Build Status]][CI]",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 159,
+  "rs_files": 3422,
+  "rs_lines": 939291,
+  "build_rs": 26,
+  "proc_macro_crates": 10,
+  "levers": [
+   "rustflags",
+   "lto",
+   "debug",
+   "incremental",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "32872",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "model-checking__kani",
+  "about": "The Kani Rust Verifier is a bit-precise model checker for Rust.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 249,
+  "rs_files": 2181,
+  "rs_lines": 160662,
+  "build_rs": 11,
+  "proc_macro_crates": 3,
+  "levers": [
+   "rustflags",
+   "lto",
+   "debug",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "2741",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "mozilla__cargo-vet",
+  "about": "The `cargo vet` subcommand is a tool to help projects ensure that third-party Rust dependencies have been audited by a trusted entity. It strives to be lightweight and easy to integrate.",
+  "license": "Apache-2.0/MIT",
+  "manifests": 2,
+  "rs_files": 32,
+  "rs_lines": 27329,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "lto"
+  ],
+  "nextest_config": false,
+  "commits": "883",
+  "last_commit": "2026-11-18"
+ },
+ {
+  "repo": "mozilla__cbindgen",
+  "about": "cbindgen creates C/C++11 headers for Rust libraries which expose a public C API.",
+  "license": "MPL-2.0",
+  "manifests": 30,
+  "rs_files": 240,
+  "rs_lines": 19853,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "1210",
+  "last_commit": "2026-08-22"
+ },
+ {
+  "repo": "mozilla__grcov",
+  "about": "grcov collects and aggregates code coverage information for multiple source files. grcov processes .profraw and .gcda files which can be generated from llvm/clang or gcc. grcov also processes lcov files (for JS coverage), out files (for Go coverage), and JaCoCo files (for Java and Kotlin coverage). Linux, macOS and Windows are supported.",
+  "license": "MPL-2.0",
+  "manifests": 3,
+  "rs_files": 29,
+  "rs_lines": 15326,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "rustflags",
+   "lto"
+  ],
+  "nextest_config": false,
+  "commits": "1287",
+  "last_commit": "2026-11-24"
+ },
+ {
+  "repo": "mozilla__sccache",
+  "about": "sccache - Shared Compilation Cache ==================================",
+  "license": "Apache-2.0",
+  "manifests": 3,
+  "rs_files": 86,
+  "rs_lines": 67426,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug"
+  ],
+  "nextest_config": false,
+  "commits": "2634",
+  "last_commit": "2026-11-29"
+ },
+ {
+  "repo": "mozilla__uniffi-rs",
+  "about": "UniFFI is a toolkit for building cross-platform software components in Rust.",
+  "license": "LICENSE",
+  "manifests": 89,
+  "rs_files": 477,
+  "rs_lines": 77014,
+  "build_rs": 51,
+  "proc_macro_crates": 2,
+  "levers": [
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "2335",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "mstange__samply",
+  "about": "samply is a command line CPU profiler which uses the [Firefox profiler](https://profiler.firefox.com/) as its UI.",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 16,
+  "rs_files": 246,
+  "rs_lines": 74816,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "lto",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "2770",
+  "last_commit": "2026-11-02"
+ },
+ {
+  "repo": "napi-rs__napi-rs",
+  "about": "> This project was initialized from [xray](https://github.com/atom/xray)",
+  "license": "LICENSE",
+  "manifests": 21,
+  "rs_files": 253,
+  "rs_lines": 115069,
+  "build_rs": 11,
+  "proc_macro_crates": 1,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "4018",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "nextest-rs__nextest",
+  "about": "Nextest is a next-generation test runner for Rust. For more information, **check out [the website](https://nexte.st/)**.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 19,
+  "rs_files": 249,
+  "rs_lines": 127928,
+  "build_rs": 4,
+  "proc_macro_crates": 2,
+  "levers": [
+   "linker",
+   "rustflags",
+   "hakari",
+   "resolver",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": true,
+  "commits": "5201",
+  "last_commit": "2026-11-29"
+ },
+ {
+  "repo": "nnethercote__dhat-rs",
+  "about": "**Warning:** *This crate is experimental. It relies on implementation techniques that are hard to keep working for 100% of configurations. It may work fine for you, or it may crash, hang, or otherwise do the wrong thing. Its maintenance is not a high priority of the author. Support requests such as issues and pull requests may receive slow responses, or no response at all. Sorry!*",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 1,
+  "rs_files": 11,
+  "rs_lines": 2566,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "debug"
+  ],
+  "nextest_config": false,
+  "commits": "131",
+  "last_commit": "2025-02-21"
+ },
+ {
+  "repo": "obi1kenobi__cargo-semver-checks",
+  "about": "Lint your crate API changes for semver violations.",
+  "license": "Apache-2.0 OR MIT",
+  "manifests": 652,
+  "rs_files": 719,
+  "rs_lines": 49868,
+  "build_rs": 2,
+  "proc_macro_crates": 13,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "1381",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "pkolaczk__fclones",
+  "about": "fclones =============================================== **Efficient duplicate file finder and remover**",
+  "license": "LICENSE",
+  "manifests": 3,
+  "rs_files": 27,
+  "rs_lines": 12709,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "lto",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "451",
+  "last_commit": "2025-03-03"
+ },
+ {
+  "repo": "pola-rs__polars",
+  "about": "Documentation : Python - Rust - Node.js - R - SQL | Agents : Skill - MCP | User guide | Discord",
+  "license": "MIT",
+  "manifests": 47,
+  "rs_files": 2368,
+  "rs_lines": 658747,
+  "build_rs": 20,
+  "proc_macro_crates": 1,
+  "levers": [
+   "rustflags",
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "16611",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "prusti__prusti",
+  "about": "By default Prusti verifies absence of integer overflows and panics, proving that statements such as `unreachable!()` and `panic!()` are unreachable. Overflow checking can be disabled with a configuration flag, treating all integers as unbounded. In Prusti, the functional behaviour of functions and external libraries can be specified by using annotations, among which are preconditions, postconditions, and loop invaria",
+  "license": "LICENSE",
+  "manifests": 45,
+  "rs_files": 1530,
+  "rs_lines": 121825,
+  "build_rs": 6,
+  "proc_macro_crates": 3,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "7597",
+  "last_commit": "2026-11-27"
+ },
+ {
+  "repo": "raviqqe__melior",
+  "about": "Melior is the MLIR bindings for Rust. It aims to provide a simple, safe, and complete API for MLIR with a reasonably sane ownership model represented by the type system in Rust.",
+  "license": "LICENSE",
+  "manifests": 3,
+  "rs_files": 119,
+  "rs_lines": 16571,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [
+   "lto",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "578",
+  "last_commit": "2024-12-27"
+ },
+ {
+  "repo": "rayon-rs__rayon",
+  "about": "Rayon is a data-parallelism library for Rust. It is extremely lightweight and makes it easy to convert a sequential computation into a parallel one. It also guarantees data-race freedom. (You may also enjoy [this blog post][blog] about Rayon, which gives more background and details about how it works, or [this video][video], from the Rust Belt Rust conference.) Rayon is [available on crates.io](https://crates.io/crat",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 5,
+  "rs_files": 189,
+  "rs_lines": 41652,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "2342",
+  "last_commit": "2026-10-27"
+ },
+ {
+  "repo": "rome__tools",
+  "about": "> [!IMPORTANT] > # Welcome to [Biome](https://biomejs.dev/blog/annoucing-biome), the community successor of Rome!",
+  "license": "MIT",
+  "manifests": 51,
+  "rs_files": 1259,
+  "rs_lines": 299650,
+  "build_rs": 3,
+  "proc_macro_crates": 3,
+  "levers": [
+   "lto",
+   "debug",
+   "resolver",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "4309",
+  "last_commit": "2023-08-29"
+ },
+ {
+  "repo": "rui314__mold",
+  "about": "mold is a high-performance drop-in replacement for existing Unix linkers, designed to speed up builds. In our August 2026 benchmarks, it links 4.9x faster than [LLVM lld](https://lld.llvm.org) and 1.9x faster than [wild](https://github.com/wild-linker/wild) at the median; see [Benchmark](#benchmark) for the full results.",
+  "license": "MIT",
+  "manifests": 28,
+  "rs_files": 205,
+  "rs_lines": 91733,
+  "build_rs": 3,
+  "proc_macro_crates": 0,
+  "levers": [
+   "linker",
+   "rustflags",
+   "codegen-units",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "10269",
+  "last_commit": "2026-10-22"
+ },
+ {
+  "repo": "rust-embedded__cargo-binutils",
+  "about": "> Cargo subcommands to invoke the LLVM tools shipped with the Rust toolchain",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 1,
+  "rs_files": 25,
+  "rs_lines": 977,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "256",
+  "last_commit": "2026-02-12"
+ },
+ {
+  "repo": "rust-fuzz__afl.rs",
+  "about": "Documentation can be found in the [Rust Fuzz Book](https://rust-fuzz.github.io/book/afl.html).",
+  "license": "LICENSE",
+  "manifests": 4,
+  "rs_files": 14,
+  "rs_lines": 2393,
+  "build_rs": 3,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "1011",
+  "last_commit": "2026-11-27"
+ },
+ {
+  "repo": "rust-fuzz__cargo-fuzz",
+  "about": "A cargo subcommand for fuzzing with libFuzzer ! Easy to use!",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 1,
+  "rs_files": 17,
+  "rs_lines": 3678,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "597",
+  "last_commit": "2026-07-20"
+ },
+ {
+  "repo": "rust-lang__backtrace-rs",
+  "about": "A library for acquiring backtraces at runtime for Rust. This library aims to enhance the support of the standard library by providing a programmatic interface to work with, but it also supports simply easily printing the current backtrace like libstd's panics.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 8,
+  "rs_files": 59,
+  "rs_lines": 9165,
+  "build_rs": 3,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "1190",
+  "last_commit": "2026-11-16"
+ },
+ {
+  "repo": "rust-lang__book",
+  "about": "This repository contains the source of \"The Rust Programming Language\" book.",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 566,
+  "rs_files": 654,
+  "rs_lines": 17805,
+  "build_rs": 0,
+  "proc_macro_crates": 3,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "6291",
+  "last_commit": "2026-11-25"
+ },
+ {
+  "repo": "rust-lang__cargo",
+  "about": "Cargo downloads your Rust project’s dependencies and compiles your project.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 656,
+  "rs_files": 1381,
+  "rs_lines": 342246,
+  "build_rs": 5,
+  "proc_macro_crates": 1,
+  "levers": [
+   "linker",
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "24026",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "rust-lang__chalk",
+  "about": "> [!WARNING] > The Chalk project has been sunset in favor of the newer next-generation trait solver. > See the following posts for more details on the development of the new trait solver: > - https://blog.rust-lang.org/inside-rust/2023/07/17/trait-system-refactor-initiative/ > - https://blog.rust-lang.org/inside-rust/2023/12/22/trait-system-refactor-initiative/ > - https://blog.rust-lang.org/2024/06/26/types-team-upd",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 8,
+  "rs_files": 171,
+  "rs_lines": 53455,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "3262",
+  "last_commit": "2026-10-12"
+ },
+ {
+  "repo": "rust-lang__compiler-builtins",
+  "about": "This repository contains two main crates:",
+  "license": "LICENSE.txt",
+  "manifests": 15,
+  "rs_files": 288,
+  "rs_lines": 55168,
+  "build_rs": 8,
+  "proc_macro_crates": 1,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "3888",
+  "last_commit": "2026-11-25"
+ },
+ {
+  "repo": "rust-lang__futures-rs",
+  "about": "Zero-cost asynchronous programming in Rust",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 16,
+  "rs_files": 306,
+  "rs_lines": 45358,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "3524",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rust-lang__goals",
+  "about": "Check out the [website](https://goals.rust-lang.org/).",
+  "license": "LICENSE",
+  "manifests": 5,
+  "rs_files": 29,
+  "rs_lines": 10224,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "1812",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "rust-lang__measureme",
+  "about": "This crate is maintained by the Rust compiler team and in particular by the [self-profile working group][wg-self-profile]. It is currently only meant to be used within rustc itself, so APIs may change at any moment.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 10,
+  "rs_files": 32,
+  "rs_lines": 7446,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "437",
+  "last_commit": "2026-11-13"
+ },
+ {
+  "repo": "rust-lang__miri",
+  "about": "Miri is an [Undefined Behavior][reference-ub] detection tool for Rust. It can run binaries and test suites of cargo projects and detect unsafe code that fails to uphold its safety requirements. For instance:",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 28,
+  "rs_files": 1493,
+  "rs_lines": 136433,
+  "build_rs": 4,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "26419",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rust-lang__polonius",
+  "about": "> [!WARNING] > This implementation of Polonius is mainly used for experiments. > The Rust compiler uses its own implementation that lives directly > in the [rust-lang/rust](https://github.com/rust-lang/rust) repository.",
+  "license": "Apache-2.0/MIT",
+  "manifests": 3,
+  "rs_files": 39,
+  "rs_lines": 6709,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "531",
+  "last_commit": "2026-10-21"
+ },
+ {
+  "repo": "rust-lang__reference",
+  "about": "This document is the primary reference for the Rust programming language.",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 8,
+  "rs_files": 33,
+  "rs_lines": 9532,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "5209",
+  "last_commit": "2026-11-25"
+ },
+ {
+  "repo": "rust-lang__regex",
+  "about": "regex ===== This crate provides routines for searching strings for matches of a [regular expression] (aka \"regex\"). The regex syntax supported by this crate is similar to other regex engines, but it lacks several features that are not known how to implement efficiently. This includes, but is not limited to, look-around and backreferences. In exchange, all regex searches in this crate have worst case `O(m * n)` time c",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 8,
+  "rs_files": 227,
+  "rs_lines": 162243,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "debug"
+  ],
+  "nextest_config": false,
+  "commits": "1655",
+  "last_commit": "2026-11-18"
+ },
+ {
+  "repo": "rust-lang__rust",
+  "about": "This is the main source code repository for [Rust]. It contains the compiler, standard library, and documentation.",
+  "license": "LICENSE-APACHE,LICENSE-MIT,LICENSES,license-metadata.json",
+  "manifests": 391,
+  "rs_files": 38841,
+  "rs_lines": 2734446,
+  "build_rs": 44,
+  "proc_macro_crates": 12,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "lto",
+   "debug",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "350434",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "rust-lang__rust-analyzer",
+  "about": "rust-analyzer is a language server that provides IDE functionality for writing Rust programs. You can use it with any editor that supports the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) (VS Code, Vim, Emacs, Zed, etc).",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 50,
+  "rs_files": 1513,
+  "rs_lines": 597249,
+  "build_rs": 5,
+  "proc_macro_crates": 2,
+  "levers": [
+   "linker",
+   "debug",
+   "resolver",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": true,
+  "commits": "42378",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "rust-lang__rust-bindgen",
+  "about": "**`bindgen` automatically generates Rust FFI bindings to C (and some C++) libraries.**",
+  "license": "LICENSE",
+  "manifests": 7,
+  "rs_files": 708,
+  "rs_lines": 92527,
+  "build_rs": 4,
+  "proc_macro_crates": 0,
+  "levers": [
+   "lto",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "3915",
+  "last_commit": "2026-11-23"
+ },
+ {
+  "repo": "rust-lang__rust-clippy",
+  "about": "A collection of lints to catch common mistakes and improve your [Rust](https://github.com/rust-lang/rust) code.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 70,
+  "rs_files": 2380,
+  "rs_lines": 301200,
+  "build_rs": 3,
+  "proc_macro_crates": 0,
+  "levers": [
+   "linker",
+   "rustflags",
+   "split-debuginfo",
+   "profile.dev.package",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "26889",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rust-lang__rustc-perf",
+  "about": "This repository contains two primary crates: * [`collector`](./collector): gathers data for each bors commit * [`site`](./site): [displays](https://perf.rust-lang.org) the data and provides a GitHub bot for on-demand benchmarking",
+  "license": "LICENSES",
+  "manifests": 1022,
+  "rs_files": 11893,
+  "rs_lines": 3315850,
+  "build_rs": 20,
+  "proc_macro_crates": 4,
+  "levers": [
+   "debug",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "6180",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rust-lang__rustc_codegen_cranelift",
+  "about": "",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 2,
+  "rs_files": 78,
+  "rs_lines": 23149,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "5873",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rust-lang__rustc_codegen_gcc",
+  "about": "",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 6,
+  "rs_files": 138,
+  "rs_lines": 38048,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "debug",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "3208",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "rust-lang__rustfmt",
+  "about": "A tool for formatting Rust code according to style guidelines.",
+  "license": "Apache-2.0 OR MIT",
+  "manifests": 21,
+  "rs_files": 1018,
+  "rs_lines": 69502,
+  "build_rs": 1,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "6653",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rust-lang__rustup",
+  "about": "_Rustup_ installs [The Rust Programming Language][rustlang] from the official release channels, enabling you to easily switch between stable, beta, and nightly compilers and keep them updated. It makes cross-compiling simpler with binary builds of the standard library for common platforms. And it runs on all platforms Rust supports, including Windows.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 1,
+  "rs_files": 81,
+  "rs_lines": 45636,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "lto",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "6378",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rust-unofficial__awesome-rust",
+  "about": "A curated list of Rust code and resources.",
+  "license": "LICENSE.txt",
+  "manifests": 1,
+  "rs_files": 4,
+  "rs_lines": 1452,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "linker"
+  ],
+  "nextest_config": false,
+  "commits": "6672",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "rustls__rustls",
+  "about": "Rustls is a modern TLS library written in Rust.",
+  "license": "LICENSE,LICENSE-APACHE,LICENSE-ISC,LICENSE-MIT",
+  "manifests": 16,
+  "rs_files": 171,
+  "rs_lines": 86223,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "5907",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "rustsec__rustsec",
+  "about": "The RustSec Advisory Database is a repository of security advisories filed against Rust crates published via [crates.io](https://crates.io).",
+  "license": "none found",
+  "manifests": 21,
+  "rs_files": 239,
+  "rs_lines": 34255,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "rustflags",
+   "codegen-units",
+   "lto",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "2931",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "safer-rust__RAPx",
+  "about": "The project is still under heavy development. For further details, please refer to the [RAPx-Book](https://safer-rust.github.io/RAPx-Book/).",
+  "license": "MPL-2.0",
+  "manifests": 414,
+  "rs_files": 673,
+  "rs_lines": 98883,
+  "build_rs": 2,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "2427",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "seanmonstar__reqwest",
+  "about": "An ergonomic, batteries-included HTTP Client for Rust.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 2,
+  "rs_files": 74,
+  "rs_lines": 28162,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "1329",
+  "last_commit": "2026-11-23"
+ },
+ {
+  "repo": "serde-rs__json",
+  "about": "**Serde is a framework for *ser*ializing and *de*serializing Rust data structures efficiently and generically.**",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 3,
+  "rs_files": 71,
+  "rs_lines": 23385,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "1882",
+  "last_commit": "2026-11-15"
+ },
+ {
+  "repo": "serde-rs__serde",
+  "about": "**Serde is a framework for *ser*ializing and *de*serializing Rust data structures efficiently and generically.**",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 7,
+  "rs_files": 204,
+  "rs_lines": 42412,
+  "build_rs": 4,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "4374",
+  "last_commit": "2026-11-24"
+ },
+ {
+  "repo": "servo__servo",
+  "about": "Servo is a prototype web browser engine written in the [Rust](https://github.com/rust-lang/rust) language. It is currently developed on 64-bit macOS, 64-bit Linux, 64-bit Windows, 64-bit OpenHarmony, and Android.",
+  "license": "MPL-2.0",
+  "manifests": 87,
+  "rs_files": 1744,
+  "rs_lines": 589340,
+  "build_rs": 11,
+  "proc_macro_crates": 6,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "lto",
+   "debug",
+   "incremental",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": true,
+  "commits": "59647",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "sharkdp__hyperfine",
+  "about": "*(hyperfine in action, benchmarking [`mypy`](https://mypy-lang.org/) and [`ty`](https://ty.dev/))*",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 1,
+  "rs_files": 44,
+  "rs_lines": 8777,
+  "build_rs": 1,
+  "proc_macro_crates": 0,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "1213",
+  "last_commit": "2026-10-12"
+ },
+ {
+  "repo": "smol-rs__smol",
+  "about": "This crate simply re-exports other smaller async crates (see the source).",
+  "license": "Apache-2.0 OR MIT",
+  "manifests": 1,
+  "rs_files": 24,
+  "rs_lines": 1770,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "660",
+  "last_commit": "2026-10-26"
+ },
+ {
+  "repo": "sslab-gatech__Rudra",
+  "about": "> **⚠️ This project is archived and no longer maintained.** > If you want to replicate the results in the paper, please use the commit version > pinned in [Rudra-Artifacts](https://github.com/sslab-gatech/Rudra-artifacts) > (`e12e6d3`). The `master` branch here supports a slightly newer version of the > Rust compiler, but it does not fully replicate the results in the paper.",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 3,
+  "rs_files": 62,
+  "rs_lines": 6153,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "287",
+  "last_commit": "2026-04-02"
+ },
+ {
+  "repo": "tauri-apps__tauri",
+  "about": "Tauri is a framework for building tiny, blazingly fast binaries for all major operating systems. Developers can integrate any front-end framework that compiles to HTML, JS and CSS for building their user interface. The backend of the application is a rust-sourced binary with an API that the front-end can interact with.",
+  "license": "Apache-2.0 OR MIT",
+  "manifests": 26,
+  "rs_files": 311,
+  "rs_lines": 112640,
+  "build_rs": 24,
+  "proc_macro_crates": 1,
+  "levers": [
+   "codegen-units",
+   "lto",
+   "incremental",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "6526",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "tokio-rs__axum",
+  "about": "`axum` is an HTTP routing and request-handling library that focuses on ergonomics and modularity.",
+  "license": "LICENSE",
+  "manifests": 62,
+  "rs_files": 309,
+  "rs_lines": 49418,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "2049",
+  "last_commit": "2026-11-29"
+ },
+ {
+  "repo": "tokio-rs__loom",
+  "about": "Loom is a testing tool for concurrent Rust code. It runs a test many times, permuting the possible concurrent executions of that test under the [C11 memory model][spec]. It uses [state reduction techniques][cdschecker] to avoid combinatorial explosion.",
+  "license": "MIT",
+  "manifests": 1,
+  "rs_files": 66,
+  "rs_lines": 10918,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "239",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "tokio-rs__tokio",
+  "about": "A runtime for writing reliable, asynchronous, and slim applications with the Rust programming language. It is:",
+  "license": "LICENSE",
+  "manifests": 13,
+  "rs_files": 816,
+  "rs_lines": 192196,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "4907",
+  "last_commit": "2026-11-30"
+ },
+ {
+  "repo": "tokio-rs__tracing",
+  "about": "![Tracing — Structured, application-level diagnostics][splash]",
+  "license": "LICENSE",
+  "manifests": 19,
+  "rs_files": 262,
+  "rs_lines": 71801,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": true,
+  "commits": "1622",
+  "last_commit": "2026-11-12"
+ },
+ {
+  "repo": "tower-rs__tower",
+  "about": "Tower is a library of modular and reusable components for building robust networking clients and servers.",
+  "license": "LICENSE",
+  "manifests": 6,
+  "rs_files": 133,
+  "rs_lines": 16170,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "617",
+  "last_commit": "2026-06-22"
+ },
+ {
+  "repo": "tpt-solutions__tpt-moira",
+  "about": "**Moira** is a from-scratch, high-performance compiler for the Rust programming language, built by TPT Solutions. It is named after the Moirai — the three Greek Fates who spun, measured, and cut the thread of life — because the compiler pipeline is divided into three focused subsystems:",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 6,
+  "rs_files": 106,
+  "rs_lines": 64285,
+  "build_rs": 0,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "382",
+  "last_commit": "2026-11-21"
+ },
+ {
+  "repo": "tracel-ai__burn",
+  "about": "A tensor library and deep learning framework for numerical computing, training and inference.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 66,
+  "rs_files": 2035,
+  "rs_lines": 503802,
+  "build_rs": 2,
+  "proc_macro_crates": 3,
+  "levers": [
+   "debug",
+   "resolver",
+   "alias"
+  ],
+  "nextest_config": false,
+  "commits": "3899",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "trailofbits__dylint",
+  "about": "Run Rust lints from dynamic libraries (EuroRust 2024 [slides] and [video])",
+  "license": "LICENSE-APACHE,LICENSE-MIT",
+  "manifests": 68,
+  "rs_files": 210,
+  "rs_lines": 27750,
+  "build_rs": 9,
+  "proc_macro_crates": 1,
+  "levers": [
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "2844",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "transact-rs__sqlx",
+  "about": "Have a question? Be sure to check the FAQ first!",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 30,
+  "rs_files": 456,
+  "rs_lines": 85207,
+  "build_rs": 0,
+  "proc_macro_crates": 1,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "2843",
+  "last_commit": "2026-11-24"
+ },
+ {
+  "repo": "verus-lang__verus",
+  "about": "Verus is a tool for verifying the correctness of code written in Rust. Developers write specifications of what their code should do, and Verus statically checks that the executable Rust code will always satisfy the specifications for all possible executions of the code. Rather than adding run-time checks, Verus instead relies on powerful solvers to prove the code is correct. Verus currently supports a subset of Rust ",
+  "license": "LICENSE",
+  "manifests": 60,
+  "rs_files": 1094,
+  "rs_lines": 761471,
+  "build_rs": 7,
+  "proc_macro_crates": 8,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "5018",
+  "last_commit": "2026-12-01"
+ },
+ {
+  "repo": "wasm-bindgen__wasm-bindgen",
+  "about": "Facilitating high-level interactions between Wasm modules and JavaScript.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 63,
+  "rs_files": 2457,
+  "rs_lines": 390932,
+  "build_rs": 5,
+  "proc_macro_crates": 2,
+  "levers": [
+   "rustflags",
+   "resolver"
+  ],
+  "nextest_config": false,
+  "commits": "4540",
+  "last_commit": "2026-11-26"
+ },
+ {
+  "repo": "wasm-bindgen__wasm-pack",
+  "about": "Your favorite Rust → Wasm workflow tool!",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 2,
+  "rs_files": 63,
+  "rs_lines": 7682,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [],
+  "nextest_config": false,
+  "commits": "1448",
+  "last_commit": "2026-11-11"
+ },
+ {
+  "repo": "wasmerio__wasmer",
+  "about": "Lightweight sandboxes for your apps and AI agents",
+  "license": "MIT",
+  "manifests": 36,
+  "rs_files": 1200,
+  "rs_lines": 332946,
+  "build_rs": 9,
+  "proc_macro_crates": 3,
+  "levers": [
+   "debug",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": true,
+  "commits": "21154",
+  "last_commit": "2026-11-19"
+ },
+ {
+  "repo": "wild-linker__wild",
+  "about": "Wild is a linker with the goal of being very fast for iterative development.",
+  "license": "MIT OR Apache-2.0",
+  "manifests": 8,
+  "rs_files": 163,
+  "rs_lines": 122853,
+  "build_rs": 2,
+  "proc_macro_crates": 0,
+  "levers": [
+   "linker",
+   "codegen-units",
+   "debug",
+   "resolver",
+   "profile.dev.package"
+  ],
+  "nextest_config": false,
+  "commits": "2979",
+  "last_commit": "2026-12-01"
+ }
+]

@@ -1,0 +1,6 @@
+[package]
+name = "crust_demo_adapter"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+crust_demo_core = { path = "../core" }

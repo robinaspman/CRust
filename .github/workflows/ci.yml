@@ -1,0 +1,41 @@
+name: CRust CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install zstd for roundtrip tests (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zstd
+      - name: Build and test
+        run: cargo test --all-targets
+      - name: Build release
+        run: cargo build --release
+      - name: Controlled trial smoke test (Linux)
+        if: runner.os == 'Linux'
+        run: cargo run -- trial --output "${{ runner.temp }}/crust-v10-release-trial" --operation check --json
+
+      - name: Controlled compatibility matrix smoke test (Linux)
+        if: runner.os == 'Linux'
+        run: cargo run -- matrix --output "${{ runner.temp }}/crust-v10-release-matrix" --operation check --scenarios private-equivalent,public-const --json
+
+      - name: Fingerprint inventory smoke test (Linux)
+        if: runner.os == 'Linux'
+        run: cargo run -- fingerprints --path "${{ runner.temp }}/crust-v10-release-trial/cache" --json
+
+      - name: Interface evidence fixture smoke test (Linux)
+        if: runner.os == 'Linux'
+        run: cargo run -- interface --before tests/fixtures/interface/before.json --after tests/fixtures/interface/after-same.json --json
+
+      - name: Rebuild diagnostic log smoke test (Linux)
+        if: runner.os == 'Linux'
+        run: cargo run -- rebuild-log --log tests/fixtures/cargo-fingerprint-sample.log --json

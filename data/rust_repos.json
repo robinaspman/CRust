@@ -1,0 +1,1519 @@
+{
+ "schema": 1,
+ "source": "116 Rust repositories linked from RUST_ECOSYSTEM_ATLAS.md, shallow clones read 2026-12-01",
+ "note": "Facts only (license, size, topics, Cargo.toml descriptions). No code from these projects is copied into CRust.",
+ "repos": [
+  {
+   "repo": "mozilla/sccache",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "Sccache is a ccache-like tool. It is used as a compiler wrapper and avoids compilation when possible. Sccache has the capability to utilize caching in remote storage environments, including various cl",
+   "crates": 3,
+   "rust_lines": 68430,
+   "topics": [
+    "caching",
+    "compiler",
+    "storage"
+   ],
+   "crust_relevance": 12,
+   "dependency_count": 68,
+   "archived": false
+  },
+  {
+   "repo": "TheDan64/inkwell",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "Inkwell aims to help you pen your own programming languages by safely wrapping llvm-sys.",
+   "crates": 2,
+   "rust_lines": 38875,
+   "topics": [
+    "build-speed",
+    "compiler"
+   ],
+   "crust_relevance": 8,
+   "dependency_count": 18,
+   "archived": false
+  },
+  {
+   "repo": "flamegraph-rs/flamegraph",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A simple cargo subcommand for generating flamegraphs, using inferno under the hood",
+   "crates": 1,
+   "rust_lines": 1394,
+   "topics": [
+    "cargo-tooling",
+    "profiling"
+   ],
+   "crust_relevance": 7,
+   "dependency_count": 9,
+   "archived": false
+  },
+  {
+   "repo": "rust-embedded/cargo-binutils",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Proxy for LLVM tools like llvm-nm, llvm-objdump and llvm-size",
+   "crates": 1,
+   "rust_lines": 977,
+   "topics": [
+    "cargo-tooling",
+    "compiler"
+   ],
+   "crust_relevance": 7,
+   "dependency_count": 9,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/miri",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "An experimental interpreter for Rust MIR (core driver).",
+   "crates": 28,
+   "rust_lines": 136778,
+   "topics": [
+    "cargo-tooling",
+    "compiler"
+   ],
+   "crust_relevance": 7,
+   "dependency_count": 12,
+   "archived": false
+  },
+  {
+   "repo": "rui314/mold",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 27,
+   "rust_lines": 91921,
+   "topics": [
+    "compiler",
+    "profiling"
+   ],
+   "crust_relevance": 6,
+   "dependency_count": 26,
+   "archived": false
+  },
+  {
+   "repo": "rust-fuzz/cargo-fuzz",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A `cargo` subcommand for fuzzing with `libFuzzer`! Easy to use!",
+   "crates": 1,
+   "rust_lines": 3704,
+   "topics": [
+    "cargo-tooling",
+    "verification"
+   ],
+   "crust_relevance": 6,
+   "dependency_count": 9,
+   "archived": false
+  },
+  {
+   "repo": "transact-rs/sqlx",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "\ud83e\uddf0 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.",
+   "crates": 30,
+   "rust_lines": 85207,
+   "topics": [
+    "build-speed",
+    "data"
+   ],
+   "crust_relevance": 6,
+   "dependency_count": 33,
+   "archived": false
+  },
+  {
+   "repo": "Byron/dua-cli",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "A tool to conveniently learn about the disk usage of directories, fast!",
+   "crates": 2,
+   "rust_lines": 35567,
+   "topics": [
+    "storage",
+    "cli"
+   ],
+   "crust_relevance": 5,
+   "dependency_count": 2,
+   "archived": false
+  },
+  {
+   "repo": "bytecodealliance/cargo-component",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "mit_compatible": true,
+   "description": "A cargo extension for authoring WebAssembly components",
+   "crates": 3,
+   "rust_lines": 12162,
+   "topics": [
+    "cargo-tooling",
+    "wasm"
+   ],
+   "crust_relevance": 5,
+   "dependency_count": 46,
+   "archived": false
+  },
+  {
+   "repo": "wasmerio/wasmer",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "Wasmer workspace",
+   "crates": 36,
+   "rust_lines": 333904,
+   "topics": [
+    "cargo-tooling",
+    "cli"
+   ],
+   "crust_relevance": 5,
+   "dependency_count": 220,
+   "archived": false
+  },
+  {
+   "repo": "wild-linker/wild",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 7,
+   "rust_lines": 123036,
+   "topics": [
+    "build-speed"
+   ],
+   "crust_relevance": 5,
+   "dependency_count": 73,
+   "archived": false
+  },
+  {
+   "repo": "cargo-bins/cargo-binstall",
+   "license": "unknown",
+   "mit_compatible": false,
+   "description": "",
+   "crates": 18,
+   "rust_lines": 32350,
+   "topics": [
+    "cargo-tooling"
+   ],
+   "crust_relevance": 4,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "dfir-dd/dionysos",
+   "license": "GPL-3.0",
+   "mit_compatible": false,
+   "description": "Scanner for various IoCs",
+   "crates": 1,
+   "rust_lines": 2653,
+   "topics": [
+    "cargo-tooling"
+   ],
+   "crust_relevance": 4,
+   "dependency_count": 31,
+   "archived": false
+  },
+  {
+   "repo": "EmbarkStudios/cargo-deny",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Cargo plugin to help you manage large dependency graphs",
+   "crates": 53,
+   "rust_lines": 24064,
+   "topics": [
+    "cargo-tooling"
+   ],
+   "crust_relevance": 4,
+   "dependency_count": 31,
+   "archived": false
+  },
+  {
+   "repo": "mozilla/cargo-vet",
+   "license": "Apache-2.0/MIT",
+   "mit_compatible": true,
+   "description": "Supply-chain security for Rust",
+   "crates": 2,
+   "rust_lines": 27329,
+   "topics": [
+    "cargo-tooling"
+   ],
+   "crust_relevance": 4,
+   "dependency_count": 34,
+   "archived": false
+  },
+  {
+   "repo": "obi1kenobi/cargo-semver-checks",
+   "license": "Apache-2.0 OR MIT",
+   "mit_compatible": true,
+   "description": "Scan your Rust crate for semver violations.",
+   "crates": 637,
+   "rust_lines": 49874,
+   "topics": [
+    "cargo-tooling"
+   ],
+   "crust_relevance": 4,
+   "dependency_count": 33,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/cargo",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Cargo, a package manager for Rust.\n",
+   "crates": 557,
+   "rust_lines": 349637,
+   "topics": [
+    "cargo-tooling"
+   ],
+   "crust_relevance": 4,
+   "dependency_count": 108,
+   "archived": false
+  },
+  {
+   "repo": "sharkdp/hyperfine",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A command-line benchmarking tool",
+   "crates": 1,
+   "rust_lines": 8802,
+   "topics": [
+    "profiling",
+    "cli"
+   ],
+   "crust_relevance": 4,
+   "dependency_count": 15,
+   "archived": false
+  },
+  {
+   "repo": "cognitive-engineering-lab/argus",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 18,
+   "rust_lines": 12840,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 7,
+   "archived": false
+  },
+  {
+   "repo": "dtolnay/proc-macro2",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case.",
+   "crates": 4,
+   "rust_lines": 7839,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 1,
+   "archived": false
+  },
+  {
+   "repo": "facebookexperimental/MIRAI",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 10,
+   "rust_lines": 51812,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 0,
+   "archived": true
+  },
+  {
+   "repo": "ferrocene/ferrocene",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 397,
+   "rust_lines": 4336034,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "jonhoo/inferno",
+   "license": "CDDL-1.0",
+   "mit_compatible": false,
+   "description": "Rust port of the FlameGraph performance profiling tool suite",
+   "crates": 1,
+   "rust_lines": 12207,
+   "topics": [
+    "profiling"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 14,
+   "archived": false
+  },
+  {
+   "repo": "mozilla/grcov",
+   "license": "MPL-2.0",
+   "mit_compatible": false,
+   "description": "Rust tool to collect and aggregate code coverage data for multiple source files",
+   "crates": 3,
+   "rust_lines": 15326,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 27,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/compiler-builtins",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 14,
+   "rust_lines": 56225,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 35,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/measureme",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 9,
+   "rust_lines": 7446,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 18,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/polonius",
+   "license": "Apache-2.0/MIT",
+   "mit_compatible": true,
+   "description": "Core definition for the Rust borrow checker",
+   "crates": 3,
+   "rust_lines": 6709,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 5,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rustc-perf",
+   "license": "unknown",
+   "mit_compatible": false,
+   "description": "",
+   "crates": 1021,
+   "rust_lines": 3329119,
+   "topics": [
+    "profiling"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 10,
+   "archived": false
+  },
+  {
+   "repo": "sslab-gatech/Rudra",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 3,
+   "rust_lines": 6153,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 18,
+   "archived": true
+  },
+  {
+   "repo": "tokio-rs/tracing",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 18,
+   "rust_lines": 71801,
+   "topics": [
+    "profiling"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "tpt-solutions/tpt-moira",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "TPT Moira: a from-scratch, high-performance Rust compiler",
+   "crates": 6,
+   "rust_lines": 64285,
+   "topics": [
+    "compiler"
+   ],
+   "crust_relevance": 3,
+   "dependency_count": 3,
+   "archived": false
+  },
+  {
+   "repo": "bytecodealliance/wasm-tools",
+   "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+   "mit_compatible": true,
+   "description": "CLI tools for interoperating with WebAssembly files",
+   "crates": 28,
+   "rust_lines": 204289,
+   "topics": [
+    "wasm",
+    "cli"
+   ],
+   "crust_relevance": 2,
+   "dependency_count": 49,
+   "archived": false
+  },
+  {
+   "repo": "meta/buck2",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 157,
+   "rust_lines": 940385,
+   "topics": [
+    "packaging"
+   ],
+   "crust_relevance": 2,
+   "dependency_count": 348,
+   "archived": false
+  },
+  {
+   "repo": "rust-fuzz/afl.rs",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 3,
+   "rust_lines": 2464,
+   "topics": [
+    "verification"
+   ],
+   "crust_relevance": 2,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "actix/actix-web",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 11,
+   "rust_lines": 93595,
+   "topics": [
+    "web"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "AlexEne/twiggy",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 8,
+   "rust_lines": 6569,
+   "topics": [
+    "wasm"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 0,
+   "archived": true
+  },
+  {
+   "repo": "apache/arrow-rs",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 30,
+   "rust_lines": 545891,
+   "topics": [
+    "data"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 27,
+   "archived": false
+  },
+  {
+   "repo": "bytecodealliance/wasmtime",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "mit_compatible": true,
+   "description": "Command-line interface for Wasmtime",
+   "crates": 103,
+   "rust_lines": 844998,
+   "topics": [
+    "cli"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 161,
+   "archived": false
+  },
+  {
+   "repo": "bytecodealliance/wit-bindgen",
+   "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+   "mit_compatible": true,
+   "description": "CLI tool to generate bindings for WIT documents and the component model.\n",
+   "crates": 15,
+   "rust_lines": 62256,
+   "topics": [
+    "cli"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 29,
+   "archived": false
+  },
+  {
+   "repo": "clap-rs/clap",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A simple to use, efficient, and full-featured Command Line Argument Parser",
+   "crates": 8,
+   "rust_lines": 84730,
+   "topics": [
+    "cli"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 2,
+   "archived": false
+  },
+  {
+   "repo": "diesel-rs/diesel",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 49,
+   "rust_lines": 206806,
+   "topics": [
+    "data"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 4,
+   "archived": false
+  },
+  {
+   "repo": "gfx-rs/wgpu",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 35,
+   "rust_lines": 406920,
+   "topics": [
+    "wasm"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 145,
+   "archived": false
+  },
+  {
+   "repo": "hyperium/hyper",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "A protective and efficient HTTP library for all.",
+   "crates": 1,
+   "rust_lines": 36523,
+   "topics": [
+    "web"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 17,
+   "archived": false
+  },
+  {
+   "repo": "mstange/samply",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 15,
+   "rust_lines": 74816,
+   "topics": [
+    "cli"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "pola-rs/polars",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 46,
+   "rust_lines": 659563,
+   "topics": [
+    "data"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 131,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rust-analyzer",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 49,
+   "rust_lines": 597584,
+   "topics": [
+    "web"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 89,
+   "archived": false
+  },
+  {
+   "repo": "rustsec/rustsec",
+   "license": "unknown",
+   "mit_compatible": false,
+   "description": "",
+   "crates": 20,
+   "rust_lines": 34255,
+   "topics": [
+    "data"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 36,
+   "archived": false
+  },
+  {
+   "repo": "seanmonstar/reqwest",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "higher level HTTP client library",
+   "crates": 2,
+   "rust_lines": 28162,
+   "topics": [
+    "web"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 11,
+   "archived": false
+  },
+  {
+   "repo": "smol-rs/smol",
+   "license": "Apache-2.0 OR MIT",
+   "mit_compatible": true,
+   "description": "A small and fast async runtime",
+   "crates": 1,
+   "rust_lines": 1770,
+   "topics": [
+    "web"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 8,
+   "archived": false
+  },
+  {
+   "repo": "tokio-rs/axum",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 60,
+   "rust_lines": 49418,
+   "topics": [
+    "web"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "wasm-bindgen/wasm-bindgen",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Easy support for interacting between JS and Rust.\n",
+   "crates": 63,
+   "rust_lines": 391081,
+   "topics": [
+    "wasm"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 5,
+   "archived": false
+  },
+  {
+   "repo": "wasm-bindgen/wasm-pack",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "\ud83d\udce6\u2728 your favorite rust -> wasm workflow tool!",
+   "crates": 2,
+   "rust_lines": 8744,
+   "topics": [
+    "wasm"
+   ],
+   "crust_relevance": 1,
+   "dependency_count": 25,
+   "archived": false
+  },
+  {
+   "repo": "AeneasVerif/charon",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 27,
+   "rust_lines": 95990,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "apache/datafusion",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 51,
+   "rust_lines": 1089928,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 100,
+   "archived": false
+  },
+  {
+   "repo": "axodotdev/cargo-dist",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 13,
+   "rust_lines": 34709,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 47,
+   "archived": false
+  },
+  {
+   "repo": "bevyengine/bevy",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A refreshingly simple data-driven game engine and app framework",
+   "crates": 104,
+   "rust_lines": 728428,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 2,
+   "archived": false
+  },
+  {
+   "repo": "biomejs/biome",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 113,
+   "rust_lines": 1418380,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 213,
+   "archived": false
+  },
+  {
+   "repo": "bootandy/dust",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "A more intuitive version of du",
+   "crates": 1,
+   "rust_lines": 5159,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 15,
+   "archived": false
+  },
+  {
+   "repo": "BurntSushi/ripgrep",
+   "license": "Unlicense OR MIT",
+   "mit_compatible": true,
+   "description": "ripgrep is a line-oriented search tool that recursively searches the current\ndirectory for a regex pattern while respecting gitignore rules. ripgrep has\nfirst class support on Windows, macOS and Linux",
+   "crates": 11,
+   "rust_lines": 58530,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 9,
+   "archived": false
+  },
+  {
+   "repo": "casey/just",
+   "license": "CC0-1.0",
+   "mit_compatible": true,
+   "description": "\ud83e\udd16 Just a command runner",
+   "crates": 3,
+   "rust_lines": 66694,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 32,
+   "archived": false
+  },
+  {
+   "repo": "creusot-rs/creusot",
+   "license": "LGPL",
+   "mit_compatible": false,
+   "description": "",
+   "crates": 15,
+   "rust_lines": 101297,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "cross-rs/cross",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Zero setup cross compilation and cross testing",
+   "crates": 2,
+   "rust_lines": 16620,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 23,
+   "archived": false
+  },
+  {
+   "repo": "crossbeam-rs/crossbeam",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Tools for concurrent programming",
+   "crates": 8,
+   "rust_lines": 46491,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 5,
+   "archived": false
+  },
+  {
+   "repo": "DioxusLabs/dioxus",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Top level crate for the Dioxus repository",
+   "crates": 123,
+   "rust_lines": 203168,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 215,
+   "archived": false
+  },
+  {
+   "repo": "dtolnay/cxx",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Safe interop between Rust and C++",
+   "crates": 8,
+   "rust_lines": 24449,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 3,
+   "archived": false
+  },
+  {
+   "repo": "dtolnay/quote",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Quasi-quoting macro quote!(...)",
+   "crates": 2,
+   "rust_lines": 3627,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 1,
+   "archived": false
+  },
+  {
+   "repo": "dtolnay/syn",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Parser for Rust source code",
+   "crates": 15,
+   "rust_lines": 71050,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 3,
+   "archived": false
+  },
+  {
+   "repo": "eddinos2/aletheia",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Open-source binary analysis: decompile, patch-diff, and agent/MCP automation for reverse-engineering research",
+   "crates": 3,
+   "rust_lines": 96866,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "egraphs-good/egg",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "An implementation of egraphs",
+   "crates": 1,
+   "rust_lines": 12015,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 17,
+   "archived": false
+  },
+  {
+   "repo": "egraphs-good/egglog",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 10,
+   "rust_lines": 83296,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 47,
+   "archived": false
+  },
+  {
+   "repo": "flux-rs/flux",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 26,
+   "rust_lines": 122478,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 44,
+   "archived": false
+  },
+  {
+   "repo": "google/autocxx",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Safe autogenerated interop between Rust and C++",
+   "crates": 20,
+   "rust_lines": 37840,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 4,
+   "archived": true
+  },
+  {
+   "repo": "huggingface/candle",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Minimalist ML framework.",
+   "crates": 25,
+   "rust_lines": 226673,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 50,
+   "archived": false
+  },
+  {
+   "repo": "model-checking/kani",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A bit-precise model checker for Rust.",
+   "crates": 240,
+   "rust_lines": 160904,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 3,
+   "archived": false
+  },
+  {
+   "repo": "mozilla/cbindgen",
+   "license": "MPL-2.0",
+   "mit_compatible": false,
+   "description": "A tool for generating C bindings to Rust code.",
+   "crates": 30,
+   "rust_lines": 19950,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 11,
+   "archived": false
+  },
+  {
+   "repo": "mozilla/uniffi-rs",
+   "license": "MPL-2.0",
+   "mit_compatible": false,
+   "description": "",
+   "crates": 88,
+   "rust_lines": 77372,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 1,
+   "archived": false
+  },
+  {
+   "repo": "napi-rs/napi-rs",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 19,
+   "rust_lines": 115247,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "nextest-rs/nextest",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 18,
+   "rust_lines": 128140,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 123,
+   "archived": false
+  },
+  {
+   "repo": "nnethercote/dhat-rs",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A library for heap profiling and ad hoc profiling with DHAT.",
+   "crates": 1,
+   "rust_lines": 2566,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 8,
+   "archived": false
+  },
+  {
+   "repo": "pkolaczk/fclones",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 2,
+   "rust_lines": 12709,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "prusti/prusti",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 43,
+   "rust_lines": 123105,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "PyO3/maturin",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages",
+   "crates": 68,
+   "rust_lines": 39973,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 73,
+   "archived": false
+  },
+  {
+   "repo": "PyO3/pyo3",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Bindings to Python interpreter",
+   "crates": 36,
+   "rust_lines": 128269,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 29,
+   "archived": false
+  },
+  {
+   "repo": "raviqqe/melior",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 2,
+   "rust_lines": 16612,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "rayon-rs/rayon",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Simple work-stealing parallelism for Rust",
+   "crates": 5,
+   "rust_lines": 41660,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 7,
+   "archived": false
+  },
+  {
+   "repo": "rome/tools",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 50,
+   "rust_lines": 300186,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 57,
+   "archived": true
+  },
+  {
+   "repo": "Rust-GPU/rust-cuda",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 43,
+   "rust_lines": 78763,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 3,
+   "archived": false
+  },
+  {
+   "repo": "Rust-GPU/rust-gpu",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 86,
+   "rust_lines": 69732,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 39,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/backtrace-rs",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A library to acquire a stack trace (backtrace) at runtime in a Rust program.\n",
+   "crates": 8,
+   "rust_lines": 9192,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 4,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/book",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 557,
+   "rust_lines": 17805,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 7,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/chalk",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Model of the Rust trait system",
+   "crates": 8,
+   "rust_lines": 53460,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 13,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/futures-rs",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 15,
+   "rust_lines": 45373,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/goals",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 4,
+   "rust_lines": 10224,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/reference",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 7,
+   "rust_lines": 9532,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/regex",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "An implementation of regular expressions for Rust. This implementation uses\nfinite automata and guarantees linear time matching on all inputs.\n",
+   "crates": 8,
+   "rust_lines": 162243,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 4,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rust",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 382,
+   "rust_lines": 4135219,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rust-bindgen",
+   "license": "BSD",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 6,
+   "rust_lines": 93061,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 24,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rust-clippy",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A bunch of helpful lints to avoid common pitfalls in Rust",
+   "crates": 70,
+   "rust_lines": 301280,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 7,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rustc_codegen_cranelift",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 2,
+   "rust_lines": 23149,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 13,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rustc_codegen_gcc",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 6,
+   "rust_lines": 38298,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 3,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rustfmt",
+   "license": "Apache-2.0 OR MIT",
+   "mit_compatible": true,
+   "description": "Tool to find and fix Rust formatting issues",
+   "crates": 19,
+   "rust_lines": 69615,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 26,
+   "archived": false
+  },
+  {
+   "repo": "rust-lang/rustup",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "Manage multiple rust installations with ease",
+   "crates": 1,
+   "rust_lines": 45740,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 61,
+   "archived": false
+  },
+  {
+   "repo": "rust-unofficial/awesome-rust",
+   "license": "unknown",
+   "mit_compatible": false,
+   "description": "",
+   "crates": 1,
+   "rust_lines": 1452,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 18,
+   "archived": false
+  },
+  {
+   "repo": "rustls/rustls",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 15,
+   "rust_lines": 86223,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 39,
+   "archived": false
+  },
+  {
+   "repo": "safer-rust/RAPx",
+   "license": "MPL-2.0",
+   "mit_compatible": false,
+   "description": "",
+   "crates": 413,
+   "rust_lines": 98980,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "serde-rs/json",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "A JSON serialization file format",
+   "crates": 3,
+   "rust_lines": 23438,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 6,
+   "archived": false
+  },
+  {
+   "repo": "serde-rs/serde",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 6,
+   "rust_lines": 42625,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 3,
+   "archived": false
+  },
+  {
+   "repo": "servo/servo",
+   "license": "MPL-2.0",
+   "mit_compatible": false,
+   "description": "A component of the servo web-engine.",
+   "crates": 86,
+   "rust_lines": 590068,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 346,
+   "archived": false
+  },
+  {
+   "repo": "tauri-apps/tauri",
+   "license": "Apache-2.0 OR MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 25,
+   "rust_lines": 115594,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 10,
+   "archived": false
+  },
+  {
+   "repo": "tokio-rs/loom",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "Permutation testing for concurrent code",
+   "crates": 1,
+   "rust_lines": 10918,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 7,
+   "archived": false
+  },
+  {
+   "repo": "tokio-rs/tokio",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 12,
+   "rust_lines": 192196,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  },
+  {
+   "repo": "tower-rs/tower",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 5,
+   "rust_lines": 16170,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 17,
+   "archived": false
+  },
+  {
+   "repo": "tracel-ai/burn",
+   "license": "MIT OR Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 65,
+   "rust_lines": 503994,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 150,
+   "archived": false
+  },
+  {
+   "repo": "trailofbits/dylint",
+   "license": "Apache-2.0",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 65,
+   "rust_lines": 27987,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 45,
+   "archived": false
+  },
+  {
+   "repo": "verus-lang/verus",
+   "license": "MIT",
+   "mit_compatible": true,
+   "description": "",
+   "crates": 59,
+   "rust_lines": 762245,
+   "topics": [],
+   "crust_relevance": 0,
+   "dependency_count": 0,
+   "archived": false
+  }
+ ]
+}

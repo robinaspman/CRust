@@ -1,0 +1,370 @@
+{
+ "schema": 1,
+ "source": "docs/RUST_ECOSYSTEM_ATLAS.md §13 (research priorities), §5.1 (built-in controls) and §13.1 (performance contract), restated in CRust's own words; each problem names the CRust commands that measure it.",
+ "problems": [
+  {
+   "id": "measurement",
+   "priority": "P0",
+   "layer": "Measurement",
+   "problem": "Nobody knows exactly where build bytes go: targets, intermediates, caches, hard links and sparse files are counted wrong or not at all.",
+   "first_experiment": "Inventory every target, build and cache file; record peak and retained bytes.",
+   "risk": "Inaccurate accounting of shared, hard-linked or sparse files.",
+   "crust": [
+    "target-usage",
+    "scan",
+    "cache-stats",
+    "build"
+   ],
+   "evidence_key": "target"
+  },
+  {
+   "id": "baseline",
+   "priority": "P0",
+   "layer": "Baseline",
+   "problem": "Speed claims without a repeatable baseline: clean, warm and edited builds mixed up, hardware and flags not pinned.",
+   "first_experiment": "Repeat clean, warm and one-file-edit builds of a real workload and keep every number.",
+   "risk": "Confounding hardware, flags and filesystem differences.",
+   "crust": [
+    "build",
+    "timings",
+    "benchmark",
+    "trace",
+    "matrix"
+   ],
+   "evidence_key": "builds"
+  },
+  {
+   "id": "cargo-cache-eviction",
+   "priority": "P1",
+   "layer": "Cargo",
+   "problem": "Caches and targets only grow: no quota-aware eviction that keeps the hot artifacts and drops the cold ones.",
+   "first_experiment": "Measure what a bounded cache keeps and loses; compare with Cargo's own global-cache cleaning.",
+   "risk": "Deleting needed artifacts, concurrency and invalidation.",
+   "crust": [
+    "cache-stats",
+    "target-usage",
+    "advise"
+   ],
+   "evidence_key": "cache"
+  },
+  {
+   "id": "metadata-duplication",
+   "priority": "P1",
+   "layer": "Metadata",
+   "problem": "Crate metadata is written more than once (.rmeta beside the .rlib that embeds it again).",
+   "first_experiment": "Measure .rmeta against .rlib bytes in the target; follow the compiler's metadata-embedding work.",
+   "risk": "Compiler format and pipeline compatibility.",
+   "crust": [
+    "target-usage"
+   ],
+   "evidence_key": "metadata"
+  },
+  {
+   "id": "dependency-graph",
+   "priority": "P1",
+   "layer": "Dependency graph",
+   "problem": "Unneeded dependencies, several versions of one crate and feature splits compile the same code again.",
+   "first_experiment": "Find duplicate versions and feature splits; remove what is not needed where behaviour stays the same.",
+   "risk": "Incorrect feature unification or changed behaviour.",
+   "crust": [
+    "engine-map",
+    "advise",
+    "impact"
+   ],
+   "evidence_key": "duplicates"
+  },
+  {
+   "id": "codegen-linker",
+   "priority": "P1",
+   "layer": "Codegen / linker",
+   "problem": "Code generation and the final link are paid on every rebuild of anything under the binary.",
+   "first_experiment": "Compare linkers and codegen backends on the same build.",
+   "risk": "Runtime quality and compatibility trade-offs.",
+   "crust": [
+    "setup",
+    "timings",
+    "advise"
+   ],
+   "evidence_key": "linker"
+  },
+  {
+   "id": "incremental-cache",
+   "priority": "P2",
+   "layer": "Incremental cache",
+   "problem": "Incremental data is often the largest part of a target, and incremental crates cannot enter a shared compile cache.",
+   "first_experiment": "Measure incremental bytes; compare rebuild cost with it on and off; compress cold sessions.",
+   "risk": "Slow rebuilds, stale cache, extra disk during compression.",
+   "crust": [
+    "target-usage",
+    "cache-stats",
+    "advise"
+   ],
+   "evidence_key": "incremental"
+  },
+  {
+   "id": "query-engine",
+   "priority": "P2",
+   "layer": "Query engine",
+   "problem": "The compiler repeats work and allocates heavily inside its query system.",
+   "first_experiment": "Profile with the compiler's self-profiler on a nightly toolchain. On a nightly toolchain the parallel front end (-Zthreads) and shared generics (-Zshare-generics) are the levers bevy's config_fast_builds.toml uses.",
+   "risk": "Correctness bugs and cross-crate invalidation.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:nightly-only"
+  },
+  {
+   "id": "debug-data",
+   "priority": "P2",
+   "layer": "Debug data",
+   "problem": "Debug information inflates test and dev builds.",
+   "first_experiment": "Measure debug formats, line-tables-only and split debug info.",
+   "risk": "Loss of debugging usability.",
+   "crust": [
+    "target-usage",
+    "advise",
+    "setup"
+   ],
+   "evidence_key": "debug"
+  },
+  {
+   "id": "generics-llvm",
+   "priority": "P3",
+   "layer": "Generics / LLVM",
+   "problem": "Generic code is instantiated and optimised again in many crates.",
+   "first_experiment": "Count LLVM IR lines per function and find the largest instantiations.",
+   "risk": "ABI, symbols, semantics and optimiser interactions.",
+   "crust": [
+    "timings"
+   ],
+   "evidence_key": "generics"
+  },
+  {
+   "id": "bootstrap",
+   "priority": "P3",
+   "layer": "Bootstrap",
+   "problem": "Building the compiler itself repeats stages.",
+   "first_experiment": "Optimise repeated self-hosting builds separately.",
+   "risk": "Comparing stage1 and stage2 as if equal.",
+   "crust": [],
+   "evidence_key": null
+  },
+  {
+   "id": "unused-deps",
+   "priority": "P1",
+   "layer": "Dependencies",
+   "problem": "rustc never warns about a dependency nothing uses (unused_crate_dependencies is allow-by-default): each is compiled and linked for nothing.",
+   "first_experiment": "Scan each member's source for its declared dependencies.",
+   "risk": "A dependency used only through a macro or a feature looks unused: check before removing.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:unused-deps"
+  },
+  {
+   "id": "test-binaries",
+   "priority": "P1",
+   "layer": "Test targets",
+   "problem": "Every tests/*.rs file is its own binary that links the crate's whole graph.",
+   "first_experiment": "Count test targets per member; merge into one tests/it/main.rs as cargo and rust-analyzer do.",
+   "risk": "Test names and filters change when files become modules.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:test-binaries"
+  },
+  {
+   "id": "doctest-binaries",
+   "priority": "P2",
+   "layer": "Doctests",
+   "problem": "Before edition 2024 rustdoc compiles and links every doctest as its own binary.",
+   "first_experiment": "Count compiled doctests in members on editions before 2024.",
+   "risk": "An edition change can change behaviour: cargo fix --edition first.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:doctest-binaries"
+  },
+  {
+   "id": "feature-churn",
+   "priority": "P1",
+   "layer": "Feature unification",
+   "problem": "Cargo unifies features per build, so -p builds of different members rebuild a shared dependency.",
+   "first_experiment": "List dependencies members ask for with different features.",
+   "risk": "A union of features can pull more code into small members.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:feature-churn"
+  },
+  {
+   "id": "build-order",
+   "priority": "P2",
+   "layer": "Build scripts and proc-macros",
+   "problem": "Build scripts and proc-macro crates must finish before their dependents start.",
+   "first_experiment": "Count members with build scripts or proc-macro targets.",
+   "risk": "Moving generated code into the tree needs a regeneration step.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:build-order"
+  },
+  {
+   "id": "crate-size",
+   "priority": "P1",
+   "layer": "Compilation unit",
+   "problem": "The crate is rustc's unit of work: one big crate compiles mostly on one thread and every crate after it waits.",
+   "first_experiment": "Count non-empty lines per member; split those over 40,000.",
+   "risk": "A split moves items across crates: visibility and orphan rules can force API changes.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:crate-size"
+  },
+  {
+   "id": "dependency-chain",
+   "priority": "P1",
+   "layer": "Critical path",
+   "problem": "The longest chain of workspace crates is the least a full build can take, however many cores.",
+   "first_experiment": "Find the longest chain of normal dependencies among members.",
+   "risk": "Cutting an edge can mean moving types into a new contracts crate.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:dependency-chain"
+  },
+  {
+   "id": "build-script-rerun",
+   "priority": "P1",
+   "layer": "Build scripts",
+   "problem": "A build script printing no rerun-if line reruns on any change in its package (cargo's old-style fingerprint).",
+   "first_experiment": "Read every build script for rerun-if-changed / rerun-if-env-changed.",
+   "risk": "A too-narrow rerun-if list misses a real input: list every file the script reads.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:build-script-rerun"
+  },
+  {
+   "id": "full-features",
+   "priority": "P2",
+   "layer": "Features",
+   "problem": "A dependency's \"full\" feature compiles every part of it, used or not.",
+   "first_experiment": "List dependencies requested with a full/all feature.",
+   "risk": "A missing feature is a compile error, found at once.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:full-features"
+  },
+  {
+   "id": "derive-weight",
+   "priority": "P2",
+   "layer": "Macros",
+   "problem": "Every serde derive expands into code rustc type-checks and optimises.",
+   "first_experiment": "Count Serialize/Deserialize derives per member.",
+   "risk": "Removing a derive breaks whoever serialises that type: only internal types.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:derive-weight"
+  },
+  {
+   "id": "bin-links",
+   "priority": "P2",
+   "layer": "Binaries",
+   "problem": "Cargo links every binary of a package for -p builds and before its integration tests, used or not.",
+   "first_experiment": "Count ungated src/bin tools per member; gate them behind a feature.",
+   "risk": "Anything that builds a gated tool must pass the feature.",
+   "crust": [
+    "weak-spots",
+    "gate-bins"
+   ],
+   "evidence_key": "weak:bin-links"
+  },
+  {
+   "id": "not-inherited",
+   "priority": "P2",
+   "layer": "Workspace dependencies",
+   "problem": "A member that declares its own version of a workspace dependency asks for another feature set, so -p builds compile it again.",
+   "first_experiment": "List member dependency lines that name a [workspace.dependencies] entry without inheriting it.",
+   "risk": "A member that needed a different version must keep it: check the requirement is compatible first.",
+   "crust": [
+    "weak-spots"
+   ],
+   "evidence_key": "weak:not-inherited"
+  }
+ ],
+ "levers": [
+  {
+   "lever": "cargo build --timings",
+   "measures": "a per-crate timeline",
+   "crust": "timings, build"
+  },
+  {
+   "lever": "cargo check",
+   "measures": "skips final code generation (its own cache footprint)",
+   "crust": null
+  },
+  {
+   "lever": "cargo tree -d / -e features",
+   "measures": "duplicate versions, enabled features",
+   "crust": "engine-map"
+  },
+  {
+   "lever": "cargo metadata --locked",
+   "measures": "the machine-readable graph",
+   "crust": "engine-map, predict, impact"
+  },
+  {
+   "lever": "CARGO_TARGET_DIR, build.build-dir",
+   "measures": "where outputs and intermediates go (bytes move, not vanish)",
+   "crust": "setup, advise, target-usage"
+  },
+  {
+   "lever": "cargo clean",
+   "measures": "reclaims space and destroys reusable work",
+   "crust": "advise (never runs it)"
+  },
+  {
+   "lever": "incremental = false",
+   "measures": "less incremental data, slower edit rebuilds",
+   "crust": "advise, target-usage, cache-stats"
+  },
+  {
+   "lever": "debug = 0 / line-tables-only",
+   "measures": "smaller debug info, less debugger detail",
+   "crust": "advise, setup"
+  },
+  {
+   "lever": "strip / split-debuginfo",
+   "measures": "smaller shipped binaries",
+   "crust": "setup"
+  },
+  {
+   "lever": "codegen-units, build jobs",
+   "measures": "parallelism against peak RAM and optimisation",
+   "crust": "setup, timings"
+  },
+  {
+   "lever": "opt-level, LTO, PGO",
+   "measures": "runtime against compile time and size",
+   "crust": "setup"
+  },
+  {
+   "lever": "-Z self-profile",
+   "measures": "compiler query profile (nightly)",
+   "crust": null
+  },
+  {
+   "lever": "-Z codegen-backend",
+   "measures": "an alternative backend (experimental)",
+   "crust": null
+  },
+  {
+   "lever": "cargo crust weak-spots",
+   "measures": "unused dependencies, test and doctest binaries, feature churn, build order, nightly-only levers",
+   "crust": "weak-spots"
+  }
+ ]
+}

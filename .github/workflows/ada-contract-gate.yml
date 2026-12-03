@@ -1,0 +1,25 @@
+name: CRust Ada-inspired contract gate (offline)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  contract-validation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run existing and new offline Python tests
+        run: python -m unittest discover -s tools/tests -v
+      - name: Run MIT source downloader regression tests
+        run: python -m unittest discover -s tools/mit_sources/tests -v
+      - name: Validate release structure
+        run: python tools/check_package.py
+      - name: Check synthetic contract fixture (NOT a real performance result)
+        run: python tools/crust_ada_gate.py check --evidence examples/ada-gate-synthetic-evidence.json --attestation examples/ada-gate-synthetic-attestation.json --policy policies/ada-contracts-default.json
